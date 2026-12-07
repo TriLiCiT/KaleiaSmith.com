@@ -1,0 +1,10 @@
+
+# Videos live on Cloudflare R2, not in git
+public_html/videos/*
+!public_html/videos/sky.mp4
+
+# Windows download junk
+*:Zone.Identifier
+
+# Windows download junk
+*:Zone.Identifier

@@ -94,7 +94,6 @@ body, html {
 li {
     padding: 6px;
     margin: 6px;
-    color: #c72dff;
 }
 
 .landing-menu ul {
@@ -115,7 +114,7 @@ li {
 .menu-btn {
     display: block;
     text-decoration: none;
-    color: #c72dff;
+    color: #ffffff;
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(8px); /* Soft glass effect over the video */
     -webkit-backdrop-filter: blur(8px);

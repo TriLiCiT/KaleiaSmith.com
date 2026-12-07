@@ -7,16 +7,28 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <meta name="description" content="Photo memorial gallery dedicated to Kaleia Alyssa Smith" />
    <meta name="keywords" content="Baby, Infant, Newborn, Family, Photos, Memorial" />
-   
+
    <title>Photos of Kaleia Alyssa Smith</title>
-   
+
    <!-- SHARED MASTER STYLESHEET -->
    <link rel="stylesheet" href="../css/home.css" />
-   
-   <!-- SPECIFIC GALLERY STYLESHEET -->
    <link rel="stylesheet" href="../css/photos.css" />
 </head>
-<body>
+<body class="has-nav">
+
+   <!-- SITE NAVIGATION (js/site.js highlights the page you're on) -->
+   <nav class="site-nav" aria-label="Site">
+      <ul>
+         <li><a href="landing.html">🏠 Home</a></li>
+         <li><a href="about.html">Kaleia's Story</a></li>
+         <li><a href="photos.html">Photos</a></li>
+         <li><a href="videos.html">Videos</a></li>
+         <li><a href="seizures.html">Seizure Knowledge</a></li>
+         <li><a href="community.html">Community</a></li>
+         <li><a href="forum.html">Forum</a></li>
+         <li><a href="kaleia-bot.html">Kaleia Bot</a></li>
+      </ul>
+   </nav>
 
    <!-- FULL SCREEN HEADER & BACKGROUND CANVAS -->
    <header class="hero">
@@ -29,7 +41,7 @@
 
       <!-- 2. The Tint Overlay Layer -->
       <div class="video-overlay"></div>
-      
+
       <!-- 3. The Interactive Foreground Content Layer -->
       <div class="hero-content">
          <!-- NAVIGATION BACK TO HOME -->
@@ -39,23 +51,22 @@
 
          <h1>Memories of Kaleia</h1>
          <p class="tagline">Cherished moments of our beautiful angel.</p>
-         
-         <!-- CATEGORY FILTER BUTTONS -->
-         <div class="category-menu" style="margin-bottom: 2rem; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-            <button class="menu-btn filter-btn active" onclick="filterGallery('newborn')">Kaleia Alyssa Smith</button>
-            <button class="menu-btn filter-btn" onclick="filterGallery('family')">Grandparents Memories</button>
-            <button class="menu-btn filter-btn" onclick="filterGallery('memorial')">Funny Kaleia Memories
-            </button>
+
+         <!-- CATEGORY FILTER BUTTONS (tap a photo to see it full size) -->
+         <div class="category-menu">
+            <button class="menu-btn filter-btn active" data-filter="newborn">Kaleia Alyssa Smith</button>
+            <button class="menu-btn filter-btn" data-filter="family">Grandparents Memories</button>
+            <button class="menu-btn filter-btn" data-filter="memorial">Funny Kaleia Memories</button>
          </div>
-         
+
          <!-- PHOTO GALLERY GRID CONTAINER -->
          <div class="gallery-container">
             <div class="gallery-grid">
-               
+
                <!-- Photo 1 (MAIN PHOTO LANDING - Visible by default) -->
                <div class="gallery-item" data-category="newborn">
-                    <img src="../photos/kaleia_closeup.jpg" alt="Kaleia" loading="lazy" />
-                    <div class="img-caption">Kaleia Alyssa Smith</div>    
+                  <img src="../photos/kaleia_closeup.jpg" alt="Kaleia" loading="lazy" />
+                  <div class="img-caption">Kaleia Alyssa Smith</div>
                </div>
 
                <!-- Photo 2 (GRANDPARENTS MEMORIES | Family Category - Hidden by default) -->
@@ -65,7 +76,7 @@
                   <img src="../photos/kaleia_grandad_2.jpg" alt="Kaleia & Grandad" loading="lazy" />
                   <div class="img-caption">Kaleia & Grandad</div>
                </div>
-                              <div class="gallery-item" data-category="family" style="display:none;">
+               <div class="gallery-item" data-category="family" style="display:none;">
                   <img src="../photos/kaleia_grandmom_1.jpg" alt="Kaleia & Grandma" loading="lazy" />
                   <img src="../photos/kaleia_grandmom_2.jpg" alt="Kaleia & Grandma" loading="lazy" />
                   <img src="../photos/kaleia_grandmom_3.jpg" alt="Kaleia & Grandma" loading="lazy" />
@@ -91,7 +102,8 @@
       </div>
    </header>
 
-   <!-- LINK TO EXTERNAL JAVASCRIPT FILE -->
+   <!-- SHARED SCRIPT (background video + nav highlight) -->
+   <script src="../js/site.js"></script>
    <script src="../js/gallery.js"></script>
 
 </body>

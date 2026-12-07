@@ -1,4 +1,12 @@
 /* ==========================================================================
+   SHARED MASTER STYLESHEET (every page loads this one)
+   1. Reset & base          5. Site navigation bar
+   2. Hero video background 6. Shared page pieces (filters, back buttons, media)
+   3. Hero content          7. Mobile
+   4. Landing menu          8. Reduced motion
+   ========================================================================== */
+
+/* ==========================================================================
    1. RESET & BASE STYLES
    ========================================================================== */
 * {
@@ -7,13 +15,32 @@
     box-sizing: border-box;
 }
 
-body, html {
+html {
     width: 100%;
-    height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #0b1325; /* Dark fallback background */
     color: #ffffff;
-    overflow-x: hidden;
+    overflow-x: hidden; /* Only on body, so the page itself scrolls normally */
+}
+
+/* Links stay readable on the dark sky */
+a {
+    color: #00d9ff;
+}
+
+a:hover {
+    color: #ee00d7;
+}
+
+img,
+video {
+    max-width: 100%;
 }
 
 /* ==========================================================================
@@ -57,6 +84,24 @@ body, html {
     z-index: 2; /* Sits directly over video container */
 }
 
+/* Fixed version of the sky for long pages (Kaleia Bot page): stays put while content scrolls */
+.page-bg,
+.page-bg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.page-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.page-bg-overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(5, 10, 28, 0.72));
+}
+
 /* ==========================================================================
    3. HERO CONTENT & TYPOGRAPHY
    ========================================================================== */
@@ -76,6 +121,14 @@ body, html {
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
+.hero-content h2 {
+    font-size: 1.75rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 1.25rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
 .tagline {
     font-size: 1.25rem;
     font-weight: 400;
@@ -84,30 +137,53 @@ body, html {
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
+/* Links inside a tagline stand out from the cyan text */
+.tagline a {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.tagline a:hover {
+    color: #ee00d7;
+}
+
+/* "Coming soon" pages stack two taglines, so keep them closer together */
+.tagline + .tagline {
+    margin-top: -1.75rem;
+}
+
+/* Photos shown inside the hero (the shining Kaleia gif on the coming-soon pages) */
+.hero-content > img {
+    display: block;
+    width: min(100%, 420px);
+    height: auto;
+    margin: 0.5rem auto 0;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
 /* ==========================================================================
-   4. INTERACTIVE GRID NAVIGATION
+   4. INTERACTIVE GRID NAVIGATION (landing page)
    ========================================================================== */
 .landing-menu {
     width: 100%;
 }
 
-li {
-    padding: 6px;
-    margin: 6px;
-}
-
 .landing-menu ul {
     list-style: none;
-    /* Creates a responsive 2-column layout on desktops, collapses to 1-column on mobile */
+    display: grid;
+    /* Responsive 2-column layout on desktops, collapses to 1 column on mobile */
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.25rem;
     max-width: 800px;
     margin: 0 auto;
 }
 
-/* Custom styling for the long informational button so it stands out evenly */
-.landing-menu ul li:nth-child(4) {
-    grid-column: span 1;
+/* An odd last button (like Kaleia Bot) sits centered on its own row */
+.landing-menu ul li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 390px);
 }
 
 /* Turn links into clean, modern pill-buttons */
@@ -122,41 +198,189 @@ li {
     padding: 1.1rem 1.5rem;
     border-radius: 50px;
     font-size: 1.05rem;
+    font-family: inherit;
     font-weight: 500;
     letter-spacing: 0.5px;
+    cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
 /* Elegant hover animation */
-.menu-btn:hover {
+.menu-btn:hover,
+.menu-btn:focus-visible {
     background: rgba(144, 0, 255, 0.95);
-    color: #00f2ff; /* Text color flips to dark on hover */
+    color: #00f2ff;
     border-color: #9000ad;
-    transform: translateY(3px) scale(1.10); /* Subtle lifting motion */
+    transform: translateY(-3px) scale(1.06); /* Subtle lifting motion */
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    outline: none;
+}
+
+/* Small label under a landing button */
+.menu-btn small {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 400;
+    opacity: 0.75;
+    margin-top: 2px;
 }
 
 /* ==========================================================================
-   5. MOBILE RESPONSIVENESS
+   5. SITE NAVIGATION BAR (every page except the landing page)
+   ========================================================================== */
+.site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding: 0.6rem 0.75rem;
+    background: rgba(11, 19, 37, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0.35rem;
+    min-width: 0;          /* lets the bar shrink and scroll sideways on phones */
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.site-nav ul::-webkit-scrollbar {
+    display: none;
+}
+
+.site-nav a {
+    display: block;
+    white-space: nowrap;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0.45rem 0.95rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.site-nav a:hover {
+    background: rgba(144, 0, 255, 0.7);
+    color: #00f2ff;
+}
+
+.site-nav a.active {
+    background: rgba(0, 217, 255, 0.22);
+    border-color: #00f2ff;
+    color: #ffffff;
+}
+
+/* Leave room under the fixed bar */
+body.has-nav .hero {
+    padding-top: calc(2rem + 64px);
+}
+
+/* ==========================================================================
+   6. SHARED PAGE PIECES
+   ========================================================================== */
+/* Category filter buttons (photos & videos) */
+.category-menu {
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.category-menu .menu-btn {
+    padding: 0.8rem 1.4rem;
+    font-size: 0.98rem;
+}
+
+.filter-btn.active {
+    background: rgba(0, 217, 255, 0.4) !important;
+    border-color: #00f2ff !important;
+}
+
+/* "← Kaleia A. Smith Home" buttons */
+.back-nav {
+    margin-bottom: 1.5rem;
+}
+
+.back-nav .menu-btn {
+    display: inline-block;
+    max-width: 280px;
+}
+
+/* Featured video on Kaleia's Story */
+.feature-video {
+    display: block;
+    width: min(100%, 720px);
+    height: auto;
+    margin: 2rem auto 0;
+    border-radius: 14px;
+    background: #000000;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   7. MOBILE RESPONSIVENESS
    ========================================================================== */
 @media (max-width: 600px) {
     .hero-content h1 {
         font-size: 2.25rem;
     }
-    
+
+    .hero-content h2 {
+        font-size: 1.35rem;
+    }
+
     .tagline {
         font-size: 1.05rem;
         margin-bottom: 2rem;
     }
-    
+
+    .tagline + .tagline {
+        margin-top: -1rem;
+    }
+
     .landing-menu ul {
         grid-template-columns: 1fr; /* Forces single column stack on mobile phones */
         gap: 0.85rem;
     }
-    
+
     .menu-btn {
         padding: 0.9rem 1.2rem;
         font-size: 0.95rem;
+    }
+
+    .site-nav {
+        justify-content: flex-start;
+    }
+
+    .site-nav a {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+    }
+}
+
+/* ==========================================================================
+   8. REDUCED MOTION (respects the visitor's device setting)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
     }
 }

@@ -21,6 +21,14 @@
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeIn 0.45s ease both;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Glow around whichever video is playing */
+.video-item.playing {
+    border-color: #00f2ff;
+    box-shadow: 0 0 22px rgba(0, 217, 255, 0.35);
 }
 
 .video-item video {
@@ -29,6 +37,11 @@
     background: #000000; /* Black box fallback layer while elements load */
     display: block;
     object-fit: cover;
+}
+
+/* Full-screen playback shows the whole frame instead of cropping it */
+.video-item video:fullscreen {
+    object-fit: contain;
 }
 
 .video-caption {
@@ -47,10 +60,7 @@
     background: rgba(0, 0, 0, 0.3);
 }
 
-/* ==========================================================================
-   CATEGORY FILTER STYLING
-   ========================================================================== */
-.filter-btn.active {
-    background: rgba(0, 217, 255, 0.4) !important;
-    border-color: #00f2ff !important;
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
 }

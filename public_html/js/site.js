@@ -1,36 +1,58 @@
-// Shared behavior for every page: background video care + highlighting the current page in the nav bar
-(function () {
-    // ---------- Background sky video ----------
-    const backgrounds = document.querySelectorAll('.video-container video, .page-bg video');
+// Shared behaviour for every page (and the forum). Loaded in <head>, so the page knows
+// straight away that JavaScript is on; everything else waits until the page has loaded.
+document.documentElement.classList.add('js');
+
+document.addEventListener('DOMContentLoaded', function () {
+    // ---------- The sky video behind the page ----------
+    const skies = document.querySelectorAll('.page-bg video');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    function updateBackgrounds() {
-        backgrounds.forEach(video => {
+    function updateSky() {
+        skies.forEach(video => {
             if (reduceMotion.matches || document.hidden) {
                 video.pause(); // respect "reduce motion", and save battery when the tab isn't visible
             } else {
-                video.play().catch(() => {}); // some browsers block autoplay; the page still works
+                video.play().catch(() => {}); // some browsers block autoplay; the still sky shows instead
             }
         });
     }
 
-    updateBackgrounds();
-    document.addEventListener('visibilitychange', updateBackgrounds);
-    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', updateBackgrounds);
+    updateSky();
+    document.addEventListener('visibilitychange', updateSky);
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', updateSky);
 
-    // ---------- Nav bar: highlight the page you're on ----------
-    const currentPage = location.pathname.split('/').pop() || 'landing.html';
-    const navList = document.querySelector('.site-nav ul');
+    // ---------- Header: solid once the page scrolls ----------
+    const header = document.querySelector('.site-header');
+    if (!header) return;
 
-    document.querySelectorAll('.site-nav a').forEach(link => {
-        if (link.getAttribute('href') === currentPage) {
-            link.classList.add('active');
-            link.setAttribute('aria-current', 'page');
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-            // On phones, slide the bar so the current page's link is visible
-            if (navList) {
-                navList.scrollLeft = link.offsetLeft - (navList.clientWidth - link.clientWidth) / 2;
-            }
+    // ---------- Header: the Menu button on phones ----------
+    const toggle = header.querySelector('.menu-toggle');
+    const nav = header.querySelector('.site-nav');
+    if (!toggle || !nav) return;
+
+    function setOpen(open) {
+        header.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.querySelector('.label').textContent = open ? 'Close' : 'Menu';
+    }
+
+    toggle.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
+
+    // Close it with Escape, by tapping outside, or after picking a link
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && header.classList.contains('is-open')) {
+            setOpen(false);
+            toggle.focus();
         }
     });
-})();
+    document.addEventListener('click', e => {
+        if (header.classList.contains('is-open') && !header.contains(e.target)) setOpen(false);
+    });
+    nav.addEventListener('click', e => {
+        if (e.target.closest('a')) setOpen(false);
+    });
+});

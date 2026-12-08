@@ -4,7 +4,10 @@
  */
 declare(strict_types=1);
 
-const KF_ASSET_VERSION = '1';
+const KF_ASSET_VERSION = '2';
+
+/** The main site's stylesheet and script version (css/home.css, js/site.js). */
+const KF_SITE_ASSET_VERSION = '3';
 
 /** Short messages shown after an action, picked by ?done=... in the address. */
 const KF_NOTICES = [
@@ -45,33 +48,16 @@ function kf_header(string $title, array $opts = []): void
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <meta name="robots" content="noindex, nofollow" />
+   <meta name="theme-color" content="#070b1d" />
    <title><?= e($title) ?> | <?= e($forumName) ?></title>
-   <link rel="stylesheet" href="<?= e(kf_site_url('css/home.css?v=2')) ?>" />
+   <link rel="preload" href="<?= e(kf_site_url('fonts/fraunces.woff2')) ?>" as="font" type="font/woff2" crossorigin />
+   <link rel="preload" href="<?= e(kf_site_url('fonts/nunito-sans.woff2')) ?>" as="font" type="font/woff2" crossorigin />
+   <link rel="stylesheet" href="<?= e(kf_site_url('css/home.css?v=' . KF_SITE_ASSET_VERSION)) ?>" />
    <link rel="stylesheet" href="<?= e(kf_url('assets/forum.css', ['v' => $v])) ?>" />
+   <script src="<?= e(kf_site_url('js/site.js?v=' . KF_SITE_ASSET_VERSION)) ?>"></script>
 </head>
-<body class="has-nav kf-body">
-
-   <!-- SITE NAVIGATION (same links as the rest of the site) -->
-   <nav class="site-nav" aria-label="Site">
-      <ul>
-         <li><a href="<?= e(kf_site_url('html/landing.html')) ?>">🏠 Home</a></li>
-         <li><a href="<?= e(kf_site_url('html/about.html')) ?>">Kaleia's Story</a></li>
-         <li><a href="<?= e(kf_site_url('html/photos.html')) ?>">Photos</a></li>
-         <li><a href="<?= e(kf_site_url('html/videos.html')) ?>">Videos</a></li>
-         <li><a href="<?= e(kf_site_url('html/seizures.html')) ?>">Seizure Knowledge</a></li>
-         <li><a href="<?= e(kf_site_url('html/community.html')) ?>">Community</a></li>
-         <li><a href="<?= e(kf_url('')) ?>" class="active" aria-current="page">Forum</a></li>
-         <li><a href="<?= e(kf_site_url('html/kaleia-bot.html')) ?>">Kaleia Bot</a></li>
-      </ul>
-   </nav>
-
-   <!-- THE SAME SKY, FIXED BEHIND THE WHOLE PAGE -->
-   <div class="page-bg">
-      <video autoplay loop muted playsinline>
-         <source src="<?= e(kf_site_url('videos/sky.mp4')) ?>" type="video/mp4"/>
-      </video>
-   </div>
-   <div class="page-bg-overlay"></div>
+<body class="kf-body">
+<?php kf_site_header(); ?>
 
    <div class="kf">
       <header class="kf-top">
@@ -113,17 +99,103 @@ function kf_footer(): void
     $v = KF_ASSET_VERSION;
     ?>
       </main>
-
-      <footer class="kf-footer">
-         <p>A private, invite-only space in loving memory of Kaleia Alyssa Smith 💜</p>
-         <p><a href="<?= e(kf_site_url('html/landing.html')) ?>">← Back to KaleiaSmith.com</a></p>
-      </footer>
    </div>
 
-   <script src="<?= e(kf_site_url('js/site.js?v=2')) ?>"></script>
+<?php kf_site_footer(); ?>
+
    <script src="<?= e(kf_url('assets/forum.js', ['v' => $v])) ?>"></script>
 </body>
 </html>
+<?php
+}
+
+/** A line icon from the site's icon set (img/icons.svg). */
+function kf_icon(string $name, string $class = 'icon'): string
+{
+    return '<svg class="' . e($class) . '" aria-hidden="true"><use href="' . e(kf_site_url('img/icons.svg') . '#' . $name) . '"/></svg>';
+}
+
+/** The sky and the site header: the same as every page of kaleiasmith.com (see html/landing.html). */
+function kf_site_header(): void
+{
+    $links = [
+        'html/about.html'      => "Kaleia's Story",
+        'html/photos.html'     => 'Photos',
+        'html/videos.html'     => 'Videos',
+        'html/seizures.html'   => 'Seizure Knowledge',
+        'html/community.html'  => 'Community',
+        'html/kaleia-bot.html' => 'Kaleia Bot',
+    ];
+    ?>
+   <a class="skip-link" href="#main">Skip to the content</a>
+
+   <!-- THE SKY, FIXED BEHIND THE WHOLE PAGE -->
+   <div class="page-bg" aria-hidden="true">
+      <video autoplay loop muted playsinline poster="<?= e(kf_site_url('img/sky-poster.jpg')) ?>">
+         <source src="<?= e(kf_site_url('videos/sky.mp4')) ?>" type="video/mp4" />
+      </video>
+   </div>
+   <div class="page-bg-overlay" aria-hidden="true"></div>
+
+   <!-- SITE HEADER (same links as the rest of the site) -->
+   <header class="site-header">
+      <div class="wrap header-bar">
+         <a class="brand" href="<?= e(kf_site_url('html/landing.html')) ?>"><?= kf_icon('sparkle') ?>Kaleia Alyssa Smith</a>
+         <nav class="site-nav" id="site-nav" aria-label="Site">
+            <ul>
+<?php foreach ($links as $path => $label): ?>
+               <li><a href="<?= e(kf_site_url($path)) ?>"><?= e($label) ?></a></li>
+<?php endforeach; ?>
+            </ul>
+         </nav>
+         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <?= kf_icon('menu', 'icon icon-menu') ?><?= kf_icon('close', 'icon icon-close') ?><span class="label">Menu</span>
+         </button>
+         <a class="btn btn-primary btn-sm header-forum" href="<?= e(kf_url('')) ?>" aria-current="page"><?= kf_icon('lock') ?>Forum</a>
+      </div>
+   </header>
+<?php
+}
+
+/** The site footer: the same as every page of kaleiasmith.com. */
+function kf_site_footer(): void
+{
+    $u = fn(string $path): string => e(kf_site_url($path));
+    ?>
+   <footer class="site-footer">
+      <div class="wrap">
+         <div class="footer-grid">
+            <div class="footer-brand">
+               <a class="brand" href="<?= $u('html/landing.html') ?>"><?= kf_icon('sparkle') ?>Kaleia Alyssa Smith</a>
+               <p>Spreading knowledge, faith, and support to families.</p>
+            </div>
+            <nav class="footer-col" aria-label="Remember Kaleia">
+               <h2>Remember</h2>
+               <ul>
+                  <li><a href="<?= $u('html/about.html') ?>">Kaleia's Story</a></li>
+                  <li><a href="<?= $u('html/photos.html') ?>">Photos</a></li>
+                  <li><a href="<?= $u('html/videos.html') ?>">Videos</a></li>
+               </ul>
+            </nav>
+            <nav class="footer-col" aria-label="Learn and connect">
+               <h2>Learn &amp; connect</h2>
+               <ul>
+                  <li><a href="<?= $u('html/seizures.html') ?>">Seizure Knowledge</a></li>
+                  <li><a href="<?= $u('html/community.html') ?>">Community</a></li>
+                  <li><a href="<?= e(kf_url('')) ?>">Forum</a></li>
+               </ul>
+            </nav>
+            <nav class="footer-col" aria-label="More">
+               <h2>More</h2>
+               <ul>
+                  <li><a href="<?= $u('html/landing.html') ?>">Home</a></li>
+                  <li><a href="<?= $u('html/kaleia-bot.html') ?>">Kaleia Bot</a></li>
+               </ul>
+            </nav>
+         </div>
+         <p class="footer-base"><?= kf_icon('heart') ?>A private, invite-only space in loving memory of Kaleia Alyssa Smith</p>
+      </div>
+   </footer>
 <?php
 }
 
@@ -166,7 +238,7 @@ function kf_bare_header(string $title): void
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <meta name="robots" content="noindex, nofollow" />
    <title><?= e($title) ?></title>
-   <link rel="stylesheet" href="/css/home.css?v=2" />
+   <link rel="stylesheet" href="/css/home.css?v=<?= KF_SITE_ASSET_VERSION ?>" />
    <link rel="stylesheet" href="assets/forum.css?v=<?= KF_ASSET_VERSION ?>" />
 </head>
 <body class="kf-body">

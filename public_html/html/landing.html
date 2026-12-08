@@ -1,55 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <!-- META TAGS -->
    <meta charset="UTF-8" />
-   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <meta name="description" content="A website dedicated to the memorial of Kaleia Alyssa Smith along with providing essential knowledge to other families" />
+   <meta name="description" content="A website dedicated to the memorial of Kaleia Alyssa Smith along with providing essential knowledge and support to other families" />
    <meta name="keywords" content="Baby, Infant, Newborn, Medical, Children, Education, Seizure, Medication, Community, Family" />
-
+   <meta name="theme-color" content="#070b1d" />
    <title>Kaleia Alyssa Smith | Memorial</title>
 
-   <!-- SHARED MASTER STYLESHEET -->
-   <link rel="stylesheet" href="../css/home.css?v=2" />
+   <!-- FONTS, SHARED STYLES (see DESIGN.md) AND THE SHARED SCRIPT -->
+   <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+   <link rel="preload" href="../fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
+   <link rel="stylesheet" href="../css/home.css?v=3" />
+   <script src="../js/site.js?v=3"></script>
 </head>
-<body>
+<body class="page-home">
 
+   <a class="skip-link" href="#main">Skip to the content</a>
 
-   <!-- FULL SCREEN HEADER & BACKGROUND CANVAS -->
-   <header class="hero">
-      <!-- 1. The Video Base Layer -->
-      <div class="video-container">
-         <video autoplay loop muted playsinline>
-            <source src="../videos/sky.mp4" type="video/mp4"/>
-         </video>
-      </div>
+   <!-- THE SKY, FIXED BEHIND THE WHOLE PAGE -->
+   <div class="page-bg" aria-hidden="true">
+      <video autoplay loop muted playsinline poster="../img/sky-poster.jpg">
+         <source src="../videos/sky.mp4" type="video/mp4" />
+      </video>
+   </div>
+   <div class="page-bg-overlay" aria-hidden="true"></div>
 
-      <!-- 2. The Tint Overlay Layer -->
-      <div class="video-overlay"></div>
-
-      <!-- 3. The Interactive Foreground Content Layer -->
-      <div class="hero-content">
-         <h1>Kaleia Alyssa Smith</h1>
-         <p class="tagline">Spreading knowledge, faith, and support to families.</p>
-
-         <!-- INTERACTIVE LANDING MENU -->
-         <nav class="landing-menu" aria-label="Main menu">
+   <!-- SITE HEADER (the same on every page: mark the page you're on with aria-current="page") -->
+   <header class="site-header">
+      <div class="wrap header-bar">
+         <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+         <nav class="site-nav" id="site-nav" aria-label="Site">
             <ul>
-               <li><a href="../html/about.html" class="menu-btn">Kaleia's Story</a></li>
-               <li><a href="../html/photos.html" class="menu-btn">Photos</a></li>
-               <li><a href="../html/videos.html" class="menu-btn">Videos</a></li>
-               <li><a href="../html/seizures.html" class="menu-btn">Infant Seizure Knowledge</a></li>
-               <li><a href="../html/community.html" class="menu-btn">Community Information</a></li>
-               <li><a href="../html/forum.html" class="menu-btn">Community Forum</a></li>
-               <li><a href="../html/kaleia-bot.html" class="menu-btn">Kaleia Bot</a></li>
+               <li><a href="../html/about.html">Kaleia's Story</a></li>
+               <li><a href="../html/photos.html">Photos</a></li>
+               <li><a href="../html/videos.html">Videos</a></li>
+               <li><a href="../html/seizures.html">Seizure Knowledge</a></li>
+               <li><a href="../html/community.html">Community</a></li>
+               <li><a href="../html/kaleia-bot.html">Kaleia Bot</a></li>
             </ul>
          </nav>
+         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <svg class="icon icon-menu" aria-hidden="true"><use href="../img/icons.svg#menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="../img/icons.svg#close"/></svg><span class="label">Menu</span>
+         </button>
+         <a class="btn btn-primary btn-sm header-forum" href="../forum/"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#lock"/></svg>Forum</a>
       </div>
    </header>
 
-   <!-- SHARED SCRIPT (background video + nav highlight) -->
-   <script src="../js/site.js?v=2"></script>
+   <main id="main">
+      <!-- HERO: her name over the sky -->
+      <section class="home-hero">
+         <div class="wrap">
+            <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#heart"/></svg>In loving memory</p>
+            <h1><span>Kaleia</span> <span>Alyssa Smith</span></h1>
+            <p class="lead">Spreading knowledge, faith, and support to families.</p>
+            <div class="actions">
+               <a class="btn btn-primary" href="../html/about.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#book"/></svg>Kaleia's Story</a>
+               <a class="btn btn-ghost" href="../html/community.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#users"/></svg>Join the community</a>
+            </div>
+            <a class="scroll-cue" href="#remember">Scroll to remember her</a>
+         </div>
+      </section>
+
+      <!-- REMEMBERING KALEIA: photos and videos -->
+      <section class="section" id="remember">
+         <div class="wrap split">
+            <div>
+               <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Remembering Kaleia</p>
+               <h2 class="section-title">Cherished moments of our beautiful angel.</h2>
+               <p class="lead">Photos and videos of Kaleia, shared by her family.</p>
+               <div class="actions">
+                  <a class="btn btn-primary" href="../html/photos.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#image"/></svg>See her photos</a>
+                  <a class="btn btn-ghost" href="../html/videos.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#play"/></svg>Watch her videos</a>
+               </div>
+            </div>
+            <div class="mosaic">
+               <a href="../html/photos.html" aria-label="Photos of Kaleia"><img src="../photos/thumbs/kaleia_closeup.jpg" alt="Kaleia sleeping, up close" width="960" height="720" loading="lazy" decoding="async" /></a>
+               <a href="../html/photos.html" aria-label="Photos of Kaleia"><img src="../photos/thumbs/kaleia_mom_arms.jpg" alt="Kaleia in her mom's arms" width="720" height="960" loading="lazy" decoding="async" /></a>
+               <a href="../html/photos.html" aria-label="Photos of Kaleia"><img src="../photos/thumbs/kaleia_grandad_1.jpg" alt="Kaleia asleep on her grandad" width="960" height="960" loading="lazy" decoding="async" /></a>
+            </div>
+         </div>
+      </section>
+
+      <!-- THE PRIVATE FORUM -->
+      <section class="section" id="forum">
+         <div class="wrap">
+            <div class="panel forum-band">
+               <div>
+                  <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#lock"/></svg>Private community forum</p>
+                  <h2>Kaleia's Community Forum</h2>
+                  <p class="lead">A small, safe place for family, friends and families like ours to share memories of Kaleia, ask questions, and support one another.</p>
+                  <div class="actions">
+                     <a class="btn btn-primary" href="../forum/"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#log-in"/></svg>Sign in to the forum</a>
+                     <a class="btn btn-ghost" href="../html/community.html#join">How joining works</a>
+                  </div>
+                  <p class="lock-note"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#link"/></svg>Joining is by personal invite link only.</p>
+               </div>
+               <div>
+                  <h3 class="sr-only">Inside the forum</h3>
+                  <ul class="board-list">
+                     <li><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#heart"/></svg></span><div><strong>Welcome &amp; Introductions</strong><span>Say hello and share a little about yourself and your family.</span></div></li>
+                     <li><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg></span><div><strong>Remembering Kaleia</strong><span>Memories, stories and messages for Kaleia.</span></div></li>
+                     <li><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#users"/></svg></span><div><strong>Support &amp; Encouragement</strong><span>A gentle place to share what you are going through and to lift each other up.</span></div></li>
+                     <li><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#bulb"/></svg></span><div><strong>Infant Seizures: Experiences &amp; Questions</strong><span>Share experiences, questions and helpful resources. Not medical advice.</span></div></li>
+                     <li><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#chat"/></svg></span><div><strong>General Chat</strong><span>Anything else on your mind.</span></div></li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- EXPLORE THE REST OF THE SITE -->
+      <section class="section">
+         <div class="wrap">
+            <div class="section-head">
+               <p class="kicker">Explore</p>
+               <h2>More on KaleiaSmith.com</h2>
+            </div>
+            <ul class="index-list">
+               <li><a href="../html/about.html"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#book"/></svg></span><div><h3>Kaleia's Story <span class="tag tag-rose">Being written</span></h3><p>Her story, told by her family.</p></div><span class="link-arrow">Read<svg class="icon" aria-hidden="true"><use href="../img/icons.svg#arrow-right"/></svg></span></a></li>
+               <li><a href="../html/seizures.html"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#bulb"/></svg></span><div><h3>Infant Seizure Knowledge <span class="tag tag-rose">Coming soon</span></h3><p>Information and links about infant seizures, including what we experienced with Kaleia.</p></div><span class="link-arrow">Learn<svg class="icon" aria-hidden="true"><use href="../img/icons.svg#arrow-right"/></svg></span></a></li>
+               <li><a href="../html/community.html"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#users"/></svg></span><div><h3>Community</h3><p>A small, private community for families to share their experiences and support one another.</p></div><span class="link-arrow">Join<svg class="icon" aria-hidden="true"><use href="../img/icons.svg#arrow-right"/></svg></span></a></li>
+               <li><a href="../html/kaleia-bot.html"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#bot"/></svg></span><div><h3>Kaleia Bot</h3><p>A multi-purpose Discord bot: AI answers, mini-games, reminders, support tickets and more.</p></div><span class="link-arrow">Explore<svg class="icon" aria-hidden="true"><use href="../img/icons.svg#arrow-right"/></svg></span></a></li>
+            </ul>
+         </div>
+      </section>
+   </main>
+
+   <!-- SITE FOOTER (the same on every page) -->
+   <footer class="site-footer">
+      <div class="wrap">
+         <div class="footer-grid">
+            <div class="footer-brand">
+               <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+               <p>Spreading knowledge, faith, and support to families.</p>
+            </div>
+            <nav class="footer-col" aria-label="Remember Kaleia">
+               <h2>Remember</h2>
+               <ul>
+                  <li><a href="../html/about.html">Kaleia's Story</a></li>
+                  <li><a href="../html/photos.html">Photos</a></li>
+                  <li><a href="../html/videos.html">Videos</a></li>
+               </ul>
+            </nav>
+            <nav class="footer-col" aria-label="Learn and connect">
+               <h2>Learn &amp; connect</h2>
+               <ul>
+                  <li><a href="../html/seizures.html">Seizure Knowledge</a></li>
+                  <li><a href="../html/community.html">Community</a></li>
+                  <li><a href="../forum/">Forum sign in</a></li>
+               </ul>
+            </nav>
+            <nav class="footer-col" aria-label="More">
+               <h2>More</h2>
+               <ul>
+                  <li><a href="../html/landing.html">Home</a></li>
+                  <li><a href="../html/kaleia-bot.html">Kaleia Bot</a></li>
+               </ul>
+            </nav>
+         </div>
+         <p class="footer-base"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#heart"/></svg>In loving memory of Kaleia Alyssa Smith</p>
+      </div>
+   </footer>
 
 </body>
 </html>

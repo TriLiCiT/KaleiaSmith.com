@@ -1,149 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <!-- META TAGS -->
    <meta charset="UTF-8" />
-   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <meta name="description" content="Video memorial gallery dedicated to Kaleia Alyssa Smith" />
    <meta name="keywords" content="Baby, Infant, Newborn, Family, Videos, Memorial" />
-
+   <meta name="theme-color" content="#070b1d" />
    <title>Videos of Kaleia Alyssa Smith</title>
 
-   <!-- SHARED MASTER STYLESHEET -->
-   <link rel="stylesheet" href="../css/home.css?v=2" />
-   <link rel="stylesheet" href="../css/videos.css?v=2" />
+   <!-- FONTS, SHARED STYLES (see DESIGN.md) AND THE SHARED SCRIPT -->
+   <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+   <link rel="preload" href="../fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
+   <link rel="stylesheet" href="../css/home.css?v=3" />
+   <link rel="stylesheet" href="../css/videos.css?v=3" />
+   <script src="../js/site.js?v=3"></script>
 </head>
-<body class="has-nav">
+<body>
 
-   <!-- SITE NAVIGATION (js/site.js highlights the page you're on) -->
-   <nav class="site-nav" aria-label="Site">
-      <ul>
-         <li><a href="landing.html">🏠 Home</a></li>
-         <li><a href="about.html">Kaleia's Story</a></li>
-         <li><a href="photos.html">Photos</a></li>
-         <li><a href="videos.html">Videos</a></li>
-         <li><a href="seizures.html">Seizure Knowledge</a></li>
-         <li><a href="community.html">Community</a></li>
-         <li><a href="forum.html">Forum</a></li>
-         <li><a href="kaleia-bot.html">Kaleia Bot</a></li>
-      </ul>
-   </nav>
+   <a class="skip-link" href="#main">Skip to the content</a>
 
-   <!-- FULL SCREEN HEADER & BACKGROUND CANVAS -->
-   <header class="hero">
-      <!-- 1. The Video Base Layer -->
-      <div class="video-container">
-         <video autoplay loop muted playsinline>
-            <source src="../videos/sky.mp4" type="video/mp4"/>
-         </video>
-      </div>
+   <!-- THE SKY, FIXED BEHIND THE WHOLE PAGE -->
+   <div class="page-bg" aria-hidden="true">
+      <video autoplay loop muted playsinline poster="../img/sky-poster.jpg">
+         <source src="../videos/sky.mp4" type="video/mp4" />
+      </video>
+   </div>
+   <div class="page-bg-overlay" aria-hidden="true"></div>
 
-      <!-- 2. The Tint Overlay Layer -->
-      <div class="video-overlay"></div>
-
-      <!-- 3. The Interactive Foreground Content Layer -->
-      <div class="hero-content">
-         <!-- NAVIGATION BACK TO HOME -->
-         <div class="back-nav">
-            <a href="landing.html" class="menu-btn back-btn">← Kaleia A. Smith Home</a>
-         </div>
-
-         <h1>Videos of Kaleia</h1>
-         <p class="tagline">Priceless videos of our now Angel in Heaven</p>
-
-         <!-- CATEGORY FILTER BUTTONS -->
-         <div class="category-menu">
-            <button class="menu-btn filter-btn active" data-filter="home-videos">Birth Compilation</button>
-            <button class="menu-btn filter-btn" data-filter="milestones">Baby-Bird</button>
-            <button class="menu-btn filter-btn" data-filter="tributes">Medical</button>
-            <button class="menu-btn filter-btn" data-filter="funny">Funny</button>
-         </div>
-
-         <!-- VIDEO GALLERY GRID CONTAINER -->
-         <div class="gallery-container">
-            <div class="gallery-grid">
-
-               <!-- Video 1 (Home Videos Category - Visible by default) -->
-               <div class="video-item" data-category="home-videos">
-                  <video controls preload="metadata" playsinline>
-                     <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_birth_compilation_4k.mp4#t=0.1" type="video/mp4">
-                  </video>
-                  <div class="video-caption">Compilation of our favorite memories.</div>
-               </div>
-               <!-- Video 2a (Milestones Category - Hidden by default) -->
-               <div class="video-item" data-category="milestones" style="display: none;">
-                  <video controls preload="metadata" playsinline>
-                     <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_smile_1.mp4#t=0.1" type="video/mp4">
-                  </video>
-                  <div class="video-caption">Kaleia's Beautiful Smile and Voice</div>
-               </div>
-               <!-- Video 2b (Milestones Category - Hidden by default) -->
-               <div class="video-item" data-category="milestones" style="display: none;">
-                  <video controls preload="metadata" playsinline>
-                     <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_wiggle_1.mp4#t=0.1" type="video/mp4">
-                  </video>
-                  <div class="video-caption">Kaleia Wiggling as usual haha.</div>
-               </div>
-               <!-- Video 2c (Milestones Category - Hidden by default) -->
-               <div class="video-item" data-category="milestones" style="display: none;">
-                  <video controls preload="metadata" playsinline>
-                     <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_sleeping.mp4#t=0.1" type="video/mp4">
-                  </video>
-                  <div class="video-caption">BABY BURRITO!</div>
-               </div>
-               <!-- Video 3 (Tributes Category - Hidden by default) -->
-               <div class="video-item" data-category="tributes" style="display: none;">
-                  <div style="padding: 1rem;">
-                     <div class="video-caption-temp" style="margin-bottom: 1rem;">As I continue to rebuild this site, I will upload her medical videos here. However, that is subject to change as building this site I am always changing my mind on stuff.</div>
-                     <div class="video-caption-temp">I will also possibly change the overall layout of the site as I upload more <a href="../html/photos.html">photos</a> and <a href="../html/videos.html">videos</a> as this is a rather large project so I have to take in a lot of factors to make this site function the way I envision.</div>
-                  </div>
-               </div>
-
-               <!-- Video 4a (Funny Category - Hidden by default) -->
-               <div class="video-item" data-category="funny" style="display: none;">
-                  <video controls preload="metadata" playsinline>
-                     <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_1.mp4#t=0.1" type="video/mp4">
-                  </video>
-                  <div class="video-caption">Kaleia & Dad listen to <a href="https://www.youtube.com/watch?v=8SbUC-UaAxE" target="_blank" rel="noopener">Tiesto - Dance 4 Life</a> for the first time.</div>
-               </div>
-               <!-- Video 4b (Funny Category - Hidden by default) -->
-               <div class="video-item" data-category="funny" style="display: none;">
-                  <video controls preload="metadata" playsinline>
-                     <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_2.mp4#t=0.1" type="video/mp4">
-                  </video>
-                  <div class="video-caption">ARGGGHH</div>
-               </div>
-               <!-- Video 4c (Funny Category - Hidden by default) -->
-               <div class="video-item" data-category="funny" style="display: none;">
-                  <video controls preload="metadata" playsinline>
-                     <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_3.mp4#t=0.1" type="video/mp4">
-                  </video>
-                  <div class="video-caption">Beaver Voice!</div>
-               </div>
-               <!-- Video 4d (Funny Category - Hidden by default) -->
-               <div class="video-item" data-category="funny" style="display: none;">
-                  <video controls preload="metadata" playsinline>
-                     <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_4.mp4#t=0.1" type="video/mp4">
-                  </video>
-                  <div class="video-caption">Kaleia & Dad went <i>EMO</i> :-D</div>
-               </div>
-               <!-- Video 4e (Funny Category - Hidden by default) -->
-               <div class="video-item" data-category="funny" style="display: none;">
-                  <video controls preload="metadata" playsinline>
-                     <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_5.mp4#t=0.1" type="video/mp4">
-                  </video>
-                  <div class="video-caption">Kaleia was gonna be the next POP-SENSATION!</div>
-               </div>
-
-            </div>
-         </div>
+   <!-- SITE HEADER (the same on every page: mark the page you're on with aria-current="page") -->
+   <header class="site-header">
+      <div class="wrap header-bar">
+         <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+         <nav class="site-nav" id="site-nav" aria-label="Site">
+            <ul>
+               <li><a href="../html/about.html">Kaleia's Story</a></li>
+               <li><a href="../html/photos.html">Photos</a></li>
+               <li><a href="../html/videos.html" aria-current="page">Videos</a></li>
+               <li><a href="../html/seizures.html">Seizure Knowledge</a></li>
+               <li><a href="../html/community.html">Community</a></li>
+               <li><a href="../html/kaleia-bot.html">Kaleia Bot</a></li>
+            </ul>
+         </nav>
+         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <svg class="icon icon-menu" aria-hidden="true"><use href="../img/icons.svg#menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="../img/icons.svg#close"/></svg><span class="label">Menu</span>
+         </button>
+         <a class="btn btn-primary btn-sm header-forum" href="../forum/"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#lock"/></svg>Forum</a>
       </div>
    </header>
 
-   <!-- SHARED SCRIPT (background video + nav highlight) -->
-   <script src="../js/site.js?v=2"></script>
-   <script src="../js/videos.js?v=2"></script>
+   <main id="main">
+      <section class="page-hero">
+         <div class="wrap">
+            <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#play"/></svg>Videos</p>
+            <h1>Videos of Kaleia</h1>
+            <p class="lead">Priceless videos of our now Angel in Heaven.</p>
+         </div>
+      </section>
 
+      <section class="section gallery-section">
+         <div class="wrap">
+            <!-- CATEGORY FILTERS (js/videos.js shows the matching videos) -->
+            <div class="filters" role="group" aria-label="Video categories">
+               <button class="filter-btn" type="button" data-filter="home-videos" aria-pressed="true">Birth Compilation</button>
+               <button class="filter-btn" type="button" data-filter="milestones" aria-pressed="false">Baby-Bird</button>
+               <button class="filter-btn" type="button" data-filter="tributes" aria-pressed="false">Medical</button>
+               <button class="filter-btn" type="button" data-filter="funny" aria-pressed="false">Funny</button>
+            </div>
+
+            <!-- VIDEO GALLERY: the videos live on Cloudflare R2 and only download when you press play -->
+            <div class="video-grid">
+               <figure class="video-card is-feature" data-category="home-videos">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_birth_compilation_4k.jpg">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_birth_compilation_4k.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Compilation of our favorite memories.</figcaption>
+               </figure>
+               <figure class="video-card is-wide" data-category="milestones" hidden>
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_smile_1.jpg">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_smile_1.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Kaleia's Beautiful Smile and Voice</figcaption>
+               </figure>
+               <figure class="video-card is-wide" data-category="milestones" hidden>
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_wiggle_1.jpg">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_wiggle_1.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Kaleia Wiggling as usual haha.</figcaption>
+               </figure>
+               <figure class="video-card is-tall" data-category="milestones" hidden>
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_sleeping.jpg">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_sleeping.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>BABY BURRITO!</figcaption>
+               </figure>
+               <div class="video-card is-feature" data-category="tributes" hidden>
+                  <div class="panel note">
+                     <span class="tag tag-rose">Coming soon</span>
+                     <p>As I continue to rebuild this site, I will upload her medical videos here. However, that is subject to change as building this site I am always changing my mind on stuff.</p>
+                     <p>I will also possibly change the overall layout of the site as I upload more <a href="../html/photos.html">photos</a> and <a href="../html/videos.html">videos</a> as this is a rather large project so I have to take in a lot of factors to make this site function the way I envision.</p>
+                  </div>
+               </div>
+               <figure class="video-card is-tall" data-category="funny" hidden>
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_1.jpg">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_1.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Kaleia &amp; Dad listen to <a href="https://www.youtube.com/watch?v=8SbUC-UaAxE" target="_blank" rel="noopener">Tiesto - Dance 4 Life</a> for the first time.</figcaption>
+               </figure>
+               <figure class="video-card is-tall" data-category="funny" hidden>
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_2.jpg">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_2.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>ARGGGHH</figcaption>
+               </figure>
+               <figure class="video-card is-tall" data-category="funny" hidden>
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_3.jpg">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_3.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Beaver Voice!</figcaption>
+               </figure>
+               <figure class="video-card is-tall" data-category="funny" hidden>
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_4.jpg">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_4.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Kaleia &amp; Dad went <i>EMO</i> :-D</figcaption>
+               </figure>
+               <figure class="video-card is-tall" data-category="funny" hidden>
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_5.jpg">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_5.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Kaleia was gonna be the next POP-SENSATION!</figcaption>
+               </figure>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <!-- SITE FOOTER (the same on every page) -->
+   <footer class="site-footer">
+      <div class="wrap">
+         <div class="footer-grid">
+            <div class="footer-brand">
+               <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+               <p>Spreading knowledge, faith, and support to families.</p>
+            </div>
+            <nav class="footer-col" aria-label="Remember Kaleia">
+               <h2>Remember</h2>
+               <ul>
+                  <li><a href="../html/about.html">Kaleia's Story</a></li>
+                  <li><a href="../html/photos.html">Photos</a></li>
+                  <li><a href="../html/videos.html">Videos</a></li>
+               </ul>
+            </nav>
+            <nav class="footer-col" aria-label="Learn and connect">
+               <h2>Learn &amp; connect</h2>
+               <ul>
+                  <li><a href="../html/seizures.html">Seizure Knowledge</a></li>
+                  <li><a href="../html/community.html">Community</a></li>
+                  <li><a href="../forum/">Forum sign in</a></li>
+               </ul>
+            </nav>
+            <nav class="footer-col" aria-label="More">
+               <h2>More</h2>
+               <ul>
+                  <li><a href="../html/landing.html">Home</a></li>
+                  <li><a href="../html/kaleia-bot.html">Kaleia Bot</a></li>
+               </ul>
+            </nav>
+         </div>
+         <p class="footer-base"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#heart"/></svg>In loving memory of Kaleia Alyssa Smith</p>
+      </div>
+   </footer>
+
+   <script src="../js/videos.js?v=3"></script>
 </body>
 </html>

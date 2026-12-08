@@ -21,7 +21,8 @@ Moderators can pin, lock, edit and remove any post.
 
 ```
 public_html/
-  html/forum.html          public page: explains the forum, links to sign in
+  html/community.html      public page: what the forum is, how to join, sign-in button
+  html/forum.html          old address: forwards to community.html
   forum/                   the forum itself (PHP)
     index.php ...          one file per page
     assets/                forum.css, forum.js
@@ -38,7 +39,7 @@ public_html/
    - `public_html/forum/private/config.php`, which `private/.htaccess` blocks from the web.
 
    Never commit the filled-in file. `.gitignore` already skips both names.
-3. **Upload** the `public_html/forum/` folder and the updated `public_html/html/forum.html`.
+3. **Upload** the `public_html/forum/` folder. The forum pages use the main site's `css/home.css`, `js/site.js`, `img/` and `fonts/`, so upload those too if they changed.
 4. **Open `https://kaleiasmith.com/forum/setup.php`**, enter the setup key, and create your admin account. This creates the tables and five starting boards. After that, setup.php turns itself off.
 5. Go to **Admin → Invites** and make your first invite links.
 

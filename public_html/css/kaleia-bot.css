@@ -1098,3 +1098,68 @@
         transform: none;
     }
 }
+
+/* ==========================================================================
+   MATCH THE SITE REDESIGN (fonts, colours and header from home.css / DESIGN.md)
+   ========================================================================== */
+:root {
+    --kb-magenta: var(--rose);
+    --kb-cyan: var(--sky);
+    --kb-cyan-bright: var(--sky-hover);
+    --kb-muted: var(--text-soft);
+    --kb-line: var(--line);
+    --kb-radius: var(--r);
+}
+
+.kb {
+    padding-top: 0; /* the header now holds its own space */
+}
+
+.kb-hero {
+    min-height: calc(100svh - var(--header-h));
+}
+
+.kb-hero h1,
+.kb h2 {
+    font-family: var(--font-display);
+    color: var(--text);
+    font-weight: 360;
+    letter-spacing: -0.015em;
+}
+
+.kb-hero .kb-tagline,
+.kb-sub {
+    color: var(--text-soft);
+}
+
+.kb-btn-primary {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: var(--rose-ink);
+}
+
+.kb-btn:hover,
+.kb-btn:focus-visible {
+    background: var(--rose-hover);
+    border-color: var(--rose-hover);
+    color: var(--rose-ink);
+    transform: translateY(-2px);
+}
+
+.kb-totop {
+    background: var(--rose);
+    color: var(--rose-ink);
+    border-color: transparent;
+}
+
+.kb-toast {
+    background: var(--rose);
+    color: var(--rose-ink);
+}
+
+.kb-credit {
+    text-align: center;
+    padding: var(--s-6) var(--gutter) 0;
+    color: var(--text-muted);
+    font-size: var(--step--1);
+}

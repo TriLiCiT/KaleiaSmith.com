@@ -1,95 +1,229 @@
 /* ==========================================================================
-   SHARED MASTER STYLESHEET (every page loads this one)
-   1. Reset & base          5. Site navigation bar
-   2. Hero video background 6. Shared page pieces (filters, back buttons, media)
-   3. Hero content          7. Mobile
-   4. Landing menu          8. Reduced motion
+   KALEIASMITH.COM: SHARED STYLESHEET (every page and the forum load this)
+   The values come from DESIGN.md at the top of the repository.
+
+    1. Fonts                 8. Page heroes (home and inner pages)
+    2. Design tokens         9. Panels, cards and tiles
+    3. Reset and base       10. Forum feature: boards, steps, FAQ, notes
+    4. The sky background   11. Filters (photos and videos)
+    5. Layout helpers       12. Footer
+    6. Header and menu      13. Phones and tablets
+    7. Buttons, links, icons 14. Reduced motion
    ========================================================================== */
 
 /* ==========================================================================
-   1. RESET & BASE STYLES
+   1. FONTS (self-hosted, SIL Open Font License: see fonts/)
    ========================================================================== */
-* {
-    margin: 0;
-    padding: 0;
+@font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 300 600;
+    font-display: swap;
+    src: url('../fonts/fraunces.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 300 500;
+    font-display: swap;
+    src: url('../fonts/fraunces-italic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Nunito Sans';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../fonts/nunito-sans.woff2') format('woff2');
+}
+
+/* ==========================================================================
+   2. DESIGN TOKENS
+   ========================================================================== */
+:root {
+    /* Colour */
+    --ink: #070b1d;
+    --panel: rgba(9, 14, 36, 0.78);
+    --panel-soft: rgba(9, 14, 36, 0.5);
+    --line: rgba(255, 255, 255, 0.14);
+    --line-strong: rgba(255, 255, 255, 0.26);
+    --text: #ffffff;
+    --text-soft: #dfe5f5;
+    --text-muted: #aab3cc;
+    --rose: #ff8fe8;
+    --rose-hover: #ffb8f0;
+    --rose-deep: #ee00d7;
+    --rose-ink: #1b0718;
+    --sky: #7fdcff;
+    --sky-hover: #b5ecff;
+    --success: #5ee6a8;
+    --danger: #ff6b81;
+
+    /* Type */
+    --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-body: 'Nunito Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --step--1: 0.875rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.25rem;
+    --step-2: 1.5rem;
+    --step-3: clamp(1.75rem, 3vw, 2.25rem);
+    --step-4: clamp(2.5rem, 6vw, 4rem);
+    --step-5: clamp(3rem, 9vw, 6.25rem);
+
+    /* Space (4px base) */
+    --s-1: 0.25rem;
+    --s-2: 0.5rem;
+    --s-3: 0.75rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+    --s-8: 4rem;
+    --s-9: 6rem;
+    --wrap: 1120px;
+    --gutter: 1.25rem;
+    --header-h: 68px;
+
+    /* Shape and depth */
+    --r-sm: 10px;
+    --r: 18px;
+    --r-pill: 999px;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ==========================================================================
+   3. RESET AND BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
+* {
+    margin: 0;
+    padding: 0;
+}
+
 html {
-    width: 100%;
+    -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
 body {
-    width: 100%;
     min-height: 100vh;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #0b1325; /* Dark fallback background */
-    color: #ffffff;
-    overflow-x: hidden; /* Only on body, so the page itself scrolls normally */
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Links stay readable on the dark sky */
-a {
-    color: #00d9ff;
-}
-
-a:hover {
-    color: #ee00d7;
+img,
+video,
+svg {
+    display: block;
+    max-width: 100%;
 }
 
 img,
 video {
-    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 380;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+p,
+li {
+    text-wrap: pretty;
+}
+
+a {
+    color: var(--sky);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--sky-hover);
+}
+
+:focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+::selection {
+    background: rgba(255, 143, 232, 0.35);
+}
+
+/* Text that only screen readers hear */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* "Skip to the content" link for keyboard users */
+.skip-link {
+    position: absolute;
+    left: var(--s-4);
+    top: -100px;
+    z-index: 100;
+    padding: var(--s-2) var(--s-4);
+    border-radius: var(--r-pill);
+    background: var(--rose);
+    color: var(--rose-ink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: var(--s-3);
 }
 
 /* ==========================================================================
-   2. HERO VIDEO BACKGROUND
+   4. THE SKY BACKGROUND (fixed behind every page, including the forum)
    ========================================================================== */
-.hero {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 2rem 1rem;
-}
-
-.video-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1; /* Lowest background layer */
-    overflow: hidden;
-}
-
-.video-container video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensures video fills screen without stretching */
-}
-
-/* Darkens the video so white text remains perfectly readable */
-.video-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.45);
-    z-index: 2; /* Sits directly over video container */
-}
-
-/* Fixed version of the sky for long pages (Kaleia Bot page): stays put while content scrolls */
 .page-bg,
 .page-bg-overlay {
     position: fixed;
     inset: 0;
     z-index: 0;
+    pointer-events: none;
+}
+
+.page-bg {
+    background: var(--ink) url('../img/sky-poster.jpg') center / cover no-repeat;
 }
 
 .page-bg video {
@@ -98,279 +232,1149 @@ video {
     object-fit: cover;
 }
 
+/* Content pages: darker, so long text stays easy to read */
 .page-bg-overlay {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(5, 10, 28, 0.72));
+    background:
+        linear-gradient(180deg, rgba(7, 11, 29, 0.5) 0%, rgba(7, 11, 29, 0.62) 45%, rgba(7, 11, 29, 0.82) 100%);
+}
+
+/* Home page: lighter at the top so the clouds show through */
+.page-home .page-bg-overlay {
+    background:
+        radial-gradient(ellipse 70% 55% at 50% 42%, rgba(7, 11, 29, 0.42), transparent 75%),
+        linear-gradient(180deg, rgba(7, 11, 29, 0.25) 0%, rgba(7, 11, 29, 0.45) 55%, rgba(7, 11, 29, 0.85) 100%);
+}
+
+/* Everything else sits above the sky */
+.site-header,
+main,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+main {
+    flex: 1;
 }
 
 /* ==========================================================================
-   3. HERO CONTENT & TYPOGRAPHY
+   5. LAYOUT HELPERS
    ========================================================================== */
-.hero-content {
-    color: #ee00d7;
-    position: relative;
-    max-width: 900px;
+.wrap {
     width: 100%;
-    z-index: 3; /* Safely floats above everything else */
+    max-width: calc(var(--wrap) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
 }
 
-.hero-content h1 {
-    font-size: 3.5rem;
-    font-weight: 300;
-    letter-spacing: 2px;
-    margin-bottom: 0.5rem;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+.section {
+    padding-block: var(--s-8);
 }
 
-.hero-content h2 {
-    font-size: 1.75rem;
-    font-weight: 300;
-    letter-spacing: 1px;
-    margin-bottom: 1.25rem;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+.section + .section {
+    padding-top: 0;
 }
 
-.tagline {
+.section-head {
+    max-width: 44rem;
+    margin-bottom: var(--s-6);
+}
+
+.section-head h2 {
+    font-size: var(--step-3);
+    margin-bottom: var(--s-3);
+}
+
+.section-head p {
+    color: var(--text-soft);
+}
+
+.section-title {
+    font-size: var(--step-3);
+    margin-bottom: var(--s-3);
+}
+
+.kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: var(--s-3);
+}
+
+.kicker .icon {
+    width: 1.05em;
+    height: 1.05em;
+}
+
+.lead {
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: var(--text-soft);
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.prose {
+    max-width: 66ch;
+}
+
+.prose > * + * {
+    margin-top: var(--s-4);
+}
+
+/* Two columns that stack on phones */
+.split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-7);
+    align-items: center;
+}
+
+.split-wide {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+}
+
+.stack > * + * {
+    margin-top: var(--s-4);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+}
+
+.center {
+    text-align: center;
+}
+
+.center .actions {
+    justify-content: center;
+}
+
+/* ==========================================================================
+   6. HEADER AND MENU
+   ========================================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(7, 11, 29, 0.35);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid transparent;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.site-header.is-scrolled,
+.site-header.is-open {
+    background: rgba(7, 11, 29, 0.86);
+    border-bottom-color: var(--line);
+}
+
+.header-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    min-height: var(--header-h);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    margin-right: auto;
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 400;
-    color: rgba(0, 217, 255, 0.9);
-    margin-bottom: 3rem;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    letter-spacing: -0.005em;
+    white-space: nowrap;
 }
 
-/* Links inside a tagline stand out from the cyan text */
-.tagline a {
-    color: #ffffff;
-    font-weight: 600;
+.brand:hover {
+    color: var(--text);
 }
 
-.tagline a:hover {
-    color: #ee00d7;
-}
-
-/* "Coming soon" pages stack two taglines, so keep them closer together */
-.tagline + .tagline {
-    margin-top: -1.75rem;
-}
-
-/* Photos shown inside the hero (the shining Kaleia gif on the coming-soon pages) */
-.hero-content > img {
-    display: block;
-    width: min(100%, 420px);
-    height: auto;
-    margin: 0.5rem auto 0;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
-
-/* ==========================================================================
-   4. INTERACTIVE GRID NAVIGATION (landing page)
-   ========================================================================== */
-.landing-menu {
-    width: 100%;
-}
-
-.landing-menu ul {
-    list-style: none;
-    display: grid;
-    /* Responsive 2-column layout on desktops, collapses to 1 column on mobile */
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.25rem;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-/* An odd last button (like Kaleia Bot) sits centered on its own row */
-.landing-menu ul li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, 390px);
-}
-
-/* Turn links into clean, modern pill-buttons */
-.menu-btn {
-    display: block;
-    text-decoration: none;
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(8px); /* Soft glass effect over the video */
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 1.1rem 1.5rem;
-    border-radius: 50px;
-    font-size: 1.05rem;
-    font-family: inherit;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-}
-
-/* Elegant hover animation */
-.menu-btn:hover,
-.menu-btn:focus-visible {
-    background: rgba(144, 0, 255, 0.95);
-    color: #00f2ff;
-    border-color: #9000ad;
-    transform: translateY(-3px) scale(1.06); /* Subtle lifting motion */
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-    outline: none;
-}
-
-/* Small label under a landing button */
-.menu-btn small {
-    display: block;
-    font-size: 0.78rem;
-    font-weight: 400;
-    opacity: 0.75;
-    margin-top: 2px;
-}
-
-/* ==========================================================================
-   5. SITE NAVIGATION BAR (every page except the landing page)
-   ========================================================================== */
-.site-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    display: flex;
-    justify-content: center;
-    padding: 0.6rem 0.75rem;
-    background: rgba(11, 19, 37, 0.55);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+.brand .icon {
+    width: 22px;
+    height: 22px;
+    color: var(--rose);
 }
 
 .site-nav ul {
     list-style: none;
     display: flex;
-    gap: 0.35rem;
-    min-width: 0;          /* lets the bar shrink and scroll sideways on phones */
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-.site-nav ul::-webkit-scrollbar {
-    display: none;
+    align-items: center;
+    gap: var(--s-1);
+    padding: 0;
 }
 
 .site-nav a {
+    position: relative;
     display: block;
-    white-space: nowrap;
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--r-pill);
+    color: var(--text-soft);
+    font-size: 0.95rem;
+    font-weight: 600;
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.85);
-    padding: 0.45rem 0.95rem;
-    border-radius: 50px;
-    font-size: 0.9rem;
-    border: 1px solid transparent;
-    transition: all 0.25s ease;
+    white-space: nowrap;
 }
 
 .site-nav a:hover {
-    background: rgba(144, 0, 255, 0.7);
-    color: #00f2ff;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
 }
 
-.site-nav a.active {
-    background: rgba(0, 217, 255, 0.22);
-    border-color: #00f2ff;
-    color: #ffffff;
+.site-nav a[aria-current="page"] {
+    color: var(--text);
 }
 
-/* Leave room under the fixed bar */
-body.has-nav .hero {
-    padding-top: calc(2rem + 64px);
+.site-nav a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: var(--s-3);
+    right: var(--s-3);
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--rose);
 }
 
-/* ==========================================================================
-   6. SHARED PAGE PIECES
-   ========================================================================== */
-/* Category filter buttons (photos & videos) */
-.category-menu {
-    margin-bottom: 2rem;
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
+/* The Forum button stays in the bar at every screen size */
+.header-forum {
+    flex: none;
 }
 
-.category-menu .menu-btn {
-    padding: 0.8rem 1.4rem;
-    font-size: 0.98rem;
+.menu-toggle {
+    display: none;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-2) var(--s-3);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    background: transparent;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
 }
 
-.filter-btn.active {
-    background: rgba(0, 217, 255, 0.4) !important;
-    border-color: #00f2ff !important;
+.menu-toggle .icon {
+    width: 20px;
+    height: 20px;
 }
 
-/* "← Kaleia A. Smith Home" buttons */
-.back-nav {
-    margin-bottom: 1.5rem;
+.menu-toggle .icon-close,
+.is-open .menu-toggle .icon-menu {
+    display: none;
 }
 
-.back-nav .menu-btn {
-    display: inline-block;
-    max-width: 280px;
-}
-
-/* Featured video on Kaleia's Story */
-.feature-video {
+.is-open .menu-toggle .icon-close {
     display: block;
-    width: min(100%, 720px);
-    height: auto;
-    margin: 2rem auto 0;
-    border-radius: 14px;
-    background: #000000;
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
 }
 
 /* ==========================================================================
-   7. MOBILE RESPONSIVENESS
+   7. BUTTONS, LINKS AND ICONS
    ========================================================================== */
-@media (max-width: 600px) {
-    .hero-content h1 {
-        font-size: 2.25rem;
+.icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    padding: 0.7rem 1.35rem;
+    border: 1px solid transparent;
+    border-radius: var(--r-pill);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: none;
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
+}
+
+.btn-primary {
+    background: var(--rose);
+    color: var(--rose-ink);
+}
+
+.btn-primary:hover {
+    background: var(--rose-hover);
+    color: var(--rose-ink);
+}
+
+.btn-ghost {
+    background: rgba(7, 11, 29, 0.25);
+    border-color: var(--line-strong);
+    color: var(--text);
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: var(--text);
+}
+
+.btn-sm {
+    min-height: 38px;
+    padding: 0.5rem 1rem;
+    font-size: 0.92rem;
+}
+
+/* A text link with an arrow that nudges on hover */
+.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.link-arrow .icon {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s var(--ease);
+}
+
+.link-arrow:hover .icon,
+a:hover > .link-arrow .icon {
+    transform: translateX(3px);
+}
+
+.tag {
+    font-family: var(--font-body);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line-strong);
+    background: var(--panel-soft);
+    color: var(--text-soft);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.tag-rose {
+    border-color: rgba(255, 143, 232, 0.45);
+    color: var(--rose);
+}
+
+/* ==========================================================================
+   8. PAGE HEROES
+   ========================================================================== */
+/* Home: the sky, her name, and two ways in */
+.home-hero {
+    min-height: calc(100svh - var(--header-h));
+    display: grid;
+    place-items: center;
+    padding-block: var(--s-8) var(--s-9);
+    text-align: center;
+}
+
+.home-hero h1 {
+    font-size: var(--step-5);
+    font-weight: 330;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 30px rgba(7, 11, 29, 0.55);
+}
+
+.home-hero h1 span {
+    display: block;
+}
+
+.home-hero .lead {
+    max-width: 34rem;
+    margin: var(--s-5) auto 0;
+    color: var(--text);
+    text-shadow: 0 2px 16px rgba(7, 11, 29, 0.7);
+}
+
+.home-hero .actions {
+    justify-content: center;
+}
+
+.home-hero .kicker {
+    color: var(--text);
+    text-shadow: 0 2px 12px rgba(7, 11, 29, 0.6);
+}
+
+.home-hero .kicker .icon {
+    color: var(--rose);
+}
+
+.scroll-cue {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-2);
+    margin-top: var(--s-8);
+    color: var(--text-soft);
+    font-size: var(--step--1);
+    text-decoration: none;
+}
+
+.scroll-cue::after {
+    content: "";
+    width: 1px;
+    height: 42px;
+    background: linear-gradient(var(--text-soft), transparent);
+    animation: cue 2.4s ease-in-out infinite;
+}
+
+@keyframes cue {
+    0%, 100% { opacity: 0.35; transform: scaleY(0.6); transform-origin: top; }
+    50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* Inner pages: a shorter title block */
+.page-hero {
+    padding-block: var(--s-8) var(--s-7);
+}
+
+.page-hero h1 {
+    font-size: var(--step-4);
+    font-weight: 340;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 24px rgba(7, 11, 29, 0.5);
+}
+
+.page-hero .lead {
+    max-width: 40rem;
+    margin-top: var(--s-4);
+}
+
+.page-hero.center .lead {
+    margin-inline: auto;
+}
+
+/* ==========================================================================
+   9. PANELS, CARDS AND TILES
+   ========================================================================== */
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    padding: var(--s-6);
+}
+
+.panel h2 {
+    font-size: var(--step-3);
+    margin-bottom: var(--s-3);
+}
+
+.panel h3 {
+    font-size: var(--step-2);
+    margin-bottom: var(--s-2);
+}
+
+/* A framed photo or video */
+.frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r);
+    border: 1px solid var(--line);
+    background: #000000;
+    box-shadow: var(--shadow);
+}
+
+.frame img,
+.frame video {
+    width: 100%;
+}
+
+.feature-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+}
+
+/* The small looping clip of Kaleia beside a note */
+.clip-frame {
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
+}
+
+/* Home: three photos overlapping like prints on a table */
+.mosaic {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    aspect-ratio: 1 / 1;
+    width: min(520px, 92%);
+    margin-inline: auto;
+}
+
+.mosaic a {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--r);
+    border: 4px solid rgba(255, 255, 255, 0.92);
+    box-shadow: var(--shadow);
+    transition: transform 0.35s var(--ease);
+}
+
+.mosaic img,
+.mosaic video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mosaic a:nth-child(1) { grid-area: 1 / 1 / 5 / 5; transform: rotate(-3deg); z-index: 1; }
+.mosaic a:nth-child(2) { grid-area: 2 / 4 / 6 / 7; transform: rotate(4deg); z-index: 2; }
+.mosaic a:nth-child(3) { grid-area: 4 / 2 / 7 / 5; transform: rotate(-1deg); z-index: 3; }
+
+.mosaic a:hover {
+    transform: rotate(0) scale(1.03);
+    z-index: 4;
+}
+
+/* Link list used for "Explore the site" */
+.index-list {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--line);
+}
+
+.index-list li {
+    border-bottom: 1px solid var(--line);
+}
+
+.index-list a {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-5);
+    padding: var(--s-5) var(--s-2);
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.index-list a:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.index-list .icon-badge {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    color: var(--rose);
+}
+
+.index-list .icon-badge .icon {
+    width: 22px;
+    height: 22px;
+}
+
+.index-list h3 {
+    font-size: var(--step-2);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+}
+
+.index-list p {
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.index-list .link-arrow {
+    color: var(--sky);
+}
+
+/* Cards that link somewhere */
+.card-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.25s var(--ease), border-color 0.25s ease;
+}
+
+.card-link:hover {
+    color: var(--text);
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+}
+
+.card-link .link-arrow {
+    margin-top: auto;
+    padding-top: var(--s-3);
+    color: var(--sky);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--s-4);
+}
+
+/* ==========================================================================
+   10. FORUM FEATURE: BOARDS, STEPS, FAQ AND NOTES
+   ========================================================================== */
+.forum-band {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s-7);
+    align-items: start;
+    padding: var(--s-7);
+}
+
+.forum-band h2 {
+    font-size: var(--step-3);
+}
+
+.forum-band.is-compact {
+    align-items: center;
+}
+
+.board-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+}
+
+.board-list li {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--s-4);
+    align-items: start;
+    padding: var(--s-4);
+    border-radius: var(--r-sm);
+    background: rgba(9, 14, 36, 0.62);
+    border: 1px solid var(--line);
+}
+
+.board-list .icon-badge {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 143, 232, 0.12);
+    color: var(--rose);
+}
+
+.board-list strong {
+    display: block;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.board-list span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.lock-note {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    margin-top: var(--s-4);
+    color: var(--text-muted);
+    font-size: var(--step--1);
+}
+
+.lock-note .icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* Numbered steps (How to join) */
+.steps {
+    list-style: none;
+    padding: 0;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-4);
+}
+
+.steps li {
+    counter-increment: step;
+    position: relative;
+    padding: var(--s-6) var(--s-5) var(--s-5);
+}
+
+.steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--s-4);
+    border-radius: 50%;
+    background: var(--rose);
+    color: var(--rose-ink);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.steps h3 {
+    font-size: 1.3rem;
+    margin-bottom: var(--s-2);
+}
+
+.steps p {
+    color: var(--text-soft);
+}
+
+/* Promise list (Private by design) */
+.promise-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5) var(--s-6);
+}
+
+.promise-list li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: var(--s-3);
+}
+
+.promise-list .icon {
+    width: 24px;
+    height: 24px;
+    color: var(--sky);
+    margin-top: 2px;
+}
+
+.promise-list strong {
+    display: block;
+    color: var(--text);
+}
+
+.promise-list span {
+    color: var(--text-muted);
+}
+
+/* Questions and answers */
+.faq {
+    display: grid;
+    gap: var(--s-2);
+}
+
+.faq details {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+}
+
+.faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: var(--s-4) var(--s-5);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--rose);
+    transition: transform 0.2s ease;
+}
+
+.faq details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq details p {
+    padding: 0 var(--s-5) var(--s-5);
+    color: var(--text-soft);
+}
+
+/* A personal note from Kaleia's family (pages still being written) */
+.note {
+    position: relative;
+    padding: var(--s-6) var(--s-6) var(--s-6) calc(var(--s-6) + 4px);
+}
+
+.note::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: var(--s-6);
+    bottom: var(--s-6);
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--rose);
+}
+
+.note p {
+    color: var(--text-soft);
+}
+
+.note p + p {
+    margin-top: var(--s-3);
+}
+
+.note .tag {
+    margin-bottom: var(--s-4);
+}
+
+/* ==========================================================================
+   11. FILTERS (photos and videos)
+   ========================================================================== */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    padding: var(--s-2);
+    border-radius: var(--r);
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    width: fit-content;
+    max-width: 100%;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 40px;
+    padding: 0.45rem 1rem;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--text-soft);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+}
+
+.filter-btn.active,
+.filter-btn[aria-pressed="true"] {
+    background: var(--rose);
+    color: var(--rose-ink);
+}
+
+.filter-btn .count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    opacity: 0.7;
+}
+
+/* ==========================================================================
+   12. FOOTER
+   ========================================================================== */
+.site-footer {
+    margin-top: var(--s-8);
+    padding-block: var(--s-8) var(--s-6);
+    background: linear-gradient(180deg, transparent, rgba(7, 11, 29, 0.75) 30%);
+    border-top: 1px solid var(--line);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    gap: var(--s-6);
+}
+
+.footer-brand p {
+    max-width: 22rem;
+    margin-top: var(--s-3);
+    color: var(--text-muted);
+}
+
+.footer-col h2 {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--s-3);
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+}
+
+.footer-col a {
+    color: var(--text-soft);
+    text-decoration: none;
+}
+
+.footer-col a:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+.footer-base {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    margin-top: var(--s-7);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+    color: var(--text-muted);
+    font-size: var(--step--1);
+}
+
+.footer-base .icon {
+    width: 16px;
+    height: 16px;
+    color: var(--rose);
+}
+
+/* ==========================================================================
+   13. PHONES AND TABLETS
+   ========================================================================== */
+@media (max-width: 980px) {
+    /* The page links fold into a Menu panel. Without JavaScript they stay in the bar. */
+    .js .menu-toggle {
+        display: inline-flex;
     }
 
-    .hero-content h2 {
-        font-size: 1.35rem;
+    .js .site-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: var(--s-2) var(--gutter) var(--s-5);
+        background: var(--ink);
+        box-shadow: 0 30px 40px rgba(0, 0, 0, 0.45);
+        border-bottom: 1px solid var(--line);
     }
 
-    .tagline {
+    .js .is-open .site-nav {
+        display: block;
+    }
+
+    .js .site-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .js .site-nav a {
+        padding: var(--s-3) var(--s-4);
         font-size: 1.05rem;
-        margin-bottom: 2rem;
+        border-radius: var(--r-sm);
     }
 
-    .tagline + .tagline {
-        margin-top: -1rem;
+    .js .site-nav a[aria-current="page"] {
+        background: rgba(255, 143, 232, 0.12);
     }
 
-    .landing-menu ul {
-        grid-template-columns: 1fr; /* Forces single column stack on mobile phones */
-        gap: 0.85rem;
+    .js .site-nav a[aria-current="page"]::after {
+        left: 0;
+        top: 10px;
+        bottom: 10px;
+        right: auto;
+        width: 3px;
+        height: auto;
     }
 
-    .menu-btn {
-        padding: 0.9rem 1.2rem;
-        font-size: 0.95rem;
+    /* No JavaScript: the links scroll sideways under the bar */
+    html:not(.js) .header-bar {
+        flex-wrap: wrap;
     }
 
-    .site-nav {
-        justify-content: flex-start;
+    html:not(.js) .site-nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: var(--s-2);
     }
 
-    .site-nav a {
-        font-size: 0.85rem;
-        padding: 0.4rem 0.8rem;
+    .split,
+    .split-wide,
+    .forum-band {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s-6);
+    }
+
+    .forum-band {
+        padding: var(--s-6);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 720px) {
+    :root {
+        --gutter: 1rem;
+        --header-h: 60px;
+    }
+
+    body {
+        font-size: 1rem;
+    }
+
+    .section {
+        padding-block: var(--s-7);
+    }
+
+    .brand {
+        font-size: 1.08rem;
+    }
+
+    .brand .icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .menu-toggle .label {
+        display: none;
+    }
+
+    .header-forum.btn {
+        padding-inline: 0.9rem;
+    }
+
+    .page-hero {
+        padding-block: var(--s-7) var(--s-6);
+    }
+
+    .panel,
+    .forum-band,
+    .note {
+        padding: var(--s-5);
+    }
+
+    .note {
+        padding-left: calc(var(--s-5) + 4px);
+    }
+
+    .note::before {
+        top: var(--s-5);
+        bottom: var(--s-5);
+    }
+
+    .steps,
+    .promise-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .index-list a {
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: var(--s-4);
+        padding-inline: 0;
+    }
+
+    .index-list .icon-badge {
+        width: 40px;
+        height: 40px;
+    }
+
+    .index-list a > .link-arrow {
+        display: none;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .filters {
+        flex-wrap: nowrap;
+        width: auto;
+        margin-inline: calc(var(--gutter) * -1);
+        padding-inline: var(--gutter);
+        border-radius: 0;
+        border-inline: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-btn {
+        flex: none;
+        white-space: nowrap;
     }
 }
 
 /* ==========================================================================
-   8. REDUCED MOTION (respects the visitor's device setting)
+   14. REDUCED MOTION (respects the visitor's device setting)
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -378,9 +1382,6 @@ body.has-nav .hero {
     *::after {
         animation: none !important;
         transition: none !important;
-    }
-
-    html {
-        scroll-behavior: auto;
+        scroll-behavior: auto !important;
     }
 }

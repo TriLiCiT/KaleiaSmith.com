@@ -14,19 +14,20 @@
    1. COLOURS & BASE
    ========================================================================== */
 :root {
-    --kf-magenta: #ee00d7;
-    --kf-cyan: #00d9ff;
-    --kf-cyan-bright: #00f2ff;
-    --kf-purple: rgba(144, 0, 255, 0.95);
-    --kf-red: #ff6b81;
-    --kf-green: #5ee6a8;
-    --kf-text: #ffffff;
-    --kf-muted: rgba(255, 255, 255, 0.72);
-    --kf-glass: rgba(11, 19, 37, 0.55);
-    --kf-glass-strong: rgba(255, 255, 255, 0.1);
-    --kf-line: rgba(255, 255, 255, 0.16);
-    --kf-radius: 18px;
-    --kf-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+    /* These follow the site's design tokens in css/home.css (see DESIGN.md) */
+    --kf-magenta: var(--rose);
+    --kf-cyan: var(--sky);
+    --kf-cyan-bright: var(--sky-hover);
+    --kf-purple: rgba(255, 255, 255, 0.12);
+    --kf-red: var(--danger);
+    --kf-green: var(--success);
+    --kf-text: var(--text);
+    --kf-muted: var(--text-muted);
+    --kf-glass: var(--panel);
+    --kf-glass-strong: rgba(255, 255, 255, 0.08);
+    --kf-line: var(--line);
+    --kf-radius: var(--r);
+    --kf-shadow: var(--shadow);
 }
 
 .kf {
@@ -642,7 +643,7 @@
     display: grid;
     grid-template-columns: 170px minmax(0, 1fr);
     gap: 1.25rem;
-    scroll-margin-top: 90px;
+    scroll-margin-top: calc(var(--header-h) + 1rem);
 }
 
 .kf-post:target {
@@ -1155,4 +1156,129 @@
     .kf-order {
         width: 100%;
     }
+}
+
+/* ==========================================================================
+   9. MATCH THE SITE REDESIGN (fonts, buttons and layout from css/home.css)
+   ========================================================================== */
+.kf {
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: calc(var(--wrap) + var(--gutter) * 2);
+    padding: var(--s-6) var(--gutter) 0;
+}
+
+.kf h1,
+.kf h2 {
+    font-family: var(--font-display);
+    font-weight: 380;
+    letter-spacing: -0.01em;
+}
+
+.kf h1 {
+    color: var(--text);
+    font-weight: 360;
+}
+
+.kf h3,
+.kf .kf-section-title {
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.kf .kf-section-title {
+    letter-spacing: 0.16em;
+}
+
+.kf .kf-brand-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 380;
+    letter-spacing: -0.01em;
+}
+
+.kf-hello .kf-muted {
+    color: var(--text-soft);
+}
+
+.kf-btn {
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0;
+    box-shadow: none;
+}
+
+.kf-btn:hover,
+.kf-btn:focus-visible,
+.kf a.kf-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: var(--text);
+    transform: translateY(-1px);
+}
+
+.kf-btn-primary,
+.kf a.kf-btn-primary {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: var(--rose-ink);
+}
+
+.kf-btn-primary:hover,
+.kf-btn-primary:focus-visible,
+.kf a.kf-btn-primary:hover {
+    background: var(--rose-hover);
+    border-color: var(--rose-hover);
+    color: var(--rose-ink);
+}
+
+.kf-btn-danger:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: var(--rose-ink);
+}
+
+.kf-menu {
+    background: var(--panel-soft);
+}
+
+.kf-menu a:hover,
+.kf-menu .kf-linkbtn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+}
+
+.kf-menu a.active,
+.kf a.kf-tab.active,
+.kf-page.current {
+    background: rgba(255, 143, 232, 0.16);
+    border-color: rgba(255, 143, 232, 0.55);
+    color: var(--text);
+}
+
+.kf a.kf-tab:hover,
+.kf a.kf-page:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text);
+}
+
+.kf-badge-moderator {
+    background: rgba(127, 220, 255, 0.14);
+    border-color: rgba(127, 220, 255, 0.5);
+    color: #d9f5ff;
+}
+
+.kf-linkbox {
+    background: rgba(255, 143, 232, 0.1);
+    border-color: rgba(255, 143, 232, 0.5);
+}
+
+.kf input:focus,
+.kf select:focus,
+.kf textarea:focus {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(127, 220, 255, 0.2);
 }

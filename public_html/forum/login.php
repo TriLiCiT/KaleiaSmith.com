@@ -59,6 +59,7 @@ kf_header('Sign in', ['bare' => true]);
          <div class="kf-help">
             <p><strong>Forgot your password?</strong> Ask the forum admin for a reset link.</p>
             <p><strong>Have an invite?</strong> Open the link from your invite to create your account.</p>
+            <p><strong>New here?</strong> <a href="<?= e(kf_site_url('html/community.html#join')) ?>">Learn how joining works</a>.</p>
          </div>
       </section>
 <?php

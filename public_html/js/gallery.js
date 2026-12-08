@@ -1,72 +1,92 @@
-// Photo gallery: category filter buttons + click-to-enlarge lightbox
+// Photos page: category filters + the full-size viewer (lightbox) with keyboard and swipe
 (function () {
-    // ==========================================================
-    // 1. CATEGORY FILTER
-    // ==========================================================
-    const buttons = document.querySelectorAll('.filter-btn[data-filter]');
-    const items = document.querySelectorAll('.gallery-item');
+    const items = [...document.querySelectorAll('.photo')];
+    const buttons = [...document.querySelectorAll('.filter-btn[data-filter]')];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const ICONS = '../img/icons.svg#';
 
+    // ==========================================================
+    // 1. CATEGORY FILTERS
+    // ==========================================================
     function filterGallery(category) {
-        // Show the items in this category, hide the rest
         items.forEach(item => {
-            item.style.display = item.getAttribute('data-category') === category ? 'block' : 'none';
+            item.hidden = category !== 'all' && item.dataset.category !== category;
         });
-
-        // Move the highlighted 'active' state to the matching button
-        buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === category));
+        buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === category)));
     }
 
     buttons.forEach(btn => btn.addEventListener('click', () => filterGallery(btn.dataset.filter)));
-    window.filterGallery = filterGallery; // still works if a button uses onclick="filterGallery('...')"
+    window.filterGallery = filterGallery;
+
+    // Little looping clips (the GIFs) rest when the visitor prefers less motion
+    function updateClips() {
+        document.querySelectorAll('.photo video').forEach(v => (reduceMotion.matches ? v.pause() : v.play().catch(() => {})));
+    }
+    updateClips();
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', updateClips);
 
     // ==========================================================
     // 2. LIGHTBOX
     // ==========================================================
+    const icon = name => `<svg class="icon" aria-hidden="true"><use href="${ICONS}${name}"/></svg>`;
     const box = document.createElement('div');
     box.className = 'lightbox';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Photo viewer');
     box.innerHTML =
-        '<button class="lb-close" aria-label="Close">✕</button>' +
-        '<button class="lb-prev" aria-label="Previous photo">‹</button>' +
-        '<img alt="">' +
+        `<button class="lb-close" type="button" aria-label="Close">${icon('close')}</button>` +
+        `<button class="lb-prev" type="button" aria-label="Previous photo">${icon('chevron-left')}</button>` +
+        '<div class="lightbox-media"></div>' +
         '<div class="lightbox-caption"></div>' +
-        '<div class="lightbox-count"></div>' +
-        '<button class="lb-next" aria-label="Next photo">›</button>';
+        '<div class="lightbox-count" aria-live="polite"></div>' +
+        `<button class="lb-next" type="button" aria-label="Next photo">${icon('chevron-right')}</button>`;
     document.body.appendChild(box);
 
-    const bigImg = box.querySelector('img');
+    const media = box.querySelector('.lightbox-media');
     const caption = box.querySelector('.lightbox-caption');
     const count = box.querySelector('.lightbox-count');
-    let photos = [];
+    const prevBtn = box.querySelector('.lb-prev');
+    const nextBtn = box.querySelector('.lb-next');
+    let shown = [];
     let index = 0;
-
-    // The caption is the next .img-caption after the photo (falls back to its alt text)
-    function captionFor(img) {
-        let el = img.nextElementSibling;
-        while (el && !el.classList.contains('img-caption')) el = el.nextElementSibling;
-        return el ? el.textContent.trim() : img.alt;
-    }
-
-    // Only photos in the category that's showing
-    function visiblePhotos() {
-        return [...document.querySelectorAll('.gallery-item img')].filter(img => img.closest('.gallery-item').style.display !== 'none');
-    }
+    let opener = null;
 
     function show(i) {
-        index = (i + photos.length) % photos.length;
-        const img = photos[index];
-        bigImg.src = img.currentSrc || img.src;
-        bigImg.alt = img.alt;
-        caption.textContent = captionFor(img);
-        count.textContent = photos.length > 1 ? `${index + 1} / ${photos.length}` : '';
-        box.querySelector('.lb-prev').style.display = photos.length > 1 ? '' : 'none';
-        box.querySelector('.lb-next').style.display = photos.length > 1 ? '' : 'none';
+        index = (i + shown.length) % shown.length;
+        const item = shown[index];
+        const link = item.querySelector('a');
+        const text = item.querySelector('figcaption')?.textContent.trim() || '';
+
+        if (link.dataset.clip) {
+            const video = document.createElement('video');
+            video.src = link.dataset.clip;
+            video.poster = link.dataset.poster || '';
+            video.loop = video.muted = video.playsInline = true;
+            video.autoplay = !reduceMotion.matches;
+            video.controls = reduceMotion.matches;
+            video.setAttribute('aria-label', text);
+            media.replaceChildren(video);
+        } else {
+            const img = document.createElement('img');
+            img.src = link.href;
+            img.alt = item.querySelector('img').alt;
+            media.replaceChildren(img);
+        }
+
+        caption.textContent = text;
+        count.textContent = shown.length > 1 ? `${index + 1} of ${shown.length}` : '';
+        prevBtn.hidden = nextBtn.hidden = shown.length < 2;
+
+        // Load the next photo early so swiping feels instant
+        const next = shown[(index + 1) % shown.length]?.querySelector('a');
+        if (next && !next.dataset.clip) new Image().src = next.href;
     }
 
-    function open(img) {
-        photos = visiblePhotos();
-        show(photos.indexOf(img));
+    function open(item) {
+        shown = items.filter(it => !it.hidden);
+        opener = item.querySelector('a');
+        show(shown.indexOf(item));
         box.classList.add('open');
         document.body.style.overflow = 'hidden';
         box.querySelector('.lb-close').focus();
@@ -74,29 +94,42 @@
 
     function close() {
         box.classList.remove('open');
+        media.replaceChildren();
         document.body.style.overflow = '';
+        if (opener) opener.focus();
     }
 
-    document.querySelectorAll('.gallery-item img').forEach(img => img.addEventListener('click', () => open(img)));
+    items.forEach(item => item.querySelector('a').addEventListener('click', e => {
+        e.preventDefault();
+        open(item);
+    }));
     box.querySelector('.lb-close').addEventListener('click', close);
-    box.querySelector('.lb-prev').addEventListener('click', () => show(index - 1));
-    box.querySelector('.lb-next').addEventListener('click', () => show(index + 1));
-    box.addEventListener('click', e => { if (e.target === box) close(); }); // click the dark area to close
+    prevBtn.addEventListener('click', () => show(index - 1));
+    nextBtn.addEventListener('click', () => show(index + 1));
+    box.addEventListener('click', e => { if (e.target === box || e.target === media) close(); });
 
     document.addEventListener('keydown', e => {
         if (!box.classList.contains('open')) return;
         if (e.key === 'Escape') close();
         if (e.key === 'ArrowLeft') show(index - 1);
         if (e.key === 'ArrowRight') show(index + 1);
+        // Keep keyboard focus inside the viewer
+        if (e.key === 'Tab') {
+            const focusable = [...box.querySelectorAll('button:not([hidden])')];
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
     });
 
-    // Swipe left/right on phones
+    // Swipe left or right on phones
     let touchX = null;
     box.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
     box.addEventListener('touchend', e => {
         if (touchX === null) return;
         const dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 50 && shown.length > 1) show(index + (dx < 0 ? 1 : -1));
         touchX = null;
     });
 })();

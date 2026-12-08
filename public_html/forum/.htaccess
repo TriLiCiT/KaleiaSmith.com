@@ -1,0 +1,19 @@
+# Kaleia's Community Forum
+DirectoryIndex index.php
+Options -Indexes
+
+# Private forum: keep it out of search engines.
+<IfModule mod_headers.c>
+   Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+</IfModule>
+
+# Belt and braces: never serve settings, schema or notes even if private/.htaccess is missing.
+<FilesMatch "(^config.*\.php$|\.sql$|\.md$|\.sample\.php$)">
+   <IfModule mod_authz_core.c>
+      Require all denied
+   </IfModule>
+   <IfModule !mod_authz_core.c>
+      Order allow,deny
+      Deny from all
+   </IfModule>
+</FilesMatch>

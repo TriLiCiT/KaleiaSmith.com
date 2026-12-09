@@ -1,4 +1,5 @@
-// Videos page: category filters, the masonry layout (js/masonry.js), and only one video plays at a time
+// Videos page: category buttons and search (js/filters.js), the masonry layout (js/masonry.js),
+// a big play button over each poster, and only one video plays at a time
 (function () {
     const grid = document.getElementById('video-grid');
     const buttons = [...document.querySelectorAll('.filter-btn[data-filter]')];
@@ -9,22 +10,23 @@
     const layout = window.siteMasonry ? window.siteMasonry(grid, cards) : function () {};
 
     // ==========================================================
-    // 1. CATEGORY FILTERS
-    //    A video can sit in more than one category: data-category="sleep parents"
+    // 1. CATEGORY BUTTONS AND SEARCH (js/filters.js)
     // ==========================================================
-    function filterVideos(category) {
-        cards.forEach(card => {
-            const show = category === 'all' || card.dataset.category.split(' ').includes(category);
-            card.hidden = !show;
-            // Pause anything playing in a category that's now hidden
-            if (!show) card.querySelectorAll('video').forEach(v => v.pause());
+    if (window.siteFilters) {
+        window.filterVideos = window.siteFilters({
+            items: cards,
+            buttons,
+            input: document.getElementById('video-search'),
+            empty: document.getElementById('video-empty'),
+            status: document.getElementById('video-status'),
+            noun: 'video',
+            onChange: () => {
+                // Pause anything playing that's now hidden, then lay out again
+                cards.forEach(card => { if (card.hidden) card.querySelectorAll('video').forEach(v => v.pause()); });
+                layout();
+            },
         });
-        buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === category)));
-        layout();
     }
-
-    buttons.forEach(btn => btn.addEventListener('click', () => filterVideos(btn.dataset.filter)));
-    window.filterVideos = filterVideos;
 
     // ==========================================================
     // 2. A BIG PLAY BUTTON OVER EACH POSTER (computers with a mouse;
@@ -37,7 +39,6 @@
             button.type = 'button';
             button.className = 'video-play';
             button.setAttribute('aria-label', `Play: ${video.getAttribute('aria-label') || 'video'}`);
-            button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="../img/icons.svg#play-solid"/></svg>';
             button.addEventListener('click', () => video.play().catch(() => {}));
             video.closest('.frame').appendChild(button);
         });

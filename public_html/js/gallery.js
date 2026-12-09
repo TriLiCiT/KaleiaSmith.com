@@ -1,30 +1,33 @@
-// Photos page: category filters, the masonry layout (js/masonry.js), and the full-size viewer (lightbox) with keyboard and swipe
+// Photos page: category buttons and search (js/filters.js), the masonry layout (js/masonry.js),
+// and the full-size viewer (lightbox) with keyboard and swipe
 (function () {
     const grid = document.getElementById('photo-grid');
     const items = [...document.querySelectorAll('.photo')];
     const buttons = [...document.querySelectorAll('.filter-btn[data-filter]')];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const ICONS = '../img/icons.svg#';
+    // The icon file, with the same version as the icons already on the page
+    const firstIcon = document.querySelector('svg use');
+    const ICONS = (firstIcon ? firstIcon.getAttribute('href').split('#')[0] : '../img/icons.svg') + '#';
 
     // ==========================================================
-    // 1. CATEGORY FILTERS
-    //    A photo can sit in more than one category: data-category="parents sleep"
-    // ==========================================================
-    function filterGallery(category) {
-        items.forEach(item => {
-            item.hidden = category !== 'all' && !item.dataset.category.split(' ').includes(category);
-        });
-        buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === category)));
-        layout();
-    }
-
-    buttons.forEach(btn => btn.addEventListener('click', () => filterGallery(btn.dataset.filter)));
-    window.filterGallery = filterGallery;
-
-    // ==========================================================
-    // 2. MASONRY LAYOUT (js/masonry.js): photos read left to right in page order
+    // 1. MASONRY LAYOUT (js/masonry.js): photos read left to right in page order
     // ==========================================================
     const layout = window.siteMasonry ? window.siteMasonry(grid, items) : function () {};
+
+    // ==========================================================
+    // 2. CATEGORY BUTTONS AND SEARCH (js/filters.js)
+    // ==========================================================
+    if (window.siteFilters) {
+        window.filterGallery = window.siteFilters({
+            items,
+            buttons,
+            input: document.getElementById('photo-search'),
+            empty: document.getElementById('photo-empty'),
+            status: document.getElementById('photo-status'),
+            noun: 'photo',
+            onChange: layout,
+        });
+    }
 
     // Little looping clips (the GIFs) rest when the visitor prefers less motion
     function updateClips() {

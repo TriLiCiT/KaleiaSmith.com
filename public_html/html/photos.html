@@ -11,9 +11,9 @@
    <!-- FONTS, SHARED STYLES (see DESIGN.md) AND THE SHARED SCRIPT -->
    <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
    <link rel="preload" href="../fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
-   <link rel="stylesheet" href="../css/home.css?v=4" />
-   <link rel="stylesheet" href="../css/photos.css?v=4" />
-   <script src="../js/site.js?v=4"></script>
+   <link rel="stylesheet" href="../css/home.css?v=5" />
+   <link rel="stylesheet" href="../css/photos.css?v=5" />
+   <script src="../js/site.js?v=5"></script>
 </head>
 <body>
 
@@ -30,7 +30,7 @@
    <!-- SITE HEADER (the same on every page: mark the page you're on with aria-current="page") -->
    <header class="site-header">
       <div class="wrap header-bar">
-         <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+         <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg?v=5#sparkle"/></svg>Kaleia Alyssa Smith</a>
          <nav class="site-nav" id="site-nav" aria-label="Site">
             <ul>
                <li><a href="../html/about.html">Kaleia's Story</a></li>
@@ -42,7 +42,7 @@
             </ul>
          </nav>
          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-            <svg class="icon icon-menu" aria-hidden="true"><use href="../img/icons.svg#menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="../img/icons.svg#close"/></svg><span class="label">Menu</span>
+            <svg class="icon icon-menu" aria-hidden="true"><use href="../img/icons.svg?v=5#menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="../img/icons.svg?v=5#close"/></svg><span class="label">Menu</span>
          </button>
       </div>
    </header>
@@ -50,7 +50,7 @@
    <main id="main">
       <section class="page-hero">
          <div class="wrap">
-            <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#image"/></svg>Photos</p>
+            <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg?v=5#image"/></svg>Photos</p>
             <h1>Memories of Kaleia</h1>
             <p class="lead">Cherished moments of our beautiful angel. Tap any photo to see it full size.</p>
          </div>
@@ -58,16 +58,22 @@
 
       <section class="section gallery-section">
          <div class="wrap">
-            <!-- CATEGORY FILTERS (js/gallery.js shows the matching photos) -->
-            <div class="filters" role="group" aria-label="Photo categories">
-               <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All photos <span class="count">160</span></button>
-               <button class="filter-btn" type="button" data-filter="sleep" aria-pressed="false">Sweet Dreams <span class="count">40</span></button>
-               <button class="filter-btn" type="button" data-filter="awake" aria-pressed="false">Wide Awake <span class="count">70</span></button>
-               <button class="filter-btn" type="button" data-filter="bottle" aria-pressed="false">Bottle Time <span class="count">10</span></button>
-               <button class="filter-btn" type="button" data-filter="parents" aria-pressed="false">Mom &amp; Dad <span class="count">47</span></button>
-               <button class="filter-btn" type="button" data-filter="grand" aria-pressed="false">Grandparents Memories <span class="count">9</span></button>
-               <button class="filter-btn" type="button" data-filter="funny" aria-pressed="false">Funny Kaleia Memories <span class="count">15</span></button>
+            <!-- SEARCH AND CATEGORY BUTTONS (js/filters.js shows the matching photos;
+                 data-keywords are extra words that find a category, like "nap" for Sweet Dreams) -->
+            <div class="gallery-search" role="search">
+               <label for="photo-search"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg?v=5#search"/></svg><span class="sr-only">Search photos</span></label>
+               <input id="photo-search" type="search" placeholder="Search photos, like Dad, bottle or smile" autocomplete="off" spellcheck="false" />
             </div>
+            <div class="filters" role="group" aria-label="Photo categories">
+               <button class="filter-btn" type="button" data-filter="all" data-keywords="" aria-pressed="true">All photos <span class="count">160</span></button>
+               <button class="filter-btn" type="button" data-filter="sleep" data-keywords="sleep sleeping asleep sleepy nap napping dreams bed bedtime" aria-pressed="false">Sweet Dreams <span class="count">40</span></button>
+               <button class="filter-btn" type="button" data-filter="awake" data-keywords="awake wide eyes looking" aria-pressed="false">Wide Awake <span class="count">70</span></button>
+               <button class="filter-btn" type="button" data-filter="bottle" data-keywords="bottle feeding feed milk eating" aria-pressed="false">Bottle Time <span class="count">10</span></button>
+               <button class="filter-btn" type="button" data-filter="parents" data-keywords="parents" aria-pressed="false">Mom &amp; Dad <span class="count">47</span></button>
+               <button class="filter-btn" type="button" data-filter="grand" data-keywords="grandparents grandma grandmom grandad grandpa grandparent" aria-pressed="false">Grandparents Memories <span class="count">9</span></button>
+               <button class="filter-btn" type="button" data-filter="funny" data-keywords="funny silly laugh" aria-pressed="false">Funny Kaleia Memories <span class="count">15</span></button>
+            </div>
+            <p class="sr-only" id="photo-status" aria-live="polite"></p>
 
             <!-- PHOTO GALLERY: small previews from photos/thumbs, full size from the Cloudflare R2 photos bucket -->
             <div class="photo-grid" id="photo-grid">
@@ -724,6 +730,7 @@
                   <figcaption>Silly faces with Dad</figcaption>
                </figure>
             </div>
+            <p class="gallery-empty" id="photo-empty" hidden>No photos match that search. Try another word, or pick All photos.</p>
          </div>
       </section>
    </main>
@@ -733,7 +740,7 @@
       <div class="wrap">
          <div class="footer-grid">
             <div class="footer-brand">
-               <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+               <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg?v=5#sparkle"/></svg>Kaleia Alyssa Smith</a>
                <p>Spreading knowledge, faith, and support to families.</p>
             </div>
             <nav class="footer-col" aria-label="Remember Kaleia">
@@ -760,11 +767,12 @@
                </ul>
             </nav>
          </div>
-         <p class="footer-base"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#heart"/></svg>In loving memory of Kaleia Alyssa Smith</p>
+         <p class="footer-base"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg?v=5#heart"/></svg>In loving memory of Kaleia Alyssa Smith</p>
       </div>
    </footer>
 
-   <script src="../js/masonry.js?v=4"></script>
-   <script src="../js/gallery.js?v=4"></script>
+   <script src="../js/masonry.js?v=5"></script>
+   <script src="../js/filters.js?v=5"></script>
+   <script src="../js/gallery.js?v=5"></script>
 </body>
 </html>

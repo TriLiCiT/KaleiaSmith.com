@@ -11,9 +11,9 @@
    <!-- FONTS, SHARED STYLES (see DESIGN.md) AND THE SHARED SCRIPT -->
    <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
    <link rel="preload" href="../fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
-   <link rel="stylesheet" href="../css/home.css?v=4" />
-   <link rel="stylesheet" href="../css/videos.css?v=4" />
-   <script src="../js/site.js?v=4"></script>
+   <link rel="stylesheet" href="../css/home.css?v=5" />
+   <link rel="stylesheet" href="../css/videos.css?v=5" />
+   <script src="../js/site.js?v=5"></script>
 </head>
 <body>
 
@@ -30,7 +30,7 @@
    <!-- SITE HEADER (the same on every page: mark the page you're on with aria-current="page") -->
    <header class="site-header">
       <div class="wrap header-bar">
-         <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+         <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg?v=5#sparkle"/></svg>Kaleia Alyssa Smith</a>
          <nav class="site-nav" id="site-nav" aria-label="Site">
             <ul>
                <li><a href="../html/about.html">Kaleia's Story</a></li>
@@ -42,7 +42,7 @@
             </ul>
          </nav>
          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-            <svg class="icon icon-menu" aria-hidden="true"><use href="../img/icons.svg#menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="../img/icons.svg#close"/></svg><span class="label">Menu</span>
+            <svg class="icon icon-menu" aria-hidden="true"><use href="../img/icons.svg?v=5#menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="../img/icons.svg?v=5#close"/></svg><span class="label">Menu</span>
          </button>
       </div>
    </header>
@@ -50,7 +50,7 @@
    <main id="main">
       <section class="page-hero">
          <div class="wrap">
-            <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#play"/></svg>Videos</p>
+            <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg?v=5#play"/></svg>Videos</p>
             <h1>Videos of Kaleia</h1>
             <p class="lead">Priceless videos of our now Angel in Heaven.</p>
          </div>
@@ -58,18 +58,24 @@
 
       <section class="section gallery-section">
          <div class="wrap">
-            <!-- CATEGORY FILTERS (js/videos.js shows the matching videos) -->
-            <div class="filters" role="group" aria-label="Video categories">
-               <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All videos <span class="count">56</span></button>
-               <button class="filter-btn" type="button" data-filter="tribute" aria-pressed="false">Tributes <span class="count">2</span></button>
-               <button class="filter-btn" type="button" data-filter="smiles" aria-pressed="false">Smiles &amp; Giggles <span class="count">6</span></button>
-               <button class="filter-btn" type="button" data-filter="awake" aria-pressed="false">Wide Awake <span class="count">21</span></button>
-               <button class="filter-btn" type="button" data-filter="sleep" aria-pressed="false">Sweet Dreams <span class="count">9</span></button>
-               <button class="filter-btn" type="button" data-filter="bath" aria-pressed="false">Bath &amp; Bottle <span class="count">5</span></button>
-               <button class="filter-btn" type="button" data-filter="shopping" aria-pressed="false">Shopping Trips <span class="count">7</span></button>
-               <button class="filter-btn" type="button" data-filter="parents" aria-pressed="false">Mom &amp; Dad <span class="count">31</span></button>
-               <button class="filter-btn" type="button" data-filter="funny" aria-pressed="false">Funny <span class="count">12</span></button>
+            <!-- SEARCH AND CATEGORY BUTTONS (js/filters.js shows the matching videos;
+                 data-keywords are extra words that find a category, like "nap" for Sweet Dreams) -->
+            <div class="gallery-search" role="search">
+               <label for="video-search"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg?v=5#search"/></svg><span class="sr-only">Search videos</span></label>
+               <input id="video-search" type="search" placeholder="Search videos, like Mom, mohawk or shopping" autocomplete="off" spellcheck="false" />
             </div>
+            <div class="filters" role="group" aria-label="Video categories">
+               <button class="filter-btn" type="button" data-filter="all" data-keywords="" aria-pressed="true">All videos <span class="count">56</span></button>
+               <button class="filter-btn" type="button" data-filter="tribute" data-keywords="tribute tributes memorial compilation sky" aria-pressed="false">Tributes <span class="count">2</span></button>
+               <button class="filter-btn" type="button" data-filter="smiles" data-keywords="smile smiles smiling giggle giggles laugh laughing" aria-pressed="false">Smiles &amp; Giggles <span class="count">6</span></button>
+               <button class="filter-btn" type="button" data-filter="awake" data-keywords="awake wide eyes wiggle" aria-pressed="false">Wide Awake <span class="count">21</span></button>
+               <button class="filter-btn" type="button" data-filter="sleep" data-keywords="sleep sleeping asleep sleepy nap napping dreams bed bedtime snore" aria-pressed="false">Sweet Dreams <span class="count">9</span></button>
+               <button class="filter-btn" type="button" data-filter="bath" data-keywords="bath bottle feeding feed milk" aria-pressed="false">Bath &amp; Bottle <span class="count">5</span></button>
+               <button class="filter-btn" type="button" data-filter="shopping" data-keywords="shopping shop store trip" aria-pressed="false">Shopping Trips <span class="count">7</span></button>
+               <button class="filter-btn" type="button" data-filter="parents" data-keywords="parents" aria-pressed="false">Mom &amp; Dad <span class="count">31</span></button>
+               <button class="filter-btn" type="button" data-filter="funny" data-keywords="funny silly laugh" aria-pressed="false">Funny <span class="count">12</span></button>
+            </div>
+            <p class="sr-only" id="video-status" aria-live="polite"></p>
 
             <!-- VIDEO GALLERY: the videos live on Cloudflare R2 and only download when you press play -->
             <div class="video-grid" id="video-grid">
@@ -522,6 +528,7 @@
                   <figcaption>Making faces</figcaption>
                </figure>
             </div>
+            <p class="gallery-empty" id="video-empty" hidden>No videos match that search. Try another word, or pick All videos.</p>
 
             <!-- MEDICAL VIDEOS (the old "Medical" tab) -->
             <div class="panel note video-note">
@@ -539,7 +546,7 @@
       <div class="wrap">
          <div class="footer-grid">
             <div class="footer-brand">
-               <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+               <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg?v=5#sparkle"/></svg>Kaleia Alyssa Smith</a>
                <p>Spreading knowledge, faith, and support to families.</p>
             </div>
             <nav class="footer-col" aria-label="Remember Kaleia">
@@ -566,11 +573,12 @@
                </ul>
             </nav>
          </div>
-         <p class="footer-base"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#heart"/></svg>In loving memory of Kaleia Alyssa Smith</p>
+         <p class="footer-base"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg?v=5#heart"/></svg>In loving memory of Kaleia Alyssa Smith</p>
       </div>
    </footer>
 
-   <script src="../js/masonry.js?v=4"></script>
-   <script src="../js/videos.js?v=4"></script>
+   <script src="../js/masonry.js?v=5"></script>
+   <script src="../js/filters.js?v=5"></script>
+   <script src="../js/videos.js?v=5"></script>
 </body>
 </html>

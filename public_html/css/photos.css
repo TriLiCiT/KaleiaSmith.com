@@ -12,7 +12,9 @@
 
 /* Photos keep their own shape, flowing in columns like prints on a wall */
 .photo-grid {
-    columns: 4 240px;
+    --photo-cols: 4;        /* most columns */
+    --photo-min: 240px;     /* narrowest a column may get */
+    columns: var(--photo-cols) var(--photo-min);
     column-gap: var(--s-4);
 }
 
@@ -29,6 +31,17 @@
 
 .photo[hidden] {
     display: none;
+}
+
+/* With JavaScript, js/gallery.js places each photo itself so they read left to right */
+.photo-grid.is-masonry {
+    position: relative;
+    columns: auto;
+}
+
+.photo-grid.is-masonry .photo {
+    position: absolute;
+    margin: 0;
 }
 
 .photo a {
@@ -147,7 +160,8 @@
 
 @media (max-width: 720px) {
     .photo-grid {
-        columns: 2 150px;
+        --photo-cols: 2;
+        --photo-min: 150px;
         column-gap: var(--s-3);
     }
 

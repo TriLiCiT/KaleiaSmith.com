@@ -61,20 +61,22 @@
          <div class="wrap">
             <!-- CATEGORY FILTERS (js/gallery.js shows the matching photos) -->
             <div class="filters" role="group" aria-label="Photo categories">
-               <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All photos <span class="count">47</span></button>
-               <button class="filter-btn" type="button" data-filter="kaleia" aria-pressed="false">Kaleia Alyssa Smith <span class="count">24</span></button>
-               <button class="filter-btn" type="button" data-filter="parents" aria-pressed="false">Mom &amp; Dad <span class="count">10</span></button>
-               <button class="filter-btn" type="button" data-filter="family" aria-pressed="false">Grandparents Memories <span class="count">7</span></button>
-               <button class="filter-btn" type="button" data-filter="funny" aria-pressed="false">Funny Kaleia Memories <span class="count">6</span></button>
+               <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All photos <span class="count">160</span></button>
+               <button class="filter-btn" type="button" data-filter="sleep" aria-pressed="false">Sweet Dreams <span class="count">40</span></button>
+               <button class="filter-btn" type="button" data-filter="awake" aria-pressed="false">Wide Awake <span class="count">70</span></button>
+               <button class="filter-btn" type="button" data-filter="bottle" aria-pressed="false">Bottle Time <span class="count">10</span></button>
+               <button class="filter-btn" type="button" data-filter="parents" aria-pressed="false">Mom &amp; Dad <span class="count">47</span></button>
+               <button class="filter-btn" type="button" data-filter="grand" aria-pressed="false">Grandparents Memories <span class="count">9</span></button>
+               <button class="filter-btn" type="button" data-filter="funny" aria-pressed="false">Funny Kaleia Memories <span class="count">15</span></button>
             </div>
 
             <!-- PHOTO GALLERY: small previews from photos/thumbs, full size from the Cloudflare R2 photos bucket -->
             <div class="photo-grid" id="photo-grid">
-               <figure class="photo" data-category="kaleia">
+               <figure class="photo" data-category="sleep">
                   <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_closeup.jpg"><img src="../photos/thumbs/kaleia_closeup.jpg" width="960" height="720" alt="Kaleia Alyssa Smith" loading="lazy" decoding="async" /></a>
                   <figcaption>Kaleia Alyssa Smith</figcaption>
                </figure>
-               <figure class="photo is-clip" data-category="kaleia">
+               <figure class="photo is-clip" data-category="awake">
                   <a href="../photos/clips/kaleia_shining.mp4" data-clip="../photos/clips/kaleia_shining.mp4" data-poster="../photos/thumbs/kaleia_shining.jpg">
                      <video autoplay loop muted playsinline poster="../photos/thumbs/kaleia_shining.jpg" width="480" height="480" aria-label="Kaleia, always in our Memory">
                         <source src="../photos/clips/kaleia_shining.mp4" type="video/mp4" />
@@ -82,15 +84,15 @@
                   </a>
                   <figcaption>Always in our Memory</figcaption>
                </figure>
-               <figure class="photo" data-category="parents">
+               <figure class="photo" data-category="parents sleep">
                   <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_mom_arms.jpeg"><img src="../photos/thumbs/kaleia_mom_arms.jpg" width="720" height="960" alt="Kaleia, in Mom's arms" loading="lazy" decoding="async" /></a>
                   <figcaption>In Mom's arms</figcaption>
                </figure>
-               <figure class="photo" data-category="family">
+               <figure class="photo" data-category="grand sleep">
                   <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandad_1.jpg"><img src="../photos/thumbs/kaleia_grandad_1.jpg" width="960" height="960" alt="Kaleia and Grandad" loading="lazy" decoding="async" /></a>
                   <figcaption>Kaleia &amp; Grandad</figcaption>
                </figure>
-               <figure class="photo is-clip" data-category="funny">
+               <figure class="photo is-clip" data-category="funny awake">
                   <a href="../photos/clips/kaleia_loves_u.mp4" data-clip="../photos/clips/kaleia_loves_u.mp4" data-poster="../photos/thumbs/kaleia_loves_u.jpg">
                      <video autoplay loop muted playsinline poster="../photos/thumbs/kaleia_loves_u.jpg" width="720" height="960" aria-label="Kaleia, had the most beautiful smile and eyes">
                         <source src="../photos/clips/kaleia_loves_u.mp4" type="video/mp4" />
@@ -98,17 +100,13 @@
                   </a>
                   <figcaption>Had the most beautiful smile and eyes!</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_closeup_side.jpg"><img src="../photos/thumbs/kaleia_closeup_side.jpg" width="960" height="960" alt="Kaleia, fast asleep" loading="lazy" decoding="async" /></a>
-                  <figcaption>Fast asleep</figcaption>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2814%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_14.jpg" width="720" height="960" alt="Kaleia, daddy's little girl" loading="lazy" decoding="async" /></a>
+                  <figcaption>Daddy's little girl</figcaption>
                </figure>
-               <figure class="photo" data-category="parents">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_chest_1.jpg"><img src="../photos/thumbs/kaleia_dad_chest_1.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Kaleia &amp; Dad</figcaption>
-               </figure>
-               <figure class="photo" data-category="family">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandmom_1.jpg"><img src="../photos/thumbs/kaleia_grandmom_1.jpg" width="432" height="960" alt="Kaleia and Grandma" loading="lazy" decoding="async" /></a>
-                  <figcaption>Kaleia &amp; Grandma</figcaption>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_sleeping_2.jpg"><img src="../photos/thumbs/kaleia_sleeping_2.jpg" width="720" height="960" alt="Kaleia, smiling in her sleep" loading="lazy" decoding="async" /></a>
+                  <figcaption>Smiling in her sleep</figcaption>
                </figure>
                <figure class="photo is-clip" data-category="funny">
                   <a href="../photos/clips/kaleia_head_funny.mp4" data-clip="../photos/clips/kaleia_head_funny.mp4" data-poster="../photos/thumbs/kaleia_head_funny.jpg">
@@ -118,157 +116,613 @@
                   </a>
                   <figcaption>Her head was always following dad around!</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
+               <figure class="photo" data-category="sleep">
                   <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_1.jpg"><img src="../photos/thumbs/kaleia_small_1.jpg" width="960" height="432" alt="Kaleia, sweet dreams" loading="lazy" decoding="async" /></a>
                   <figcaption>Sweet dreams</figcaption>
                </figure>
-               <figure class="photo" data-category="parents">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_stand_1.jpg"><img src="../photos/thumbs/kaleia_dad_stand_1.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Kaleia &amp; Dad</figcaption>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_2.jpg"><img src="../photos/thumbs/kaleia_small_2.jpg" width="960" height="432" alt="Kaleia, sweet dreams" loading="lazy" decoding="async" /></a>
+                  <figcaption>Sweet dreams</figcaption>
                </figure>
-               <figure class="photo" data-category="family">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandad_feed.jpg"><img src="../photos/thumbs/kaleia_grandad_feed.jpg" width="720" height="960" alt="Kaleia and Grandad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Kaleia &amp; Grandad</figcaption>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_3.jpg"><img src="../photos/thumbs/kaleia_small_3.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_cacoon_2.jpg"><img src="../photos/thumbs/kaleia_cacoon_2.jpg" width="960" height="720" alt="Kaleia, snug in her sleep sack" loading="lazy" decoding="async" /></a>
-                  <figcaption>Snug in her sleep sack</figcaption>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_4.jpg"><img src="../photos/thumbs/kaleia_small_4.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
                </figure>
-               <figure class="photo" data-category="parents">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_dad_1.jpg"><img src="../photos/thumbs/kaleia_small_dad_1.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Kaleia &amp; Dad</figcaption>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_5.jpg"><img src="../photos/thumbs/kaleia_small_5.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
                </figure>
-               <figure class="photo" data-category="family">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandmom_2.jpg"><img src="../photos/thumbs/kaleia_grandmom_2.jpg" width="432" height="960" alt="Kaleia and Grandma" loading="lazy" decoding="async" /></a>
-                  <figcaption>Kaleia &amp; Grandma</figcaption>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_6.jpg"><img src="../photos/thumbs/kaleia_small_6.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_7.jpg"><img src="../photos/thumbs/kaleia_small_7.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_8.jpg"><img src="../photos/thumbs/kaleia_small_8.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_9.jpg"><img src="../photos/thumbs/kaleia_small_9.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_10.jpg"><img src="../photos/thumbs/kaleia_small_10.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_11.jpg"><img src="../photos/thumbs/kaleia_small_11.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_12.jpg"><img src="../photos/thumbs/kaleia_small_12.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_13.jpg"><img src="../photos/thumbs/kaleia_small_13.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_14.jpg"><img src="../photos/thumbs/kaleia_small_14.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_15.jpg"><img src="../photos/thumbs/kaleia_small_15.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_16.jpg"><img src="../photos/thumbs/kaleia_small_16.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_17.jpg"><img src="../photos/thumbs/kaleia_small_17.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_18.jpg"><img src="../photos/thumbs/kaleia_small_18.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_19.jpg"><img src="../photos/thumbs/kaleia_small_19.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_24.jpg"><img src="../photos/thumbs/kaleia_small_24.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
+                  <figcaption>Little Kaleia</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
                   <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_yawn.jpg"><img src="../photos/thumbs/kaleia_small_yawn.jpg" width="720" height="960" alt="Kaleia, big yawn" loading="lazy" decoding="async" /></a>
                   <figcaption>Big yawn</figcaption>
                </figure>
-               <figure class="photo" data-category="funny">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_funny_1.jpg"><img src="../photos/thumbs/kaleia_dad_funny_1.jpg" width="469" height="960" alt="Kaleia, silly faces with Dad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Silly faces with Dad</figcaption>
+               <figure class="photo" data-category="awake funny">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_mad.jpg"><img src="../photos/thumbs/kaleia_small_mad.jpg" width="720" height="960" alt="Kaleia, not amused" loading="lazy" decoding="async" /></a>
+                  <figcaption>Not amused</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_4.jpg"><img src="../photos/thumbs/kaleia_small_4.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
+               <figure class="photo" data-category="bottle">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_bottle_1.jpg"><img src="../photos/thumbs/kaleia_small_bottle_1.jpg" width="720" height="960" alt="Kaleia, bottle time" loading="lazy" decoding="async" /></a>
+                  <figcaption>Bottle time</figcaption>
+               </figure>
+               <figure class="photo" data-category="bottle">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_23.jpg"><img src="../photos/thumbs/kaleia_small_23.jpg" width="720" height="960" alt="Kaleia, bottle time" loading="lazy" decoding="async" /></a>
+                  <figcaption>Bottle time</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_dad_1.jpg"><img src="../photos/thumbs/kaleia_small_dad_1.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_dad_2.jpg"><img src="../photos/thumbs/kaleia_small_dad_2.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_20.jpg"><img src="../photos/thumbs/kaleia_small_20.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_21.jpg"><img src="../photos/thumbs/kaleia_small_21.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_22.jpg"><img src="../photos/thumbs/kaleia_small_22.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_closeup_side.jpg"><img src="../photos/thumbs/kaleia_closeup_side.jpg" width="960" height="960" alt="Kaleia, fast asleep" loading="lazy" decoding="async" /></a>
+                  <figcaption>Fast asleep</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_cacoon_1.jpg"><img src="../photos/thumbs/kaleia_cacoon_1.jpg" width="720" height="960" alt="Kaleia, snug in her sleep sack" loading="lazy" decoding="async" /></a>
+                  <figcaption>Snug in her sleep sack</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_cacoon_2.jpg"><img src="../photos/thumbs/kaleia_cacoon_2.jpg" width="960" height="720" alt="Kaleia, snug in her sleep sack" loading="lazy" decoding="async" /></a>
+                  <figcaption>Snug in her sleep sack</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_cacoon_3.jpg"><img src="../photos/thumbs/kaleia_cacoon_3.jpg" width="960" height="720" alt="Kaleia, snug in her sleep sack" loading="lazy" decoding="async" /></a>
+                  <figcaption>Snug in her sleep sack</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_cacoon_5.jpg"><img src="../photos/thumbs/kaleia_cacoon_5.jpg" width="720" height="960" alt="Kaleia, all bundled up" loading="lazy" decoding="async" /></a>
+                  <figcaption>All bundled up</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_sleeping.jpg"><img src="../photos/thumbs/kaleia_sleeping.jpg" width="720" height="960" alt="Kaleia, sweet dreams" loading="lazy" decoding="async" /></a>
+                  <figcaption>Sweet dreams</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_sleeping_1.jpg"><img src="../photos/thumbs/kaleia_sleeping_1.jpg" width="720" height="960" alt="Kaleia, sweet dreams" loading="lazy" decoding="async" /></a>
+                  <figcaption>Sweet dreams</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_sleeping_3.jpg"><img src="../photos/thumbs/kaleia_sleeping_3.jpg" width="720" height="960" alt="Kaleia, smiling in her sleep" loading="lazy" decoding="async" /></a>
+                  <figcaption>Smiling in her sleep</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_sleeping_4.jpg"><img src="../photos/thumbs/kaleia_sleeping_4.jpg" width="960" height="720" alt="Kaleia, sweet dreams" loading="lazy" decoding="async" /></a>
+                  <figcaption>Sweet dreams</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_our_bed.jpg"><img src="../photos/thumbs/kaleia_our_bed.jpg" width="720" height="960" alt="Kaleia, in our bed" loading="lazy" decoding="async" /></a>
+                  <figcaption>In our bed</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_our_bed_2.jpg"><img src="../photos/thumbs/kaleia_our_bed_2.jpg" width="720" height="960" alt="Kaleia, in our bed" loading="lazy" decoding="async" /></a>
+                  <figcaption>In our bed</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_our_bed_3.jpg"><img src="../photos/thumbs/kaleia_our_bed_3.jpg" width="720" height="960" alt="Kaleia, in our bed" loading="lazy" decoding="async" /></a>
+                  <figcaption>In our bed</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_our_bed_4.jpg"><img src="../photos/thumbs/kaleia_our_bed_4.jpg" width="720" height="960" alt="Kaleia, in our bed" loading="lazy" decoding="async" /></a>
+                  <figcaption>In our bed</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_our_bed_5.jpg"><img src="../photos/thumbs/kaleia_our_bed_5.jpg" width="960" height="720" alt="Kaleia, in our bed" loading="lazy" decoding="async" /></a>
+                  <figcaption>In our bed</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_our_bed_6.jpg"><img src="../photos/thumbs/kaleia_our_bed_6.jpg" width="720" height="960" alt="Kaleia, in our bed" loading="lazy" decoding="async" /></a>
+                  <figcaption>In our bed</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_our_bed_7.jpg"><img src="../photos/thumbs/kaleia_our_bed_7.jpg" width="720" height="960" alt="Kaleia, in our bed" loading="lazy" decoding="async" /></a>
+                  <figcaption>In our bed</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_our_bed_8.jpg"><img src="../photos/thumbs/kaleia_our_bed_8.jpg" width="720" height="960" alt="Kaleia, in our bed" loading="lazy" decoding="async" /></a>
+                  <figcaption>In our bed</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_has_awakened.jpg"><img src="../photos/thumbs/kaleia_has_awakened.jpg" width="720" height="960" alt="Kaleia has awakened" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia has awakened!</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_has_awakened_1.jpg"><img src="../photos/thumbs/kaleia_has_awakened_1.jpg" width="720" height="960" alt="Kaleia has awakened" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia has awakened!</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_has_awakened_2.jpg"><img src="../photos/thumbs/kaleia_has_awakened_2.jpg" width="720" height="960" alt="Kaleia has awakened" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia has awakened!</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_has_awakened_3.jpg"><img src="../photos/thumbs/kaleia_has_awakened_3.jpg" width="720" height="960" alt="Kaleia has awakened" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia has awakened!</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_has_awakened_4.jpg"><img src="../photos/thumbs/kaleia_has_awakened_4.jpg" width="720" height="960" alt="Kaleia has awakened" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia has awakened!</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_peek_1.jpg"><img src="../photos/thumbs/kaleia_peek_1.jpg" width="960" height="720" alt="Kaleia, peekaboo" loading="lazy" decoding="async" /></a>
+                  <figcaption>Peekaboo</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_peek_2.jpg"><img src="../photos/thumbs/kaleia_peek_2.jpg" width="720" height="960" alt="Kaleia, peekaboo" loading="lazy" decoding="async" /></a>
+                  <figcaption>Peekaboo</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_peek_3.jpg"><img src="../photos/thumbs/kaleia_peek_3.jpg" width="720" height="960" alt="Kaleia, peekaboo" loading="lazy" decoding="async" /></a>
+                  <figcaption>Peekaboo</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_peek_4.jpg"><img src="../photos/thumbs/kaleia_peek_4.jpg" width="720" height="960" alt="Kaleia, peekaboo" loading="lazy" decoding="async" /></a>
+                  <figcaption>Peekaboo</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_peek_5.jpg"><img src="../photos/thumbs/kaleia_peek_5.jpg" width="960" height="720" alt="Kaleia, peekaboo" loading="lazy" decoding="async" /></a>
+                  <figcaption>Peekaboo</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_stretch_1.jpg"><img src="../photos/thumbs/kaleia_stretch_1.jpg" width="960" height="720" alt="Kaleia, big stretch" loading="lazy" decoding="async" /></a>
+                  <figcaption>Big stretch</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_stretch_2.jpg"><img src="../photos/thumbs/kaleia_stretch_2.jpg" width="960" height="720" alt="Kaleia, big stretch" loading="lazy" decoding="async" /></a>
+                  <figcaption>Big stretch</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_stretch_3.jpg"><img src="../photos/thumbs/kaleia_stretch_3.jpg" width="960" height="720" alt="Kaleia, big stretch" loading="lazy" decoding="async" /></a>
+                  <figcaption>Big stretch</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_stretch_4.jpg"><img src="../photos/thumbs/kaleia_stretch_4.jpg" width="960" height="720" alt="Kaleia, big stretch" loading="lazy" decoding="async" /></a>
+                  <figcaption>Big stretch</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake funny">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_mad_face.jpg"><img src="../photos/thumbs/kaleia_mad_face.jpg" width="720" height="960" alt="Kaleia, mad face" loading="lazy" decoding="async" /></a>
+                  <figcaption>Mad face</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_shopping_5.jpg"><img src="../photos/thumbs/kaleia_shopping_5.jpg" width="720" height="960" alt="Kaleia, shopping trip" loading="lazy" decoding="async" /></a>
+                  <figcaption>Shopping trip</figcaption>
+               </figure>
+               <figure class="photo" data-category="bottle">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_eating_1.jpg"><img src="../photos/thumbs/kaleia_eating_1.jpg" width="720" height="960" alt="Kaleia, bottle time" loading="lazy" decoding="async" /></a>
+                  <figcaption>Bottle time</figcaption>
+               </figure>
+               <figure class="photo" data-category="bottle">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_feed_2.jpg"><img src="../photos/thumbs/kaleia_feed_2.jpg" width="720" height="960" alt="Kaleia, bottle time" loading="lazy" decoding="async" /></a>
+                  <figcaption>Bottle time</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_chest_1.jpg"><img src="../photos/thumbs/kaleia_dad_chest_1.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
                </figure>
                <figure class="photo" data-category="parents">
                   <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_chest_2.jpg"><img src="../photos/thumbs/kaleia_dad_chest_2.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
                   <figcaption>Kaleia &amp; Dad</figcaption>
                </figure>
-               <figure class="photo" data-category="family">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_sleep_grandparents.jpg"><img src="../photos/thumbs/kaleia_sleep_grandparents.jpg" width="720" height="960" alt="Kaleia, napping at her grandparents'" loading="lazy" decoding="async" /></a>
-                  <figcaption>Napping at her grandparents'</figcaption>
-               </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_bottle_1.jpg"><img src="../photos/thumbs/kaleia_small_bottle_1.jpg" width="720" height="960" alt="Kaleia, bottle time" loading="lazy" decoding="async" /></a>
-                  <figcaption>Bottle time</figcaption>
-               </figure>
-               <figure class="photo" data-category="parents">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_stand_2.jpg"><img src="../photos/thumbs/kaleia_dad_stand_2.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Kaleia &amp; Dad</figcaption>
-               </figure>
-               <figure class="photo" data-category="family">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandad_2.jpg"><img src="../photos/thumbs/kaleia_grandad_2.jpg" width="432" height="960" alt="Kaleia and Grandad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Kaleia &amp; Grandad</figcaption>
-               </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_6.jpg"><img src="../photos/thumbs/kaleia_small_6.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
-               </figure>
-               <figure class="photo" data-category="funny">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_funny_2.jpg"><img src="../photos/thumbs/kaleia_dad_funny_2.jpg" width="469" height="960" alt="Kaleia, silly faces with Dad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Silly faces with Dad</figcaption>
-               </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_cacoon_1.jpg"><img src="../photos/thumbs/kaleia_cacoon_1.jpg" width="720" height="960" alt="Kaleia, snug in her sleep sack" loading="lazy" decoding="async" /></a>
-                  <figcaption>Snug in her sleep sack</figcaption>
-               </figure>
-               <figure class="photo" data-category="parents">
+               <figure class="photo" data-category="parents sleep">
                   <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_chest_3.jpg"><img src="../photos/thumbs/kaleia_dad_chest_3.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
                   <figcaption>Kaleia &amp; Dad</figcaption>
-               </figure>
-               <figure class="photo" data-category="family">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandmom_3.jpg"><img src="../photos/thumbs/kaleia_grandmom_3.jpg" width="432" height="960" alt="Kaleia and Grandma" loading="lazy" decoding="async" /></a>
-                  <figcaption>Kaleia &amp; Grandma</figcaption>
-               </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_mad.jpg"><img src="../photos/thumbs/kaleia_small_mad.jpg" width="720" height="960" alt="Kaleia, not amused" loading="lazy" decoding="async" /></a>
-                  <figcaption>Not amused</figcaption>
-               </figure>
-               <figure class="photo" data-category="parents">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_dad_2.jpg"><img src="../photos/thumbs/kaleia_small_dad_2.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Kaleia &amp; Dad</figcaption>
-               </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_2.jpg"><img src="../photos/thumbs/kaleia_small_2.jpg" width="960" height="432" alt="Kaleia, sweet dreams" loading="lazy" decoding="async" /></a>
-                  <figcaption>Sweet dreams</figcaption>
-               </figure>
-               <figure class="photo" data-category="funny">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_funny_3.jpg"><img src="../photos/thumbs/kaleia_dad_funny_3.jpg" width="469" height="960" alt="Kaleia, silly faces with Dad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Silly faces with Dad</figcaption>
-               </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_3.jpg"><img src="../photos/thumbs/kaleia_small_3.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
-               </figure>
-               <figure class="photo" data-category="parents">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_stand_3.jpg"><img src="../photos/thumbs/kaleia_dad_stand_3.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Kaleia &amp; Dad</figcaption>
-               </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_cacoon_3.jpg"><img src="../photos/thumbs/kaleia_cacoon_3.jpg" width="960" height="720" alt="Kaleia, snug in her sleep sack" loading="lazy" decoding="async" /></a>
-                  <figcaption>Snug in her sleep sack</figcaption>
                </figure>
                <figure class="photo" data-category="parents">
                   <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_chest_5.jpg"><img src="../photos/thumbs/kaleia_dad_chest_5.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
                   <figcaption>Kaleia &amp; Dad</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_5.jpg"><img src="../photos/thumbs/kaleia_small_5.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
+               <figure class="photo" data-category="parents sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_chest_6.jpg"><img src="../photos/thumbs/kaleia_dad_chest_6.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
                </figure>
-               <figure class="photo" data-category="funny">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_funny_4.jpg"><img src="../photos/thumbs/kaleia_dad_funny_4.jpg" width="469" height="960" alt="Kaleia, silly faces with Dad" loading="lazy" decoding="async" /></a>
-                  <figcaption>Silly faces with Dad</figcaption>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_stand_1.jpg"><img src="../photos/thumbs/kaleia_dad_stand_1.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_7.jpg"><img src="../photos/thumbs/kaleia_small_7.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_stand_2.jpg"><img src="../photos/thumbs/kaleia_dad_stand_2.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_cacoon_5.jpg"><img src="../photos/thumbs/kaleia_cacoon_5.jpg" width="720" height="960" alt="Kaleia, all bundled up" loading="lazy" decoding="async" /></a>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_stand_3.jpg"><img src="../photos/thumbs/kaleia_dad_stand_3.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_shoulder_1.jpg"><img src="../photos/thumbs/kaleia_dad_shoulder_1.jpg" width="720" height="960" alt="Kaleia, on Dad's shoulder" loading="lazy" decoding="async" /></a>
+                  <figcaption>On Dad's shoulder</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_shoulder_2.jpg"><img src="../photos/thumbs/kaleia_dad_shoulder_2.jpg" width="720" height="960" alt="Kaleia, on Dad's shoulder" loading="lazy" decoding="async" /></a>
+                  <figcaption>On Dad's shoulder</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_shoulder_3.jpg"><img src="../photos/thumbs/kaleia_dad_shoulder_3.jpg" width="720" height="960" alt="Kaleia, on Dad's shoulder" loading="lazy" decoding="async" /></a>
+                  <figcaption>On Dad's shoulder</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_shoulder_4.jpg"><img src="../photos/thumbs/kaleia_dad_shoulder_4.jpg" width="720" height="960" alt="Kaleia, on Dad's shoulder" loading="lazy" decoding="async" /></a>
+                  <figcaption>On Dad's shoulder</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_sleep.jpg"><img src="../photos/thumbs/kaleia_dad_sleep.jpg" width="960" height="720" alt="Kaleia, napping with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Napping with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_sleeping.jpg"><img src="../photos/thumbs/kaleia_dad_sleeping.jpg" width="720" height="960" alt="Kaleia, napping with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Napping with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_sleeping%20%282%29.jpg"><img src="../photos/thumbs/kaleia_dad_sleeping_2.jpg" width="960" height="720" alt="Kaleia, napping with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Napping with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents funny">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_football.jpg"><img src="../photos/thumbs/kaleia_dad_football.jpg" width="720" height="960" alt="Kaleia, the football hold" loading="lazy" decoding="async" /></a>
+                  <figcaption>The football hold</figcaption>
+               </figure>
+               <figure class="photo" data-category="bottle parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_eating_2.jpg"><img src="../photos/thumbs/kaleia_eating_2.jpg" width="720" height="960" alt="Kaleia, bottle time with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Bottle time with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="bottle parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_eating_3.jpg"><img src="../photos/thumbs/kaleia_eating_3.jpg" width="720" height="960" alt="Kaleia, bottle time with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Bottle time with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="grand bottle">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandad_feed.jpg"><img src="../photos/thumbs/kaleia_grandad_feed.jpg" width="720" height="960" alt="Kaleia and Grandad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Grandad</figcaption>
+               </figure>
+               <figure class="photo" data-category="grand">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandad_2.jpg"><img src="../photos/thumbs/kaleia_grandad_2.jpg" width="432" height="960" alt="Kaleia and Grandad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Grandad</figcaption>
+               </figure>
+               <figure class="photo" data-category="grand">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandad_3.jpg"><img src="../photos/thumbs/kaleia_grandad_3.jpg" width="432" height="960" alt="Kaleia and Grandad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Grandad</figcaption>
+               </figure>
+               <figure class="photo" data-category="grand">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandad_4.jpg"><img src="../photos/thumbs/kaleia_grandad_4.jpg" width="432" height="960" alt="Kaleia and Grandad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Grandad</figcaption>
+               </figure>
+               <figure class="photo" data-category="grand">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandmom_1.jpg"><img src="../photos/thumbs/kaleia_grandmom_1.jpg" width="432" height="960" alt="Kaleia and Grandma" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Grandma</figcaption>
+               </figure>
+               <figure class="photo" data-category="grand">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandmom_2.jpg"><img src="../photos/thumbs/kaleia_grandmom_2.jpg" width="432" height="960" alt="Kaleia and Grandma" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Grandma</figcaption>
+               </figure>
+               <figure class="photo" data-category="grand">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_grandmom_3.jpg"><img src="../photos/thumbs/kaleia_grandmom_3.jpg" width="432" height="960" alt="Kaleia and Grandma" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Grandma</figcaption>
+               </figure>
+               <figure class="photo" data-category="grand sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_sleep_grandparents.jpg"><img src="../photos/thumbs/kaleia_sleep_grandparents.jpg" width="720" height="960" alt="Kaleia, napping at her grandparents'" loading="lazy" decoding="async" /></a>
+                  <figcaption>Napping at her grandparents'</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2815%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_15.jpg" width="720" height="960" alt="Kaleia, daddy's little girl" loading="lazy" decoding="async" /></a>
+                  <figcaption>Daddy's little girl</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%281%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_1.jpg" width="540" height="960" alt="Kaleia, hanging out" loading="lazy" decoding="async" /></a>
+                  <figcaption>Hanging out</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%282%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_2.jpg" width="432" height="960" alt="Kaleia, hanging out" loading="lazy" decoding="async" /></a>
+                  <figcaption>Hanging out</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents funny">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%283%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_3.jpg" width="720" height="960" alt="Kaleia, up high with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Up high with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents funny">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%284%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_4.jpg" width="720" height="960" alt="Kaleia, up high with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Up high with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%285%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_5.jpg" width="720" height="960" alt="Kaleia, up high with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Up high with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%286%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_6.jpg" width="720" height="960" alt="Kaleia, up high with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Up high with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%287%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_7.jpg" width="720" height="960" alt="Kaleia, up high with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Up high with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%288%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_8.jpg" width="720" height="960" alt="Kaleia, up high with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Up high with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2870%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_70.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%289%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_9.jpg" width="720" height="960" alt="Kaleia, in her bassinet" loading="lazy" decoding="async" /></a>
+                  <figcaption>In her bassinet</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2810%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_10.jpg" width="720" height="960" alt="Kaleia, in her bassinet" loading="lazy" decoding="async" /></a>
+                  <figcaption>In her bassinet</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2811%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_11.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2812%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_12.jpg" width="720" height="960" alt="Kaleia, cozy night" loading="lazy" decoding="async" /></a>
+                  <figcaption>Cozy night</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2816%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_16.jpg" width="720" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2817%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_17.jpg" width="720" height="960" alt="Kaleia, hanging out" loading="lazy" decoding="async" /></a>
+                  <figcaption>Hanging out</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2819%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_19.jpg" width="432" height="960" alt="Kaleia, cuddles" loading="lazy" decoding="async" /></a>
+                  <figcaption>Cuddles</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2820%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_20.jpg" width="720" height="960" alt="Kaleia, chilling on Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Chilling on Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2821%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_21.jpg" width="720" height="960" alt="Kaleia, chilling on Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Chilling on Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents funny">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2822%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_22.jpg" width="720" height="960" alt="Kaleia, chilling on Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Chilling on Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2823%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_23.jpg" width="720" height="960" alt="Kaleia, hanging out" loading="lazy" decoding="async" /></a>
+                  <figcaption>Hanging out</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2824%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_24.jpg" width="720" height="960" alt="Kaleia, hanging out" loading="lazy" decoding="async" /></a>
+                  <figcaption>Hanging out</figcaption>
+               </figure>
+               <figure class="photo" data-category="bottle">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2825%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_25.jpg" width="720" height="960" alt="Kaleia, bottle time" loading="lazy" decoding="async" /></a>
+                  <figcaption>Bottle time</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2831%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_31.jpg" width="720" height="960" alt="Kaleia, in her bassinet" loading="lazy" decoding="async" /></a>
+                  <figcaption>In her bassinet</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2836%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_36.jpg" width="720" height="960" alt="Kaleia, in her bassinet" loading="lazy" decoding="async" /></a>
+                  <figcaption>In her bassinet</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2837%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_37.jpg" width="720" height="960" alt="Kaleia, in her bassinet" loading="lazy" decoding="async" /></a>
+                  <figcaption>In her bassinet</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2838%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_38.jpg" width="720" height="960" alt="Kaleia, in her bassinet" loading="lazy" decoding="async" /></a>
+                  <figcaption>In her bassinet</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2839%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_39.jpg" width="720" height="960" alt="Kaleia, in her bassinet" loading="lazy" decoding="async" /></a>
+                  <figcaption>In her bassinet</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2840%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_40.jpg" width="960" height="432" alt="Kaleia, napping together" loading="lazy" decoding="async" /></a>
+                  <figcaption>Napping together</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2841%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_41.jpg" width="720" height="960" alt="Kaleia, hanging out" loading="lazy" decoding="async" /></a>
+                  <figcaption>Hanging out</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2842%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_42.jpg" width="720" height="960" alt="Kaleia, hanging out" loading="lazy" decoding="async" /></a>
+                  <figcaption>Hanging out</figcaption>
+               </figure>
+               <figure class="photo" data-category="bottle parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2843%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_43.jpg" width="720" height="960" alt="Kaleia, bottle time with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Bottle time with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2844%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_44.jpg" width="720" height="960" alt="Kaleia, all bundled up" loading="lazy" decoding="async" /></a>
                   <figcaption>All bundled up</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_8.jpg"><img src="../photos/thumbs/kaleia_small_8.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
+               <figure class="photo" data-category="parents funny">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2845%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_45.jpg" width="720" height="960" alt="Kaleia, silly faces with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Silly faces with Dad</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_9.jpg"><img src="../photos/thumbs/kaleia_small_9.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
+               <figure class="photo" data-category="parents funny">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2846%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_46.jpg" width="720" height="960" alt="Kaleia, silly faces with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Silly faces with Dad</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_10.jpg"><img src="../photos/thumbs/kaleia_small_10.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2847%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_47.jpg" width="960" height="720" alt="Kaleia, sweet dreams" loading="lazy" decoding="async" /></a>
+                  <figcaption>Sweet dreams</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_11.jpg"><img src="../photos/thumbs/kaleia_small_11.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2848%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_48.jpg" width="720" height="960" alt="Kaleia, swaddled" loading="lazy" decoding="async" /></a>
+                  <figcaption>Swaddled</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_12.jpg"><img src="../photos/thumbs/kaleia_small_12.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2849%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_49.jpg" width="432" height="960" alt="Kaleia, swaddled" loading="lazy" decoding="async" /></a>
+                  <figcaption>Swaddled</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_13.jpg"><img src="../photos/thumbs/kaleia_small_13.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2850%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_50.jpg" width="960" height="432" alt="Kaleia, napping together" loading="lazy" decoding="async" /></a>
+                  <figcaption>Napping together</figcaption>
                </figure>
-               <figure class="photo" data-category="kaleia">
-                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_small_14.jpg"><img src="../photos/thumbs/kaleia_small_14.jpg" width="720" height="960" alt="Little Kaleia" loading="lazy" decoding="async" /></a>
-                  <figcaption>Little Kaleia</figcaption>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2851%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_51.jpg" width="432" height="960" alt="Kaleia and Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Kaleia &amp; Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents funny">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2852%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_52.jpg" width="720" height="960" alt="Kaleia, selfie with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Selfie with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2853%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_53.jpg" width="720" height="960" alt="Kaleia, on Dad's shoulder" loading="lazy" decoding="async" /></a>
+                  <figcaption>On Dad's shoulder</figcaption>
+               </figure>
+               <figure class="photo" data-category="parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2854%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_54.jpg" width="720" height="960" alt="Kaleia, on Dad's shoulder" loading="lazy" decoding="async" /></a>
+                  <figcaption>On Dad's shoulder</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2855%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_55.jpg" width="720" height="960" alt="Kaleia, sweet dreams" loading="lazy" decoding="async" /></a>
+                  <figcaption>Sweet dreams</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2856%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_56.jpg" width="720" height="960" alt="Kaleia, sweet dreams" loading="lazy" decoding="async" /></a>
+                  <figcaption>Sweet dreams</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2857%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_57.jpg" width="720" height="960" alt="Kaleia, sweet dreams" loading="lazy" decoding="async" /></a>
+                  <figcaption>Sweet dreams</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2858%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_58.jpg" width="720" height="960" alt="Kaleia, sweet dreams" loading="lazy" decoding="async" /></a>
+                  <figcaption>Sweet dreams</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep bottle">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2859%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_59.jpg" width="720" height="960" alt="Kaleia, asleep after her bottle" loading="lazy" decoding="async" /></a>
+                  <figcaption>Asleep after her bottle</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2860%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_60.jpg" width="432" height="960" alt="Kaleia, cuddles" loading="lazy" decoding="async" /></a>
+                  <figcaption>Cuddles</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2861%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_61.jpg" width="720" height="960" alt="Kaleia, swaddled" loading="lazy" decoding="async" /></a>
+                  <figcaption>Swaddled</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2862%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_62.jpg" width="720" height="960" alt="Kaleia, swaddled" loading="lazy" decoding="async" /></a>
+                  <figcaption>Swaddled</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2863%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_63.jpg" width="720" height="960" alt="Kaleia, swaddled" loading="lazy" decoding="async" /></a>
+                  <figcaption>Swaddled</figcaption>
+               </figure>
+               <figure class="photo" data-category="sleep">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2864%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_64.jpg" width="432" height="960" alt="Kaleia, swaddled" loading="lazy" decoding="async" /></a>
+                  <figcaption>Swaddled</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2865%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_65.jpg" width="432" height="960" alt="Kaleia, hanging out" loading="lazy" decoding="async" /></a>
+                  <figcaption>Hanging out</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2866%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_66.jpg" width="432" height="960" alt="Kaleia, hanging out" loading="lazy" decoding="async" /></a>
+                  <figcaption>Hanging out</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2867%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_67.jpg" width="432" height="960" alt="Kaleia, hanging out" loading="lazy" decoding="async" /></a>
+                  <figcaption>Hanging out</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2868%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_68.jpg" width="960" height="432" alt="Kaleia, hanging out" loading="lazy" decoding="async" /></a>
+                  <figcaption>Hanging out</figcaption>
+               </figure>
+               <figure class="photo" data-category="awake">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_fat_3%20%2869%29.jpg"><img src="../photos/thumbs/kaleia_fat_3_69.jpg" width="720" height="960" alt="Kaleia, in her sleep sack" loading="lazy" decoding="async" /></a>
+                  <figcaption>In her sleep sack</figcaption>
+               </figure>
+               <figure class="photo" data-category="funny parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_funny_1.jpg"><img src="../photos/thumbs/kaleia_dad_funny_1.jpg" width="469" height="960" alt="Kaleia, silly faces with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Silly faces with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="funny parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_funny_2.jpg"><img src="../photos/thumbs/kaleia_dad_funny_2.jpg" width="469" height="960" alt="Kaleia, silly faces with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Silly faces with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="funny parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_funny_3.jpg"><img src="../photos/thumbs/kaleia_dad_funny_3.jpg" width="469" height="960" alt="Kaleia, silly faces with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Silly faces with Dad</figcaption>
+               </figure>
+               <figure class="photo" data-category="funny parents">
+                  <a href="https://pub-fefa3a67d2e6417694222edd5cc40ad5.r2.dev/kaleia_dad_funny_4.jpg"><img src="../photos/thumbs/kaleia_dad_funny_4.jpg" width="469" height="960" alt="Kaleia, silly faces with Dad" loading="lazy" decoding="async" /></a>
+                  <figcaption>Silly faces with Dad</figcaption>
                </figure>
             </div>
          </div>

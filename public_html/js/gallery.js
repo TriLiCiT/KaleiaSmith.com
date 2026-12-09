@@ -1,5 +1,6 @@
-// Photos page: category filters + the full-size viewer (lightbox) with keyboard and swipe
+// Photos page: category filters, the left-to-right masonry layout, and the full-size viewer (lightbox) with keyboard and swipe
 (function () {
+    const grid = document.getElementById('photo-grid');
     const items = [...document.querySelectorAll('.photo')];
     const buttons = [...document.querySelectorAll('.filter-btn[data-filter]')];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -7,16 +8,62 @@
 
     // ==========================================================
     // 1. CATEGORY FILTERS
+    //    A photo can sit in more than one category: data-category="parents sleep"
     // ==========================================================
     function filterGallery(category) {
         items.forEach(item => {
-            item.hidden = category !== 'all' && item.dataset.category !== category;
+            item.hidden = category !== 'all' && !item.dataset.category.split(' ').includes(category);
         });
         buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === category)));
+        layout();
     }
 
     buttons.forEach(btn => btn.addEventListener('click', () => filterGallery(btn.dataset.filter)));
     window.filterGallery = filterGallery;
+
+    // ==========================================================
+    // 2. MASONRY LAYOUT
+    //    Without JavaScript the photos flow down in CSS columns. With it, they are
+    //    placed left to right in page order, each one in the shortest column, so the
+    //    favourites at the top of the list stay at the top of the page.
+    // ==========================================================
+    // Column count and width come from --photo-cols and --photo-min in photos.css
+    let queued = false;
+
+    function layout() {
+        if (queued || !grid) return;
+        queued = true;
+        requestAnimationFrame(() => {
+            queued = false;
+            const css = getComputedStyle(grid);
+            const gap = parseFloat(css.columnGap) || 16;
+            const maxCols = parseInt(css.getPropertyValue('--photo-cols'), 10) || 4;
+            const minWidth = parseFloat(css.getPropertyValue('--photo-min')) || 240;
+            const width = grid.clientWidth;
+            const cols = Math.max(1, Math.min(maxCols, Math.floor((width + gap) / (minWidth + gap))));
+            const colWidth = (width - gap * (cols - 1)) / cols;
+            const shown = items.filter(item => !item.hidden);
+            shown.forEach(item => { item.style.width = `${colWidth}px`; });
+            const heights = shown.map(item => item.offsetHeight);
+            const tops = new Array(cols).fill(0);
+            shown.forEach((item, i) => {
+                const col = tops.indexOf(Math.min(...tops));
+                item.style.left = `${col * (colWidth + gap)}px`;
+                item.style.top = `${tops[col]}px`;
+                tops[col] += heights[i] + gap;
+            });
+            grid.style.height = `${Math.max(0, Math.max(...tops) - gap)}px`;
+        });
+    }
+
+    if (grid && 'ResizeObserver' in window) {
+        grid.classList.add('is-masonry');
+        // Lay out again whenever the page width or a photo's size changes (fonts arriving, captions wrapping)
+        const watcher = new ResizeObserver(layout);
+        watcher.observe(grid);
+        items.forEach(item => watcher.observe(item));
+        layout();
+    }
 
     // Little looping clips (the GIFs) rest when the visitor prefers less motion
     function updateClips() {
@@ -26,7 +73,7 @@
     if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', updateClips);
 
     // ==========================================================
-    // 2. LIGHTBOX
+    // 3. LIGHTBOX
     // ==========================================================
     const icon = name => `<svg class="icon" aria-hidden="true"><use href="${ICONS}${name}"/></svg>`;
     const box = document.createElement('div');

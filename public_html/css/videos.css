@@ -31,7 +31,10 @@
 
 .video-card {
     margin: 0;
-    animation: video-in 0.45s var(--ease) both;
+    animation: video-in 0.45s var(--ease) backwards;
+    /* --rx/--ry tilt the card toward the pointer (js/site.js) */
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+    transition: transform 0.45s var(--ease-spring);
 }
 
 .video-card[hidden] {
@@ -39,7 +42,94 @@
 }
 
 .video-card .frame {
+    position: relative;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-card video {
+    transition: filter 0.35s ease;
+}
+
+/* The big play button over the poster (js/videos.js adds it on computers with a mouse) */
+.video-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rose);
+    color: var(--rose-ink);
+    box-shadow: 0 10px 30px rgba(255, 143, 232, 0.45);
+    cursor: pointer;
+    transition: transform 0.45s var(--ease-spring), box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.video-play .icon {
+    width: 26px;
+    height: 26px;
+    margin-left: 3px; /* a play triangle looks centred a little to the right */
+    fill: currentColor;
+}
+
+/* A ring that ripples out from the play button */
+.video-play::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--rose);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.video-card.started .video-play {
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
+}
+
+.video-card figcaption {
+    transition: color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .video-card:not(.playing):hover {
+        --lift: -6px;
+    }
+
+    .video-card:not(.playing):hover .frame {
+        border-color: rgba(127, 220, 255, 0.6);
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), 0 0 36px rgba(127, 220, 255, 0.25);
+    }
+
+    .video-card:not(.started):hover video {
+        filter: brightness(1.1) saturate(1.1);
+    }
+
+    .video-card:hover .video-play {
+        transform: scale(1.12);
+        box-shadow: 0 12px 36px rgba(255, 143, 232, 0.65);
+    }
+
+    .video-card:hover .video-play::after {
+        animation: ripple 1.2s ease-out infinite;
+    }
+
+    .video-card:hover figcaption {
+        color: var(--text);
+    }
+}
+
+@keyframes ripple {
+    from { opacity: 0.8; transform: scale(1); }
+    to   { opacity: 0; transform: scale(1.7); }
 }
 
 /* A soft glow around the video that's playing */

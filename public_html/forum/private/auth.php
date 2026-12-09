@@ -80,7 +80,7 @@ function kf_require_admin(): array
 {
     $user = kf_require_login();
     if (!kf_is_admin($user)) {
-        kf_error_page(403, 'Admins only', 'This page is only for the forum admin.');
+        kf_error_page(403, 'Admins only', 'This page is only for the community admin.');
     }
     return $user;
 }
@@ -164,7 +164,7 @@ function kf_display_name_problem(string $name, ?int $ignoreUserId = null): ?stri
     }
     $taken = kf_value('SELECT id FROM kf_users WHERE display_name = ? AND id <> ?', [$name, $ignoreUserId ?? 0]);
     if ($taken !== null) {
-        return 'Someone in the forum already uses that name. Try adding a last initial.';
+        return 'Someone in the community already uses that name. Try adding a last initial.';
     }
     return null;
 }

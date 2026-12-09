@@ -107,7 +107,7 @@ kf_header('My account', ['user' => $user, 'active' => 'account']);
       <section class="kf-titlebar">
          <div>
             <h1>My account</h1>
-            <p class="kf-muted">This is how others in the forum see you. <a href="<?= e(kf_url('member.php', ['id' => $userId])) ?>">View my profile</a></p>
+            <p class="kf-muted">This is how others in the community see you. <a href="<?= e(kf_url('member.php', ['id' => $userId])) ?>">View my profile</a></p>
          </div>
       </section>
 
@@ -134,7 +134,7 @@ kf_header('My account', ['user' => $user, 'active' => 'account']);
          <div class="kf-stack">
             <section class="kf-panel">
                <h2 class="kf-side-title">Email</h2>
-               <p class="kf-muted kf-small">You sign in with this. Only the forum admin can see it.</p>
+               <p class="kf-muted kf-small">You sign in with this. Only the community admin can see it.</p>
                <?= kf_errors($errors['email']) ?>
                <form method="post" class="kf-form">
                   <?= kf_csrf_field() ?>

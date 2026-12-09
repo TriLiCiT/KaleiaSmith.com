@@ -26,7 +26,10 @@
     border: 1px solid var(--line);
     background: var(--panel);
     box-shadow: var(--shadow);
-    animation: photo-in 0.45s var(--ease) both;
+    animation: photo-in 0.45s var(--ease) backwards;
+    /* --rx/--ry tilt the card toward the pointer (js/site.js) */
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+    transition: transform 0.45s var(--ease-spring), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .photo[hidden] {
@@ -45,9 +48,92 @@
 }
 
 .photo a {
+    position: relative;
     display: block;
     overflow: hidden;
     cursor: zoom-in;
+}
+
+/* On hover: a soft light that follows the pointer, and a rose "open" button in the middle */
+.photo a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.22), transparent 45%),
+        linear-gradient(to top, rgba(7, 11, 29, 0.55), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.photo a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 -27px;
+    border-radius: 50%;
+    /* a plus sign drawn with two bars on a rose circle */
+    background:
+        linear-gradient(var(--rose-ink), var(--rose-ink)) center / 18px 2.5px no-repeat,
+        linear-gradient(var(--rose-ink), var(--rose-ink)) center / 2.5px 18px no-repeat,
+        var(--rose);
+    box-shadow: 0 8px 26px rgba(255, 143, 232, 0.55);
+    opacity: 0;
+    transform: scale(0.5) rotate(-90deg);
+    transition: opacity 0.3s ease, transform 0.45s var(--ease-spring);
+    pointer-events: none;
+}
+
+.photo figcaption {
+    position: relative;
+}
+
+.photo figcaption::before {
+    content: "";
+    position: absolute;
+    left: var(--s-4);
+    top: 0;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--rose), var(--sky));
+    transition: width 0.45s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .photo:hover {
+        --lift: -6px;
+        border-color: rgba(255, 143, 232, 0.55);
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), 0 0 36px rgba(255, 143, 232, 0.25);
+    }
+
+    .photo:hover a::before {
+        opacity: 1;
+    }
+
+    .photo:hover a::after {
+        opacity: 1;
+        transform: none;
+    }
+
+    .photo:hover figcaption {
+        color: var(--text);
+    }
+
+    .photo:hover figcaption::before {
+        width: 36px;
+    }
+}
+
+.photo a:focus-visible::after {
+    opacity: 1;
+    transform: none;
 }
 
 .photo img,
@@ -60,8 +146,8 @@
 
 .photo a:hover img,
 .photo a:hover video {
-    transform: scale(1.03);
-    filter: brightness(1.06);
+    transform: scale(1.07);
+    filter: brightness(1.08) saturate(1.08);
 }
 
 .photo figcaption {

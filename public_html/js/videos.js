@@ -27,13 +27,32 @@
     window.filterVideos = filterVideos;
 
     // ==========================================================
-    // 2. ONE VIDEO AT A TIME (+ a glow around the one playing)
+    // 2. A BIG PLAY BUTTON OVER EACH POSTER (computers with a mouse;
+    //    phones already show their own)
+    // ==========================================================
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        videos.forEach(video => {
+            const card = video.closest('.video-card');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'video-play';
+            button.setAttribute('aria-label', `Play: ${video.getAttribute('aria-label') || 'video'}`);
+            button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="../img/icons.svg#play-solid"/></svg>';
+            button.addEventListener('click', () => video.play().catch(() => {}));
+            video.closest('.frame').appendChild(button);
+        });
+    }
+
+    // ==========================================================
+    // 3. ONE VIDEO AT A TIME (+ a glow around the one playing)
     // ==========================================================
     videos.forEach(video => {
         const card = video.closest('.video-card');
         video.addEventListener('play', () => {
             videos.forEach(other => { if (other !== video) other.pause(); });
-            card.classList.add('playing');
+            card.classList.add('playing', 'started');
+            card.style.removeProperty('--rx');
+            card.style.removeProperty('--ry');
         });
         video.addEventListener('pause', () => card.classList.remove('playing'));
         video.addEventListener('ended', () => card.classList.remove('playing'));

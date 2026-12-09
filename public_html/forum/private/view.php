@@ -4,18 +4,18 @@
  */
 declare(strict_types=1);
 
-const KF_ASSET_VERSION = '2';
+const KF_ASSET_VERSION = '3';
 
 /** The sky video behind every page lives in the Cloudflare R2 videos bucket, like the site's other videos. */
 const KF_SKY_VIDEO = 'https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/sky.mp4';
 
 /** The main site's stylesheet and script version (css/home.css, js/site.js). */
-const KF_SITE_ASSET_VERSION = '3';
+const KF_SITE_ASSET_VERSION = '4';
 
 /** Short messages shown after an action, picked by ?done=... in the address. */
 const KF_NOTICES = [
-    'welcome'    => 'Welcome to the forum. We are so glad you are here. 💜',
-    'setup'      => 'The forum is ready. Next, create invites for the people you would like to join.',
+    'welcome'    => 'Welcome to the community. We are so glad you are here. 💜',
+    'setup'      => 'The community is ready. Next, create invites for the people you would like to join.',
     'signed_in'  => 'You are signed in.',
     'signed_out' => 'You have been signed out.',
     'topic'      => 'Your topic was posted.',
@@ -42,7 +42,7 @@ function kf_header(string $title, array $opts = []): void
     $bare = !empty($opts['bare']);
     $user = $opts['user'] ?? ($bare ? null : kf_current_user_safe());
     $active = $opts['active'] ?? '';
-    $forumName = (string) kf_config('forum_name', "Kaleia's Community Forum");
+    $forumName = kf_forum_name();
     $v = KF_ASSET_VERSION;
     ?>
 <!DOCTYPE html>
@@ -69,7 +69,7 @@ function kf_header(string $title, array $opts = []): void
             <span class="kf-brand-name"><?= e($forumName) ?></span>
          </a>
 <?php if ($user !== null): ?>
-         <nav class="kf-menu" aria-label="Forum">
+         <nav class="kf-menu" aria-label="Community">
             <a href="<?= e(kf_url('')) ?>"<?= $active === 'boards' ? ' class="active" aria-current="page"' : '' ?>>Boards</a>
             <a href="<?= e(kf_url('members.php')) ?>"<?= $active === 'members' ? ' class="active" aria-current="page"' : '' ?>>Members</a>
 <?php if (kf_is_admin($user)): ?>
@@ -147,14 +147,13 @@ function kf_site_header(): void
          <nav class="site-nav" id="site-nav" aria-label="Site">
             <ul>
 <?php foreach ($links as $path => $label): ?>
-               <li><a href="<?= e(kf_site_url($path)) ?>"><?= e($label) ?></a></li>
+               <li><a href="<?= e(kf_site_url($path)) ?>"<?= $path === 'html/community.html' ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
 <?php endforeach; ?>
             </ul>
          </nav>
          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
             <?= kf_icon('menu', 'icon icon-menu') ?><?= kf_icon('close', 'icon icon-close') ?><span class="label">Menu</span>
          </button>
-         <a class="btn btn-primary btn-sm header-forum" href="<?= e(kf_url('')) ?>" aria-current="page"><?= kf_icon('lock') ?>Forum</a>
       </div>
    </header>
 <?php
@@ -185,7 +184,7 @@ function kf_site_footer(): void
                <ul>
                   <li><a href="<?= $u('html/seizures.html') ?>">Seizure Knowledge</a></li>
                   <li><a href="<?= $u('html/community.html') ?>">Community</a></li>
-                  <li><a href="<?= e(kf_url('')) ?>">Forum</a></li>
+                  <li><a href="<?= e(kf_url('')) ?>">Community sign in</a></li>
                </ul>
             </nav>
             <nav class="footer-col" aria-label="More">
@@ -219,7 +218,7 @@ function kf_error_page(int $status, string $title, string $message): never
       <section class="kf-panel kf-narrow kf-center">
          <h1><?= e($title) ?></h1>
          <p class="kf-muted"><?= e($message) ?></p>
-         <p><a class="kf-btn" href="<?= e($configured ? kf_url('') : '/') ?>">Go to the forum home</a></p>
+         <p><a class="kf-btn" href="<?= e($configured ? kf_url('') : '/') ?>">Go to the community home</a></p>
       </section>
 <?php
     if ($configured) {

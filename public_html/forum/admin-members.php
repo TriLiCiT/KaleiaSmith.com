@@ -42,7 +42,7 @@ if (kf_is_post()) {
             'name'    => $member['display_name'],
             'link'    => $link,
             'message' => "Hi {$member['display_name']},\n\nHere is a link to choose a new password for "
-                . kf_config('forum_name') . ". It works once, for the next 2 days:\n{$link}\n\n" . $admin['display_name'],
+                . kf_forum_name() . ". It works once, for the next 2 days:\n{$link}\n\n" . $admin['display_name'],
         ];
     }
 }

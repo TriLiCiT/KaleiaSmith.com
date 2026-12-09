@@ -11,7 +11,7 @@ $reset = kf_valid_token_format($token)
 
 if ($reset === null || (int) $reset['is_disabled'] === 1) {
     kf_error_page(404, 'This reset link has expired',
-        'Reset links work once and only for 2 days. Please ask the forum admin for a new one.');
+        'Reset links work once and only for 2 days. Please ask the community admin for a new one.');
 }
 
 $errors = [];
@@ -23,7 +23,7 @@ if (kf_is_post()) {
     } else {
         $used = kf_q('UPDATE kf_password_resets SET used_at = ? WHERE id = ? AND used_at IS NULL', [kf_now(), $reset['id']])->rowCount() === 1;
         if (!$used) {
-            kf_error_page(410, 'This reset link has expired', 'Please ask the forum admin for a new one.');
+            kf_error_page(410, 'This reset link has expired', 'Please ask the community admin for a new one.');
         }
         $userId = (int) $reset['user_id'];
         kf_q('UPDATE kf_users SET password_hash = ? WHERE id = ?', [kf_hash_password($password), $userId]);

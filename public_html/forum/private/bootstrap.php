@@ -37,7 +37,7 @@ set_exception_handler(function (Throwable $e): void {
     if (!headers_sent()) {
         http_response_code(500);
     }
-    kf_error_page(500, 'Something went wrong', 'Sorry, the forum hit a problem loading this page. Please try again in a moment.');
+    kf_error_page(500, 'Something went wrong', 'Sorry, the community hit a problem loading this page. Please try again in a moment.');
 });
 
 kf_send_security_headers();
@@ -48,7 +48,7 @@ $GLOBALS['kf_config'] = kf_load_config();
 if ($GLOBALS['kf_config'] === null) {
     // setup.php explains how to add the config file; every other page just says "not ready yet".
     if (basename($_SERVER['SCRIPT_NAME'] ?? '') !== 'setup.php') {
-        kf_error_page(503, 'The forum is almost ready', 'The forum is still being set up. Please check back soon.');
+        kf_error_page(503, 'The community is almost ready', 'The community is still being set up. Please check back soon.');
     }
 } else {
     date_default_timezone_set('UTC'); // everything is stored in UTC; pages show local times

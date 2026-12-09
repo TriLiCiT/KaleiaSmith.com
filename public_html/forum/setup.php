@@ -8,11 +8,11 @@ require __DIR__ . '/private/bootstrap.php';
 // ---------- No config file yet: explain what to do ----------
 if ($GLOBALS['kf_config'] === null) {
     http_response_code(503);
-    kf_bare_header('Forum setup');
+    kf_bare_header('Community setup');
     ?>
       <section class="kf-panel kf-narrow">
-         <h1>Forum setup</h1>
-         <p>The forum needs its settings file before it can start.</p>
+         <h1>Community setup</h1>
+         <p>The community needs its settings file before it can start.</p>
          <ol class="kf-steps">
             <li>Create a MySQL database in hPanel (Websites → Databases).</li>
             <li>Copy <code>forum/private/config.sample.php</code>, fill in the database details and a setup key.</li>
@@ -63,7 +63,7 @@ function kf_install_schema(PDO $db): void
 }
 
 if (kf_setup_done()) {
-    kf_error_page(404, 'Setup is complete', 'The forum is already set up. Sign in to continue.');
+    kf_error_page(404, 'Setup is complete', 'The community is already set up. Sign in to continue.');
 }
 
 $errors = [];
@@ -108,16 +108,16 @@ if (kf_is_post() && !$keyMissing) {
     }
 }
 
-kf_header('Forum setup', ['bare' => true]);
+kf_header('Community setup', ['bare' => true]);
 ?>
       <section class="kf-panel kf-narrow">
-         <h1>Set up the forum</h1>
+         <h1>Set up the community</h1>
 <?php if ($keyMissing): ?>
          <div class="kf-error" role="alert">
-            <p>Add a <code>setup_key</code> of at least 16 characters to the forum's config file, then reload this page.</p>
+            <p>Add a <code>setup_key</code> of at least 16 characters to the settings file, then reload this page.</p>
          </div>
 <?php else: ?>
-         <p class="kf-muted">This creates the forum's tables, five starting boards, and your admin account. It only works once.</p>
+         <p class="kf-muted">This creates the community's tables, five starting boards, and your admin account. It only works once.</p>
          <?= kf_errors($errors) ?>
          <form method="post" class="kf-form" autocomplete="off">
             <?= kf_csrf_field() ?>
@@ -136,7 +136,7 @@ kf_header('Forum setup', ['bare' => true]);
             <label>Password again
                <input type="password" name="password_confirm" required minlength="<?= KF_PASSWORD_MIN ?>" autocomplete="new-password">
             </label>
-            <button type="submit" class="kf-btn kf-btn-primary">Create the forum</button>
+            <button type="submit" class="kf-btn kf-btn-primary">Create the community</button>
          </form>
 <?php endif; ?>
       </section>

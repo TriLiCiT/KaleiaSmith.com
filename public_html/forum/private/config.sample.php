@@ -27,7 +27,7 @@ return [
     // Where the forum lives on the site.
     'base_path' => '/forum',
 
-    'forum_name' => "Kaleia's Community Forum",
+    'forum_name' => "Kaleia's Community",
 
     // Times are shown in each visitor's own time zone; this is the fallback.
     'timezone' => 'America/Chicago',

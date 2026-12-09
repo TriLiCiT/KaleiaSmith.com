@@ -37,7 +37,7 @@ if (kf_is_post()) {
             kf_q('INSERT INTO kf_invites (token_hash, label, email, max_uses, created_by, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
                 [kf_token_hash($token), $label, $email !== '' ? $email : null, $uses, $admin['id'], kf_now(), kf_now($days * 86400)]);
             $link = kf_abs_url('join.php', ['token' => $token]);
-            $forumName = (string) kf_config('forum_name');
+            $forumName = kf_forum_name();
             $created = [
                 'link'    => $link,
                 'message' => "Hi,\n\nYou're invited to join {$forumName}, a small private place to remember Kaleia and support one another."

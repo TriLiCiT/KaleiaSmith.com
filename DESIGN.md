@@ -1,6 +1,6 @@
 # KaleiaSmith.com design system
 
-A calm, warm memorial site for Kaleia Alyssa Smith, with a private community forum.
+A calm, warm memorial site for Kaleia Alyssa Smith, with a private community (the forum, which visitors see as Community).
 The looping sky video (`public_html/videos/sky.mp4`) stays behind every page, including the forum.
 Every value below lives as a CSS variable at the top of `public_html/css/home.css`. Pages use the
 variable names, never raw values. The forum (`forum/assets/forum.css`) maps its own `--kf-*`
@@ -63,7 +63,9 @@ Prose is capped at 66 characters a line.
 
 ## Components
 
-- **Header:** wordmark left, page links, and a **Forum** button on the right that is always visible. Below 900px the links fold into a Menu panel. The current page is marked with `aria-current="page"` and a rose underline.
+- **Header:** wordmark left and page links right, with no button. Below 980px the links fold into a Menu panel whose links slide in one by one. The current page is marked with `aria-current="page"` and a rose underline. On computers a rose-to-sky pill glides to the link under the pointer and rests on the current page, the sparkle twinkles, and a thin rose-to-sky line under the header fills as the page scrolls (`js/site.js`).
+- **Naming:** visitors see **Community** everywhere, never "forum". The folder and file names stay `forum/`, and links still point to `/forum/`. The community's name is `Kaleia's Community` (`kf_forum_name()` shows the old "Kaleia's Community Forum" setting as the new name).
+- **Hover:** photo and video cards lift, tilt slightly toward the pointer and glow (rose for photos, sky for videos). Photos show a rose open button and a soft light; videos show a big rose play button with a ripple. The rose button gets a light sweep. All of it is for mouse pointers only, and none of it moves for people who ask for reduced motion.
 - **Buttons:** `.btn` pill. `.btn-primary` is rose with dark text. `.btn-ghost` is a white outline. `.btn-quiet` is a text link with an arrow. Every button has a visible `--sky` focus ring. Disabled buttons fade to 55%.
 - **Panel / card:** `--panel`, `--line` border, `--r`, `--shadow`. Link cards lift 2px on hover.
 - **Filters:** a pill group (`.filters`) on photo and video pages. The active filter is filled rose.

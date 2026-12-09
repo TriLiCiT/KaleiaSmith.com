@@ -22,7 +22,7 @@ if (kf_is_post()) {
         $ok = password_verify($password, $user['password_hash'] ?? KF_DUMMY_HASH) && $user !== null;
 
         if ($ok && (int) $user['is_disabled'] === 1) {
-            $error = 'This account is paused. Please contact the forum admin.';
+            $error = 'This account is paused. Please contact the community admin.';
         } elseif ($ok) {
             if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
                 kf_q('UPDATE kf_users SET password_hash = ? WHERE id = ?', [kf_hash_password($password), $user['id']]);
@@ -41,7 +41,7 @@ kf_header('Sign in', ['bare' => true]);
 ?>
       <section class="kf-panel kf-narrow">
          <h1>Sign in</h1>
-         <p class="kf-muted">This forum is private. Members join with a personal invite link.</p>
+         <p class="kf-muted">This community is private. Members join with a personal invite link.</p>
 <?php if ($error !== ''): ?>
          <div class="kf-error" role="alert"><p><?= e($error) ?></p></div>
 <?php endif; ?>
@@ -57,7 +57,7 @@ kf_header('Sign in', ['bare' => true]);
             <button type="submit" class="kf-btn kf-btn-primary">Sign in</button>
          </form>
          <div class="kf-help">
-            <p><strong>Forgot your password?</strong> Ask the forum admin for a reset link.</p>
+            <p><strong>Forgot your password?</strong> Ask the community admin for a reset link.</p>
             <p><strong>Have an invite?</strong> Open the link from your invite to create your account.</p>
             <p><strong>New here?</strong> <a href="<?= e(kf_site_url('html/community.html#join')) ?>">Learn how joining works</a>.</p>
          </div>

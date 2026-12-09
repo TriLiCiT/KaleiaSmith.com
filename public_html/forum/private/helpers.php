@@ -45,10 +45,20 @@ function kf_default_config(): array
         'setup_key'     => '',
         'site_url'      => 'https://kaleiasmith.com',
         'base_path'     => '/forum',
-        'forum_name'    => "Kaleia's Community Forum",
+        'forum_name'    => "Kaleia's Community",
         'timezone'      => 'America/Chicago', // only for the time shown before the page's script swaps in the visitor's own time
         'cookie_secure' => true,              // set false only when testing on plain http://localhost
     ];
+}
+
+/**
+ * The community's name, shown in page titles, the header and invite messages.
+ * Settings files written before December 2026 still say "Kaleia's Community Forum": that old name shows as the new one.
+ */
+function kf_forum_name(): string
+{
+    $name = trim((string) kf_config('forum_name', "Kaleia's Community"));
+    return ($name === '' || $name === "Kaleia's Community Forum") ? "Kaleia's Community" : $name;
 }
 
 function kf_config(string $key, mixed $default = null): mixed

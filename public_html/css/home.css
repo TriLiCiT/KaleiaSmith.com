@@ -91,6 +91,8 @@
     --r-pill: 999px;
     --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* a small overshoot, for things that glide into place */
+    --glow-rose: 0 0 0 1px rgba(255, 143, 232, 0.35), 0 8px 28px rgba(255, 143, 232, 0.28);
 }
 
 /* ==========================================================================
@@ -404,20 +406,52 @@ main {
 
 .brand:hover {
     color: var(--text);
+    text-shadow: 0 0 18px rgba(255, 143, 232, 0.55);
 }
 
 .brand .icon {
     width: 22px;
     height: 22px;
     color: var(--rose);
+    animation: twinkle 4s ease-in-out infinite;
+    transition: transform 0.6s var(--ease-spring);
+}
+
+.brand:hover .icon {
+    transform: rotate(144deg) scale(1.25);
+}
+
+@keyframes twinkle {
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 143, 232, 0)); }
+    50%      { filter: drop-shadow(0 0 6px rgba(255, 143, 232, 0.95)); }
+}
+
+/* A thin rose-to-sky line under the header that fills as the page scrolls (js/site.js adds it) */
+.scroll-progress {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rose), var(--sky));
+    box-shadow: 0 0 10px rgba(255, 143, 232, 0.7);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: 0 50%;
+    pointer-events: none;
 }
 
 .site-nav ul {
+    position: relative;
     list-style: none;
     display: flex;
     align-items: center;
     gap: var(--s-1);
     padding: 0;
+}
+
+.site-nav li {
+    position: relative;
+    z-index: 1;
 }
 
 .site-nav a {
@@ -432,9 +466,47 @@ main {
     white-space: nowrap;
 }
 
+.site-nav a {
+    transition: color 0.25s ease, background 0.25s ease, transform 0.35s var(--ease-spring), text-shadow 0.25s ease;
+}
+
 .site-nav a:hover {
     color: var(--text);
     background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+    text-shadow: 0 0 14px rgba(255, 143, 232, 0.6);
+}
+
+/* With JavaScript the glowing pill does the highlighting, so links stay clear and level with it */
+.site-nav .has-glow a:hover {
+    background: transparent;
+    transform: none;
+}
+
+.site-nav .nav-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: var(--glow-w, 0);
+    height: 100%;
+    border-radius: var(--r-pill);
+    background: linear-gradient(120deg, rgba(255, 143, 232, 0.26), rgba(127, 220, 255, 0.2));
+    box-shadow: var(--glow-rose);
+    opacity: 0;
+    transform: translateX(var(--glow-x, 0));
+    transition: transform 0.45s var(--ease-spring), width 0.45s var(--ease-spring), opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.site-nav .nav-glow.is-on {
+    opacity: 1;
+}
+
+/* Resting on the page you're on, it's quieter */
+.site-nav .nav-glow.is-rest {
+    opacity: 0.55;
+    box-shadow: none;
 }
 
 .site-nav a[aria-current="page"] {
@@ -450,11 +522,6 @@ main {
     height: 2px;
     border-radius: 2px;
     background: var(--rose);
-}
-
-/* The Forum button stays in the bar at every screen size */
-.header-forum {
-    flex: none;
 }
 
 .menu-toggle {
@@ -473,6 +540,23 @@ main {
 .menu-toggle .icon {
     width: 20px;
     height: 20px;
+    transition: transform 0.4s var(--ease-spring);
+}
+
+@media (hover: hover) {
+    .menu-toggle:hover {
+        border-color: var(--rose);
+        box-shadow: var(--glow-rose);
+    }
+}
+
+.is-open .menu-toggle .icon-close {
+    animation: spin-in 0.4s var(--ease-spring);
+}
+
+@keyframes spin-in {
+    from { transform: rotate(-90deg) scale(0.6); }
+    to   { transform: none; }
 }
 
 .menu-toggle .icon-close,
@@ -532,13 +616,31 @@ main {
 }
 
 .btn-primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     background: var(--rose);
     color: var(--rose-ink);
+}
+
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.75s var(--ease);
 }
 
 .btn-primary:hover {
     background: var(--rose-hover);
     color: var(--rose-ink);
+    box-shadow: var(--glow-rose);
+}
+
+.btn-primary:hover::after {
+    transform: translateX(120%);
 }
 
 .btn-ghost {
@@ -549,8 +651,9 @@ main {
 
 .btn-ghost:hover {
     background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: var(--sky);
     color: var(--text);
+    box-shadow: 0 0 0 1px rgba(127, 220, 255, 0.3), 0 8px 28px rgba(127, 220, 255, 0.2);
 }
 
 .btn-sm {
@@ -1169,11 +1272,14 @@ a:hover > .link-arrow .icon {
 .footer-col a {
     color: var(--text-soft);
     text-decoration: none;
+    background: linear-gradient(90deg, var(--rose), var(--sky)) 0 100% / 0 2px no-repeat;
+    padding-bottom: 2px;
+    transition: color 0.25s ease, background-size 0.35s var(--ease);
 }
 
 .footer-col a:hover {
     color: var(--text);
-    text-decoration: underline;
+    background-size: 100% 2px;
 }
 
 .footer-base {
@@ -1202,20 +1308,47 @@ a:hover > .link-arrow .icon {
         display: inline-flex;
     }
 
+    /* The Menu panel drops down and its links slide in one after another */
     .js .site-nav {
         position: absolute;
         top: 100%;
         left: 0;
         right: 0;
-        display: none;
+        visibility: hidden;
         padding: var(--s-2) var(--gutter) var(--s-5);
         background: var(--ink);
         box-shadow: 0 30px 40px rgba(0, 0, 0, 0.45);
         border-bottom: 1px solid var(--line);
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.25s ease, transform 0.35s var(--ease), visibility 0s linear 0.35s;
     }
 
     .js .is-open .site-nav {
-        display: block;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.25s ease, transform 0.35s var(--ease), visibility 0s;
+    }
+
+    .js .is-open .site-nav li {
+        animation: menu-in 0.45s var(--ease-spring) both;
+    }
+
+    .js .is-open .site-nav li:nth-child(2) { animation-delay: 0.04s; }
+    .js .is-open .site-nav li:nth-child(3) { animation-delay: 0.08s; }
+    .js .is-open .site-nav li:nth-child(4) { animation-delay: 0.12s; }
+    .js .is-open .site-nav li:nth-child(5) { animation-delay: 0.16s; }
+    .js .is-open .site-nav li:nth-child(6) { animation-delay: 0.2s; }
+    .js .is-open .site-nav li:nth-child(7) { animation-delay: 0.24s; }
+
+    .js .site-nav a:hover {
+        transform: translateX(4px);
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    .js .site-nav .nav-glow {
+        display: none;
     }
 
     .js .site-nav ul {
@@ -1297,13 +1430,6 @@ a:hover > .link-arrow .icon {
         height: 18px;
     }
 
-    .menu-toggle .label {
-        display: none;
-    }
-
-    .header-forum.btn {
-        padding-inline: 0.9rem;
-    }
 
     .page-hero {
         padding-block: var(--s-7) var(--s-6);
@@ -1376,6 +1502,22 @@ a:hover > .link-arrow .icon {
 /* ==========================================================================
    14. REDUCED MOTION (respects the visitor's device setting)
    ========================================================================== */
+@keyframes menu-in {
+    from { opacity: 0; transform: translateX(-18px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Moving between pages: the content cross-fades while the header stays put (browsers that support it) */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    .site-header {
+        view-transition-name: site-header;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

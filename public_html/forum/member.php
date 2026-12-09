@@ -7,7 +7,7 @@ $memberId = kf_get_int('id');
 $member = $memberId !== null ? kf_row('SELECT * FROM kf_users WHERE id = ?', [$memberId]) : null;
 // Paused accounts are hidden from members, but the admin can still look them up.
 if ($member === null || ((int) $member['is_disabled'] === 1 && !kf_is_admin($user))) {
-    kf_error_page(404, 'Member not found', 'This person may no longer be part of the forum.');
+    kf_error_page(404, 'Member not found', 'This person may no longer be part of the community.');
 }
 
 $postCount = (int) kf_value('SELECT COUNT(*) FROM kf_posts WHERE user_id = ?', [$memberId]);

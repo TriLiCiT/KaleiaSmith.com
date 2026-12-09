@@ -19,7 +19,7 @@ if (($signedIn = kf_current_user()) !== null) {
       <section class="kf-panel kf-narrow kf-center">
          <h1>You're already signed in</h1>
          <p class="kf-muted">You're signed in as <?= e($signedIn['display_name']) ?>. To use this invite for someone else, sign out first or send them the link.</p>
-         <p><a class="kf-btn kf-btn-primary" href="<?= e(kf_url('')) ?>">Go to the forum</a></p>
+         <p><a class="kf-btn kf-btn-primary" href="<?= e(kf_url('')) ?>">Go to the community</a></p>
       </section>
 <?php
     kf_footer();
@@ -91,7 +91,7 @@ if (kf_is_post()) {
     }
 }
 
-kf_header('Join the forum', ['bare' => true]);
+kf_header('Join the community', ['bare' => true]);
 ?>
       <section class="kf-panel kf-narrow">
          <span class="kf-kicker">You're invited</span>

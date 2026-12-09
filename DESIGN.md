@@ -73,7 +73,8 @@ Prose is capped at 66 characters a line.
 
 ## Imagery and icons
 
-- Photos are shown whole (masonry), never stretched. The grid loads `photos/thumbs/`, and the lightbox loads `photos/large/`.
-  Both are made from the originals with location data removed. GIFs play as small looping MP4s from `photos/clips/`.
-- Videos stay on Cloudflare R2. Each has a poster in `img/posters/`, and nothing downloads until someone presses play.
+- Media lives in Cloudflare R2. Photos are in `kaleiasmith-com-photos` (pub-fefa3a67…r2.dev) and videos, including the sky, are in `kaleiasmith-com-videos` (pub-65ac96ef…r2.dev).
+- Photos are shown whole (masonry), never stretched. The grid loads small previews from `photos/thumbs/` on the site. Tapping one opens the full-size photo from R2.
+- GIFs play as small looping MP4s from `photos/clips/` (the shining GIF goes from 12 MB to 113 KB).
+- Each video has a poster in `img/posters/`, and nothing downloads until someone presses play. The sky shows `img/sky-poster.jpg` while its video loads.
 - Icons: one line-icon set in `img/icons.svg` (24px grid, 1.75 stroke, round ends, `currentColor`). No emoji as icons.

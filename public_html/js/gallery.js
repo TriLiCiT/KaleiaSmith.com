@@ -68,17 +68,22 @@
             video.setAttribute('aria-label', text);
             media.replaceChildren(video);
         } else {
+            // Show the small preview straight away, then swap in the full-size photo from R2 once it arrives
+            const thumb = item.querySelector('img');
             const img = document.createElement('img');
-            img.src = link.href;
-            img.alt = item.querySelector('img').alt;
+            img.src = thumb.currentSrc || thumb.src;
+            img.alt = thumb.alt;
             media.replaceChildren(img);
+            const full = new Image();
+            full.onload = () => { if (media.contains(img)) img.src = full.src; };
+            full.src = link.href;
         }
 
         caption.textContent = text;
         count.textContent = shown.length > 1 ? `${index + 1} of ${shown.length}` : '';
         prevBtn.hidden = nextBtn.hidden = shown.length < 2;
 
-        // Load the next photo early so swiping feels instant
+        // Start loading the next full-size photo early so swiping feels quicker
         const next = shown[(index + 1) % shown.length]?.querySelector('a');
         if (next && !next.dataset.clip) new Image().src = next.href;
     }

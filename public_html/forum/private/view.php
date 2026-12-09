@@ -6,6 +6,9 @@ declare(strict_types=1);
 
 const KF_ASSET_VERSION = '2';
 
+/** The sky video behind every page lives in the Cloudflare R2 videos bucket, like the site's other videos. */
+const KF_SKY_VIDEO = 'https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/sky.mp4';
+
 /** The main site's stylesheet and script version (css/home.css, js/site.js). */
 const KF_SITE_ASSET_VERSION = '3';
 
@@ -132,7 +135,7 @@ function kf_site_header(): void
    <!-- THE SKY, FIXED BEHIND THE WHOLE PAGE -->
    <div class="page-bg" aria-hidden="true">
       <video autoplay loop muted playsinline poster="<?= e(kf_site_url('img/sky-poster.jpg')) ?>">
-         <source src="<?= e(kf_site_url('videos/sky.mp4')) ?>" type="video/mp4" />
+         <source src="<?= e(KF_SKY_VIDEO) ?>" type="video/mp4" />
       </video>
    </div>
    <div class="page-bg-overlay" aria-hidden="true"></div>

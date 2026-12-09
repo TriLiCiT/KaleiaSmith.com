@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <meta name="description" content="Kaleia's Community: a small, private, invite-only community for families to share their experiences and support one another" />
+   <meta name="theme-color" content="#070b1d" />
+   <title>Community | Kaleia Alyssa Smith</title>
+
+   <!-- FONTS, SHARED STYLES (see DESIGN.md) AND THE SHARED SCRIPT -->
+   <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+   <link rel="preload" href="../fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
+   <link rel="stylesheet" href="../css/home.css?v=4" />
+   <script src="../js/site.js?v=4"></script>
+</head>
+<body>
+
+   <a class="skip-link" href="#main">Skip to the content</a>
+
+   <!-- THE SKY, FIXED BEHIND THE WHOLE PAGE -->
+   <div class="page-bg" aria-hidden="true">
+      <video autoplay loop muted playsinline poster="../img/sky-poster.jpg">
+         <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/sky.mp4" type="video/mp4" />
+      </video>
+   </div>
+   <div class="page-bg-overlay" aria-hidden="true"></div>
+
+   <!-- SITE HEADER (the same on every page: mark the page you're on with aria-current="page") -->
+   <header class="site-header">
+      <div class="wrap header-bar">
+         <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+         <nav class="site-nav" id="site-nav" aria-label="Site">
+            <ul>
+               <li><a href="../html/about.html">Kaleia's Story</a></li>
+               <li><a href="../html/photos.html">Photos</a></li>
+               <li><a href="../html/videos.html">Videos</a></li>
+               <li><a href="../html/seizures.html">Seizure Knowledge</a></li>
+               <li><a href="../html/community.html" aria-current="page">Community</a></li>
+               <li><a href="../html/kaleia-bot.html">Kaleia Bot</a></li>
+            </ul>
+         </nav>
+         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <svg class="icon icon-menu" aria-hidden="true"><use href="../img/icons.svg#menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="../img/icons.svg#close"/></svg><span class="label">Menu</span>
+         </button>
+      </div>
+   </header>
+
+   <main id="main">
+      <section class="page-hero">
+         <div class="wrap">
+            <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#users"/></svg>Community</p>
+            <h1>Kaleia's Community</h1>
+            <p class="lead">A small, private community for families alike to share their experiences and lend support to others if needed.</p>
+            <div class="actions">
+               <a class="btn btn-primary" href="../forum/"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#log-in"/></svg>Sign in to the community</a>
+               <a class="btn btn-ghost" href="#join">How to join</a>
+            </div>
+         </div>
+      </section>
+
+      <!-- INSIDE THE FORUM -->
+      <section class="section" id="forum">
+         <div class="wrap split split-wide">
+            <div class="section-head">
+               <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#lock"/></svg>Private community</p>
+               <h2>Inside the community</h2>
+               <p>The community gathers in Kaleia's Community, a private, invite-only space here on KaleiaSmith.com. Members can start conversations, reply, and get to know one another.</p>
+            </div>
+            <ul class="board-list">
+               <li><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#heart"/></svg></span><div><strong>Welcome &amp; Introductions</strong><span>Say hello and share a little about yourself and your family.</span></div></li>
+               <li><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg></span><div><strong>Remembering Kaleia</strong><span>Memories, stories and messages for Kaleia.</span></div></li>
+               <li><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#users"/></svg></span><div><strong>Support &amp; Encouragement</strong><span>A gentle place to share what you are going through and to lift each other up.</span></div></li>
+               <li><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#bulb"/></svg></span><div><strong>Infant Seizures: Experiences &amp; Questions</strong><span>Share experiences, questions and helpful resources. Not medical advice.</span></div></li>
+               <li><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#chat"/></svg></span><div><strong>General Chat</strong><span>Anything else on your mind.</span></div></li>
+            </ul>
+         </div>
+      </section>
+
+      <!-- HOW TO JOIN -->
+      <section class="section" id="join">
+         <div class="wrap">
+            <div class="section-head">
+               <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#user-plus"/></svg>How to join</p>
+               <h2>Joining is by personal invite only</h2>
+               <p>There is no public sign-up. Every member joins with their own invite link.</p>
+            </div>
+            <ol class="steps">
+               <li class="panel"><h3>Get your invite</h3><p>Kaleia's family sends you a personal invite link. Links only work for a limited time, so open yours soon.</p></li>
+               <li class="panel"><h3>Create your account</h3><p>Pick the name other members will see, add how you know Kaleia's family if you like, then choose your email and a password.</p></li>
+               <li class="panel"><h3>Sign in any time</h3><p>Come back to <a href="../forum/">kaleiasmith.com/forum</a>, or use <strong>Community sign in</strong> at the bottom of any page.</p></li>
+            </ol>
+         </div>
+      </section>
+
+      <!-- PRIVATE BY DESIGN -->
+      <section class="section">
+         <div class="wrap">
+            <div class="panel">
+               <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#shield"/></svg>Private by design</p>
+               <h2>A safe place to share</h2>
+               <ul class="promise-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#lock"/></svg><div><strong>Members only</strong><span>Every community page asks for a sign-in.</span></div></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#eye-off"/></svg><div><strong>Kept out of search engines</strong><span>Search engines are asked not to list any community page.</span></div></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#shield"/></svg><div><strong>Your email stays private</strong><span>Other members see your name and profile, never your email address.</span></div></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#chat"/></svg><div><strong>Your words, your choice</strong><span>You can edit your posts and remove your replies at any time.</span></div></li>
+               </ul>
+            </div>
+         </div>
+      </section>
+
+      <!-- QUESTIONS -->
+      <section class="section">
+         <div class="wrap split split-wide">
+            <div class="section-head">
+               <p class="kicker">Questions</p>
+               <h2>Good to know</h2>
+               <p>Still stuck? Reach out to Kaleia's family directly.</p>
+            </div>
+            <div class="faq">
+               <details><summary>I don't have an invite. Can I join?</summary><p>Invites come personally from Kaleia's family. If you know the family, ask them for a link.</p></details>
+               <details><summary>My invite link doesn't work.</summary><p>Invite links only last for a set time, and most can be used once. If yours has expired or was already used, ask for a fresh one.</p></details>
+               <details><summary>I forgot my password.</summary><p>Ask the community admin for a password reset link. It works once and lasts two days.</p></details>
+               <details><summary>Is the seizure board medical advice?</summary><p>No. Members share their own experiences and helpful resources. Please always talk with your doctor.</p></details>
+            </div>
+         </div>
+      </section>
+
+      <section class="section">
+         <div class="wrap">
+            <div class="panel center">
+               <h2>Already a member?</h2>
+               <p class="muted">Sign in to catch up on the latest conversations.</p>
+               <div class="actions">
+                  <a class="btn btn-primary" href="../forum/"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#log-in"/></svg>Sign in to the community</a>
+               </div>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <!-- SITE FOOTER (the same on every page) -->
+   <footer class="site-footer">
+      <div class="wrap">
+         <div class="footer-grid">
+            <div class="footer-brand">
+               <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+               <p>Spreading knowledge, faith, and support to families.</p>
+            </div>
+            <nav class="footer-col" aria-label="Remember Kaleia">
+               <h2>Remember</h2>
+               <ul>
+                  <li><a href="../html/about.html">Kaleia's Story</a></li>
+                  <li><a href="../html/photos.html">Photos</a></li>
+                  <li><a href="../html/videos.html">Videos</a></li>
+               </ul>
+            </nav>
+            <nav class="footer-col" aria-label="Learn and connect">
+               <h2>Learn &amp; connect</h2>
+               <ul>
+                  <li><a href="../html/seizures.html">Seizure Knowledge</a></li>
+                  <li><a href="../html/community.html">Community</a></li>
+                  <li><a href="../forum/">Community sign in</a></li>
+               </ul>
+            </nav>
+            <nav class="footer-col" aria-label="More">
+               <h2>More</h2>
+               <ul>
+                  <li><a href="../html/landing.html">Home</a></li>
+                  <li><a href="../html/kaleia-bot.html">Kaleia Bot</a></li>
+               </ul>
+            </nav>
+         </div>
+         <p class="footer-base"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#heart"/></svg>In loving memory of Kaleia Alyssa Smith</p>
+      </div>
+   </footer>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!-- META TAGS -->
+   <meta charset="UTF-8" />
+   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <meta name="description" content="Kaleia is a multi-purpose Discord bot by TriLiCiT: Gemini AI with question threads, an economy with mini-games, reminders, birthdays, suggestions, role pickers, DM support tickets, and moderation." />
+   <meta name="keywords" content="Kaleia, Discord bot, Gemini AI, economy, mini-games, moderation, support tickets" />
+
+   <title>Kaleia Bot | Kaleia Alyssa Smith</title>
+
+   <meta name="theme-color" content="#070b1d" />
+
+   <!-- FONTS, SHARED STYLES (see DESIGN.md) AND THE SHARED SCRIPT -->
+   <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+   <link rel="preload" href="../fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
+   <link rel="stylesheet" href="../css/home.css?v=4" />
+
+   <!-- KALEIA BOT PAGE STYLESHEET -->
+   <link rel="stylesheet" href="../css/kaleia-bot.css?v=4" />
+   <script src="../js/site.js?v=4"></script>
+</head>
+<body>
+
+   <a class="skip-link" href="#main">Skip to the content</a>
+
+   <!-- THE SKY, FIXED BEHIND THE WHOLE PAGE -->
+   <div class="page-bg" aria-hidden="true">
+      <video autoplay loop muted playsinline poster="../img/sky-poster.jpg">
+         <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/sky.mp4" type="video/mp4" />
+      </video>
+   </div>
+   <div class="page-bg-overlay" aria-hidden="true"></div>
+
+   <!-- SITE HEADER (the same on every page: mark the page you're on with aria-current="page") -->
+   <header class="site-header">
+      <div class="wrap header-bar">
+         <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+         <nav class="site-nav" id="site-nav" aria-label="Site">
+            <ul>
+               <li><a href="../html/about.html">Kaleia's Story</a></li>
+               <li><a href="../html/photos.html">Photos</a></li>
+               <li><a href="../html/videos.html">Videos</a></li>
+               <li><a href="../html/seizures.html">Seizure Knowledge</a></li>
+               <li><a href="../html/community.html">Community</a></li>
+               <li><a href="../html/kaleia-bot.html" aria-current="page">Kaleia Bot</a></li>
+            </ul>
+         </nav>
+         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <svg class="icon icon-menu" aria-hidden="true"><use href="../img/icons.svg#menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="../img/icons.svg#close"/></svg><span class="label">Menu</span>
+         </button>
+      </div>
+   </header>
+
+   <main class="kb" id="main">
+
+      <!-- ================= HERO ================= -->
+      <header class="kb-hero">
+         <div class="kb-wrap">
+            <div>
+               <span class="kb-kicker">Multi-purpose Discord bot</span>
+               <h1>Kaleia Bot</h1>
+               <p class="kb-tagline">Your all-in-one server assistant, built with love by TriLiCiT.</p>
+               <!-- Optional dedication line. Remove the comment marks around it to show it:
+               <p class="kb-dedication">Named in loving memory of Kaleia Alyssa Smith 💜</p>
+               -->
+               <p class="kb-lead">AI answers with live Google Search, a coin economy with mini-games, reminders, birthdays, suggestions, role pickers, private support tickets, and a full moderation toolkit, all in one friendly bot.</p>
+               <div class="kb-cta">
+                  <a class="kb-btn kb-btn-primary" id="kbInvite" href="#" target="_blank" rel="noopener" style="display:none">➕ Add Kaleia to Discord</a>
+                  <a class="kb-btn kb-btn-primary" href="#commands">🔎 Browse commands</a>
+                  <a class="kb-btn" href="#threads">🧵 See it in action</a>
+               </div>
+               <div class="kb-chips">
+                  <span class="kb-chip">🧠 Gemini AI</span>
+                  <span class="kb-chip">🔎 Live search</span>
+                  <span class="kb-chip">🖼️ Image input</span>
+                  <span class="kb-chip">💰 Economy</span>
+                  <span class="kb-chip">🎮 6 games</span>
+                  <span class="kb-chip">🎫 DM tickets</span>
+                  <span class="kb-chip">🛡️ Moderation</span>
+               </div>
+            </div>
+
+            <div class="kb-discord kb-float" aria-label="Animated example of Kaleia answering in Discord">
+               <div class="kb-dbar"><span class="kb-hash">#</span><span class="kb-chan">general</span><span class="kb-tag">live demo</span></div>
+               <div class="kb-dbody" id="kbHeroChat"></div>
+               <div class="kb-dinput">Message #general</div>
+            </div>
+         </div>
+      </header>
+
+      <!-- ================= FEATURES ================= -->
+      <section class="kb-section" id="features">
+         <div class="kb-wrap kb-reveal">
+            <span class="kb-kicker">What she does</span>
+            <h2>Everything your server needs</h2>
+            <p class="kb-sub">Tap any card to jump straight to its commands.</p>
+            <div class="kb-features" id="kbFeatGrid"></div>
+         </div>
+      </section>
+
+      <!-- ================= QUESTION THREAD DEMO ================= -->
+      <section class="kb-section" id="threads">
+         <div class="kb-wrap kb-split kb-reveal">
+            <div>
+               <span class="kb-kicker">Question threads</span>
+               <h2>Every question gets its own thread</h2>
+               <p class="kb-sub">Channels stay clean and every conversation stays organized. Pick a question to watch the whole flow, then press <b>✅ Done</b> to close it.</p>
+               <ol class="kb-steps" id="kbSteps">
+                  <li><b>Ask</b> with <code>/ask</code>, <code>!ask</code>, or an <code>@Kaleia</code> mention in any channel</li>
+                  <li>Kaleia opens a thread in <b>#kaleia-answers</b> and leaves a 🧵 link where you asked</li>
+                  <li>She <b>pings you with the answer</b> inside the thread</li>
+                  <li>Keep chatting, <b>no @mention needed</b>, and she keeps answering</li>
+                  <li>Press <b>✅ Done</b> or use <code>/done</code> to lock and archive it. Quiet threads close on their own after <b>2 hours</b>.</li>
+               </ol>
+               <div class="kb-qpick" id="kbQPick"></div>
+            </div>
+
+            <div class="kb-discord">
+               <div class="kb-dbar"><span class="kb-hash">#</span><span class="kb-chan" id="kbDemoChan">general</span><span class="kb-tag" id="kbDemoTag">pick a question</span></div>
+               <div class="kb-dbody" id="kbDemoChat"><div class="kb-sys">👈 Choose a question to start the demo.</div></div>
+               <div class="kb-dinput" id="kbDemoInput">Message #general</div>
+            </div>
+         </div>
+      </section>
+
+      <!-- ================= COMMAND EXPLORER ================= -->
+      <section class="kb-section" id="commands">
+         <div class="kb-wrap">
+            <span class="kb-kicker">Command explorer</span>
+            <h2>Every command, searchable</h2>
+            <p class="kb-sub">Almost everything works as a <b>slash command</b> or a classic <b>! command</b>. Search, filter, and tap any command to copy it.</p>
+            <div class="kb-toolbar">
+               <label class="kb-search"><span>🔎</span><input id="kbSearch" type="search" placeholder="Search… try “coins”, “thread”, or “ban”" autocomplete="off"></label>
+               <div class="kb-modes" role="group" aria-label="Show slash or prefix commands first">
+                  <button class="on" data-mode="slash">/ slash</button>
+                  <button data-mode="prefix">! prefix</button>
+               </div>
+            </div>
+            <div class="kb-cats" id="kbCats"></div>
+            <div class="kb-cmds" id="kbCmds"></div>
+            <div class="kb-empty" id="kbEmpty">🤔 No commands match that. Try a different word!</div>
+            <p class="kb-legend"><code>&lt;angle brackets&gt;</code> = required • <code>[square brackets]</code> = optional • <span class="kb-badge kb-badge-staff">STAFF</span> needs staff permissions • <span class="kb-badge kb-badge-dm">DM OK</span> also works in DMs with Kaleia</p>
+         </div>
+      </section>
+
+      <!-- ================= ECONOMY ================= -->
+      <section class="kb-section" id="economy">
+         <div class="kb-wrap kb-reveal">
+            <span class="kb-kicker">Economy & leveling</span>
+            <h2>Chat, earn, and climb 📈</h2>
+            <p class="kb-sub">Every message can earn <b>15-30 XP</b> (once a minute). Level up at <b>level × 100 XP</b> for <b>50 bonus coins</b>, delivered privately by DM. New members start with <b>100 coins</b>.</p>
+            <div class="kb-calc kb-glass">
+               <div>
+                  <span class="kb-kicker" style="color:var(--kb-gold)">🔥 Daily streak calculator</span>
+                  <div><span class="kb-day" id="kbDayNum">1</span> <span style="color:var(--kb-muted)">day streak</span></div>
+                  <input type="range" min="1" max="30" value="1" id="kbDayRange" aria-label="Streak day">
+                  <div class="kb-week" id="kbWeek"></div>
+                  <p class="kb-note">Claim <code>/daily</code> every 24 hours. Come back within <b>48 hours</b> to keep the streak alive.</p>
+               </div>
+               <div>
+                  <div style="color:var(--kb-muted)">Today's <code>/daily</code> reward</div>
+                  <div class="kb-reward"><span id="kbReward">100</span> 🪙</div>
+                  <div class="kb-note" id="kbBreakdown">100 base</div>
+                  <div class="kb-stats">
+                     <div><b>50-150</b><span><code>/work</code> hourly</span></div>
+                     <div><b>750</b><span><code>/weekly</code></span></div>
+                     <div><b>500</b><span>🎂 birthday</span></div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- ================= GAMES ================= -->
+      <section class="kb-section" id="games">
+         <div class="kb-wrap kb-reveal">
+            <span class="kb-kicker">Mini-games</span>
+            <h2>Test your luck 🎲</h2>
+            <p class="kb-sub">Six games, all playable with slash or ! commands. Try a practice spin. It's just for fun, so no coins are on the line.</p>
+            <div class="kb-slot kb-glass">
+               <div class="kb-reels"><div class="kb-reel" id="kbReel0">🍒</div><div class="kb-reel" id="kbReel1">🍋</div><div class="kb-reel" id="kbReel2">⭐</div></div>
+               <div>
+                  <div class="kb-slot-msg" id="kbSlotMsg">Pull the lever! 🎰</div>
+                  <button class="kb-btn kb-btn-primary" id="kbSpinBtn">🎰 Practice spin</button>
+                  <p class="kb-note">2 of a kind = bet back • 3 of a kind = <b style="color:var(--kb-gold)">10×</b></p>
+               </div>
+            </div>
+            <div class="kb-games" id="kbGames"></div>
+         </div>
+      </section>
+
+      <!-- ================= DM SUPPORT ================= -->
+      <section class="kb-section" id="support">
+         <div class="kb-wrap kb-split kb-reveal">
+            <div>
+               <span class="kb-kicker">Private DM support</span>
+               <h2>Need help? Just DM Kaleia 📩</h2>
+               <p class="kb-sub">No commands needed. Send a normal message and a private ticket opens for the staff team.</p>
+               <ol class="kb-steps">
+                  <li class="on">Your DM opens a <b>private ticket</b>, and staff get notified</li>
+                  <li class="on">Keep DMing to add to it. <b>Screenshots and files</b> come through too ✅</li>
+                  <li class="on">Staff <b>claim</b> your ticket and reply straight to your DMs</li>
+                  <li class="on">Send <code>!close</code> when you're done, and you get a <b>copy of the conversation</b></li>
+               </ol>
+            </div>
+            <div class="kb-discord">
+               <div class="kb-dbar"><span>💬</span><span class="kb-chan">Kaleia</span><span class="kb-tag">Direct Message</span></div>
+               <div class="kb-dbody" style="min-height:0">
+                  <div class="kb-msg"><div class="kb-av user">😀</div><div><div class="kb-mname">You <time>Today at 4:20 PM</time></div><div class="kb-mtext">Hey, I can't see the #events channel. Can someone help?</div></div></div>
+                  <div class="kb-sys">✅ Kaleia reacted. Your message reached the staff team.</div>
+                  <div class="kb-msg"><div class="kb-av bot">🤖</div><div><div class="kb-mname">Kaleia<span class="kb-app">APP</span> <time>Today at 4:24 PM</time></div><div class="kb-mtext">📬 <b>Staff reply:</b> Fixed! You should see #events now. Let us know if anything else comes up 💜</div></div></div>
+                  <div class="kb-msg"><div class="kb-av user">😀</div><div><div class="kb-mname">You <time>Today at 4:25 PM</time></div><div class="kb-mtext">!close</div></div></div>
+                  <div class="kb-msg"><div class="kb-av bot">🤖</div><div><div class="kb-mname">Kaleia<span class="kb-app">APP</span> <time>Today at 4:25 PM</time></div><div class="kb-mtext">🔒 Your ticket is closed. Thanks!<br>📄 Here's a copy of our conversation.</div></div></div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="kb-section" id="faq">
+         <div class="kb-wrap kb-reveal">
+            <span class="kb-kicker">FAQ</span>
+            <h2>Good questions 🤔</h2>
+            <div style="margin-top:1.5rem">
+               <details class="kb-glass"><summary>Does Kaleia remember what I said?</summary><p>For a little while. She remembers your last 5 exchanges per channel for 30 minutes, which makes follow-up questions work. Inside a question thread, everyone shares one memory, so she follows the whole conversation. Use <code>/forget</code> to wipe it. Memory also resets when the bot restarts.</p></details>
+               <details class="kb-glass"><summary>Can Kaleia look at images?</summary><p>Yes! Attach up to 3 PNG, JPEG, WEBP or HEIC images (10 MB max each) to a question. Send an image with no text and she'll describe it.</p></details>
+               <details class="kb-glass"><summary>Who can close a question thread?</summary><p>The person who asked, or staff. Threads also close on their own after 2 hours with no messages, with a heads-up 15 minutes before. Any message resets the timer.</p></details>
+               <details class="kb-glass"><summary>Will Kaleia ever ping @everyone?</summary><p>No. Nothing people type can make her ping <code>@everyone</code>, <code>@here</code>, or a role. The only exception is <code>/say</code>, and only for staff who have the Mention Everyone permission themselves.</p></details>
+               <details class="kb-glass"><summary>Is the shop working?</summary><p><code>/shop</code> shows the items and prices. Buying is coming in a future update.</p></details>
+               <details class="kb-glass"><summary>What happens to my data?</summary><p>Levels, coins, reminders, birthdays, warnings, tickets, and suggestions are saved so restarts don't lose them. AI questions and <code>/summarize</code> send message text to Google's Gemini API to generate answers, so avoid using them for anything private.</p></details>
+               <details class="kb-glass"><summary>Why don't I see the slash commands yet?</summary><p>New commands can take a little while to appear the first time. Restarting Discord (Ctrl+R on desktop) usually helps. The <code>!</code> versions work right away.</p></details>
+            </div>
+         </div>
+      </section>
+
+      <!-- ================= DEVELOPERS ================= -->
+      <section class="kb-section" id="developers">
+         <div class="kb-wrap kb-reveal">
+            <span class="kb-kicker">For developers</span>
+            <h2>Run your own Kaleia 🛠️</h2>
+            <p class="kb-sub">Built with <a href="https://discord.js.org" target="_blank" rel="noopener">discord.js</a> and the <a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">Google Gemini API</a>. Open source under the MIT License.</p>
+            <div class="kb-tabs" role="tablist">
+               <button class="kb-tab on" data-tab="setup">🚀 Setup</button>
+               <button class="kb-tab" data-tab="portal">🔐 Discord Portal</button>
+               <button class="kb-tab" data-tab="railway">🚂 Railway</button>
+               <button class="kb-tab" data-tab="config">⚙️ Config</button>
+               <button class="kb-tab" data-tab="data">💾 Data</button>
+            </div>
+
+            <div class="kb-panel kb-glass on" id="kbTab-setup">
+               <h3>Requirements</h3>
+               <ul>
+                  <li><b>Node.js 22 or newer</b></li>
+                  <li>A <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord application and bot token</a></li>
+                  <li>A <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini API key</a></li>
+               </ul>
+               <h3>1. Install</h3>
+               <pre><code>npm install</code></pre>
+               <h3>2. Create a <code>.env</code> file</h3>
+               <pre><code>DISCORD_TOKEN=your-discord-bot-token
+GEMINI_API_KEY=your-gemini-api-key</code></pre>
+               <p class="kb-warn">🔒 Never commit <code>.env</code> or share it. If a token leaks, reset it right away in the Developer Portal.</p>
+               <h3>3. Run it</h3>
+               <pre><code>node index.js</code></pre>
+               <p>You should see the bot log in, then <code>✅ Registered 51 slash commands.</code></p>
+            </div>
+
+            <div class="kb-panel kb-glass" id="kbTab-portal">
+               <h3>Privileged Gateway Intents (Bot tab)</h3>
+               <ul>
+                  <li>✅ <b>Message Content Intent</b>: reads <code>!</code> commands, <code>!ask</code>, and summaries</li>
+                  <li>✅ <b>Server Members Intent</b>: welcome messages</li>
+                  <li>✅ <b>Presence Intent</b>: requested by the code. Discord rejects the connection with "Used disallowed intents" if it's off</li>
+               </ul>
+               <h3>Invite link</h3>
+               <p>Use both the <code>bot</code> and <code>applications.commands</code> scopes. Without <code>bot</code>, only the commands get added and the bot never joins.</p>
+               <pre><code>https://discord.com/oauth2/authorize?client_id=YOUR_APP_ID&amp;scope=bot+applications.commands&amp;permissions=8</code></pre>
+               <p><code>permissions=8</code> is Administrator, which covers everything Kaleia does.</p>
+            </div>
+
+            <div class="kb-panel kb-glass" id="kbTab-railway">
+               <ul>
+                  <li>Create a Railway project from the GitHub repo. It redeploys on every push to the connected branch.</li>
+                  <li>Add <code>DISCORD_TOKEN</code> and <code>GEMINI_API_KEY</code> in the service's <b>Variables</b> tab.</li>
+                  <li><b>Attach a volume</b> mounted at <code>/data</code> so saved data survives redeploys. Railway sets <code>RAILWAY_VOLUME_MOUNT_PATH</code> automatically.</li>
+                  <li>Leave <b>Serverless off</b> (a sleeping bot drops its Discord connection) and the <b>Healthcheck Path empty</b>.</li>
+                  <li>Node 22+ is picked automatically from <code>"engines"</code> in <code>package.json</code>.</li>
+               </ul>
+            </div>
+
+            <div class="kb-panel kb-glass" id="kbTab-config">
+               <p style="margin-bottom:0.8rem">Settings live as constants at the top of each file in <code>src/</code>.</p>
+               <div class="kb-cfg" id="kbCfg"></div>
+            </div>
+
+            <div class="kb-panel kb-glass" id="kbTab-data">
+               <p style="margin-bottom:0.8rem">Saved as JSON on the Railway volume (or next to <code>index.js</code> locally). Keep all of these in <code>.gitignore</code>.</p>
+               <div class="kb-cfg" id="kbData"></div>
+            </div>
+         </div>
+      </section>
+      <p class="kb-credit">💜 Built with love by <b>TriLiCiT</b> • Kaleia Bot is open source under the MIT License • © <span id="kbYear"></span></p>
+   </main>
+
+   <!-- SITE FOOTER (the same on every page) -->
+   <footer class="site-footer">
+      <div class="wrap">
+         <div class="footer-grid">
+            <div class="footer-brand">
+               <a class="brand" href="../html/landing.html"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#sparkle"/></svg>Kaleia Alyssa Smith</a>
+               <p>Spreading knowledge, faith, and support to families.</p>
+            </div>
+            <nav class="footer-col" aria-label="Remember Kaleia">
+               <h2>Remember</h2>
+               <ul>
+                  <li><a href="../html/about.html">Kaleia's Story</a></li>
+                  <li><a href="../html/photos.html">Photos</a></li>
+                  <li><a href="../html/videos.html">Videos</a></li>
+               </ul>
+            </nav>
+            <nav class="footer-col" aria-label="Learn and connect">
+               <h2>Learn &amp; connect</h2>
+               <ul>
+                  <li><a href="../html/seizures.html">Seizure Knowledge</a></li>
+                  <li><a href="../html/community.html">Community</a></li>
+                  <li><a href="../forum/">Community sign in</a></li>
+               </ul>
+            </nav>
+            <nav class="footer-col" aria-label="More">
+               <h2>More</h2>
+               <ul>
+                  <li><a href="../html/landing.html">Home</a></li>
+                  <li><a href="../html/kaleia-bot.html">Kaleia Bot</a></li>
+               </ul>
+            </nav>
+         </div>
+         <p class="footer-base"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#heart"/></svg>In loving memory of Kaleia Alyssa Smith</p>
+      </div>
+   </footer>
+
+   <button class="kb-totop" id="kbTop" aria-label="Back to top">↑</button>
+   <div class="kb-toast" id="kbToast">Copied!</div>
+
+   <!-- KALEIA BOT PAGE: content first, then the logic that draws it -->
+   <script src="../js/kaleia-bot-data.js?v=4"></script>
+   <script src="../js/kaleia-bot.js?v=4"></script>
+
+</body>
+</html>

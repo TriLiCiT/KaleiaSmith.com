@@ -61,93 +61,475 @@
          <div class="wrap">
             <!-- CATEGORY FILTERS (js/videos.js shows the matching videos) -->
             <div class="filters" role="group" aria-label="Video categories">
-               <button class="filter-btn" type="button" data-filter="home-videos" aria-pressed="true">Birth Compilation</button>
-               <button class="filter-btn" type="button" data-filter="milestones" aria-pressed="false">Baby-Bird</button>
-               <button class="filter-btn" type="button" data-filter="tributes" aria-pressed="false">Medical</button>
-               <button class="filter-btn" type="button" data-filter="funny" aria-pressed="false">Funny</button>
+               <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All videos <span class="count">56</span></button>
+               <button class="filter-btn" type="button" data-filter="tribute" aria-pressed="false">Tributes <span class="count">2</span></button>
+               <button class="filter-btn" type="button" data-filter="smiles" aria-pressed="false">Smiles &amp; Giggles <span class="count">6</span></button>
+               <button class="filter-btn" type="button" data-filter="awake" aria-pressed="false">Wide Awake <span class="count">21</span></button>
+               <button class="filter-btn" type="button" data-filter="sleep" aria-pressed="false">Sweet Dreams <span class="count">9</span></button>
+               <button class="filter-btn" type="button" data-filter="bath" aria-pressed="false">Bath &amp; Bottle <span class="count">5</span></button>
+               <button class="filter-btn" type="button" data-filter="shopping" aria-pressed="false">Shopping Trips <span class="count">7</span></button>
+               <button class="filter-btn" type="button" data-filter="parents" aria-pressed="false">Mom &amp; Dad <span class="count">31</span></button>
+               <button class="filter-btn" type="button" data-filter="funny" aria-pressed="false">Funny <span class="count">12</span></button>
             </div>
 
             <!-- VIDEO GALLERY: the videos live on Cloudflare R2 and only download when you press play -->
-            <div class="video-grid">
-               <figure class="video-card is-feature" data-category="home-videos">
+            <div class="video-grid" id="video-grid">
+               <figure class="video-card ar-16x9 is-wide" data-category="tribute" data-span="2">
                   <div class="frame">
-                     <video controls preload="none" playsinline poster="../img/posters/kaleia_birth_compilation_4k.jpg">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_birth_compilation_4k.jpg" aria-label="Compilation of our favorite memories.">
                         <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_birth_compilation_4k.mp4" type="video/mp4" />
                      </video>
                   </div>
                   <figcaption>Compilation of our favorite memories.</figcaption>
                </figure>
-               <figure class="video-card is-wide" data-category="milestones" hidden>
+               <figure class="video-card ar-16x9 is-wide" data-category="tribute" data-span="2">
                   <div class="frame">
-                     <video controls preload="none" playsinline poster="../img/posters/kaleia_smile_1.jpg">
+                     <video controls preload="none" playsinline poster="../img/posters/KaleiaSkyAscend.jpg" aria-label="Kaleia, forever in the sky.">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/KaleiaSkyAscend.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Kaleia, forever in the sky.</figcaption>
+               </figure>
+               <figure class="video-card ar-9x20" data-category="smiles">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_smile_1.jpg" aria-label="Kaleia&#x27;s Beautiful Smile and Voice">
                         <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_smile_1.mp4" type="video/mp4" />
                      </video>
                   </div>
                   <figcaption>Kaleia's Beautiful Smile and Voice</figcaption>
                </figure>
-               <figure class="video-card is-wide" data-category="milestones" hidden>
+               <figure class="video-card ar-9x20" data-category="awake">
                   <div class="frame">
-                     <video controls preload="none" playsinline poster="../img/posters/kaleia_wiggle_1.jpg">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_wiggle_1.jpg" aria-label="Kaleia Wiggling as usual haha.">
                         <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_wiggle_1.mp4" type="video/mp4" />
                      </video>
                   </div>
                   <figcaption>Kaleia Wiggling as usual haha.</figcaption>
                </figure>
-               <figure class="video-card is-tall" data-category="milestones" hidden>
+               <figure class="video-card ar-39x80" data-category="sleep parents">
                   <div class="frame">
-                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_sleeping.jpg">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_sleeping.jpg" aria-label="BABY BURRITO!">
                         <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_sleeping.mp4" type="video/mp4" />
                      </video>
                   </div>
                   <figcaption>BABY BURRITO!</figcaption>
                </figure>
-               <div class="video-card is-feature" data-category="tributes" hidden>
-                  <div class="panel note">
-                     <span class="tag tag-rose">Coming soon</span>
-                     <p>As I continue to rebuild this site, I will upload her medical videos here. However, that is subject to change as building this site I am always changing my mind on stuff.</p>
-                     <p>I will also possibly change the overall layout of the site as I upload more <a href="../html/photos.html">photos</a> and <a href="../html/videos.html">videos</a> as this is a rather large project so I have to take in a lot of factors to make this site function the way I envision.</p>
-                  </div>
-               </div>
-               <figure class="video-card is-tall" data-category="funny" hidden>
+               <figure class="video-card ar-39x80" data-category="funny parents">
                   <div class="frame">
-                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_1.jpg">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_1.jpg" aria-label="Kaleia &amp; Dad listen to Tiesto - Dance 4 Life for the first time.">
                         <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_1.mp4" type="video/mp4" />
                      </video>
                   </div>
                   <figcaption>Kaleia &amp; Dad listen to <a href="https://www.youtube.com/watch?v=8SbUC-UaAxE" target="_blank" rel="noopener">Tiesto - Dance 4 Life</a> for the first time.</figcaption>
                </figure>
-               <figure class="video-card is-tall" data-category="funny" hidden>
+               <figure class="video-card ar-39x80" data-category="funny parents">
                   <div class="frame">
-                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_2.jpg">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_2.jpg" aria-label="ARGGGHH">
                         <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_2.mp4" type="video/mp4" />
                      </video>
                   </div>
                   <figcaption>ARGGGHH</figcaption>
                </figure>
-               <figure class="video-card is-tall" data-category="funny" hidden>
+               <figure class="video-card ar-39x80" data-category="funny parents">
                   <div class="frame">
-                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_3.jpg">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_3.jpg" aria-label="Beaver Voice!">
                         <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_3.mp4" type="video/mp4" />
                      </video>
                   </div>
                   <figcaption>Beaver Voice!</figcaption>
                </figure>
-               <figure class="video-card is-tall" data-category="funny" hidden>
+               <figure class="video-card ar-39x80" data-category="funny parents">
                   <div class="frame">
-                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_4.jpg">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_4.jpg" aria-label="Kaleia &amp; Dad went EMO :-D">
                         <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_4.mp4" type="video/mp4" />
                      </video>
                   </div>
                   <figcaption>Kaleia &amp; Dad went <i>EMO</i> :-D</figcaption>
                </figure>
-               <figure class="video-card is-tall" data-category="funny" hidden>
+               <figure class="video-card ar-39x80" data-category="funny parents">
                   <div class="frame">
-                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_5.jpg">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_funny_vid_5.jpg" aria-label="Kaleia was gonna be the next POP-SENSATION!">
                         <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_funny_vid_5.mp4" type="video/mp4" />
                      </video>
                   </div>
                   <figcaption>Kaleia was gonna be the next POP-SENSATION!</figcaption>
                </figure>
+               <figure class="video-card ar-3x4" data-category="smiles">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_smiles.jpg" aria-label="All smiles">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_smiles.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>All smiles</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="smiles">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_almost_laugh.jpg" aria-label="Almost a laugh">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_almost_laugh.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Almost a laugh</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="smiles parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_says_hi.jpg" aria-label="Kaleia says hi">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_says_hi.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Kaleia says hi</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="smiles parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_drool.jpg" aria-label="Drool and smiles with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_drool.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Drool and smiles with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="smiles funny parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_mohawk.jpg" aria-label="Mohawk hair">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_mohawk.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Mohawk hair</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="funny parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_mom_mohawk.jpg" aria-label="Mohawk hair with Mom">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_mom_mohawk.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Mohawk hair with Mom</figcaption>
+               </figure>
+               <figure class="video-card ar-9x16" data-category="awake">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_fat_1.jpg" aria-label="Kicking and wiggling">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_fat_1.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Kicking and wiggling</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="awake">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_stomach.jpg" aria-label="Tummy time">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_stomach.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Tummy time</figcaption>
+               </figure>
+               <figure class="video-card ar-9x16" data-category="awake">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_starring.jpg" aria-label="Staring contest">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_starring.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Staring contest</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="awake parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_starring_1.jpg" aria-label="Staring at Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_starring_1.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Staring at Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-9x16" data-category="awake parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_thinking_with_mom.jpg" aria-label="Deep in thought with Mom">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_thinking_with_mom.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Deep in thought with Mom</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="awake">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_burrito_2.jpg" aria-label="Baby burrito, wide awake">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_burrito_2.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Baby burrito, wide awake</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="awake">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_burrito_peek.jpg" aria-label="Peeking out of her burrito">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_burrito_peek.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Peeking out of her burrito</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="awake parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_focused_dad.jpg" aria-label="Focused on Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_focused_dad.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Focused on Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="awake parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_calm.jpg" aria-label="Calm with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_calm.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Calm with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="awake parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_wiggle_4.jpg" aria-label="Wiggles with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_wiggle_4.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Wiggles with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="awake parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_wiggle_5.jpg" aria-label="More wiggles with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_wiggle_5.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>More wiggles with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="awake parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_mom_wiggle.jpg" aria-label="Wiggles with Mom">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_mom_wiggle.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Wiggles with Mom</figcaption>
+               </figure>
+               <figure class="video-card ar-9x16" data-category="awake parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_mom_bouncing.jpg" aria-label="Bouncing with Mom">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_mom_bouncing.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Bouncing with Mom</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="awake parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_mom_tired.jpg" aria-label="Late night with Mom">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_mom_tired.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Late night with Mom</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="awake funny parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_getting_fat.jpg" aria-label="Chunky cheeks with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_getting_fat.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Chunky cheeks with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-9x16" data-category="awake parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dad_leaving_work.jpg" aria-label="Waiting for Dad to come home">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dad_leaving_work.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Waiting for Dad to come home</figcaption>
+               </figure>
+               <figure class="video-card ar-9x16" data-category="sleep">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_sleeping_1.jpg" aria-label="Fast asleep">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_sleeping_1.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Fast asleep</figcaption>
+               </figure>
+               <figure class="video-card ar-9x16" data-category="sleep">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_sleeping_2.jpg" aria-label="Sound asleep in her bassinet">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_sleeping_2.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Sound asleep in her bassinet</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="sleep">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_snoring.jpg" aria-label="Little snores">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_snoring.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Little snores</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="sleep">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_snoring_2.jpg" aria-label="Snoring, all bundled up">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_snoring_2.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Snoring, all bundled up</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="sleep parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_bedtime_1.jpg" aria-label="Getting ready for bed">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_bedtime_1.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Getting ready for bed</figcaption>
+               </figure>
+               <figure class="video-card ar-9x16" data-category="sleep parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_burrito_3.jpg" aria-label="Baby burrito with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_burrito_3.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Baby burrito with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-9x16" data-category="sleep awake">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_wakingup.jpg" aria-label="Waking up">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_wakingup.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Waking up</figcaption>
+               </figure>
+               <figure class="video-card ar-9x16" data-category="sleep awake">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_wakingup_2.jpg" aria-label="Waking up with a big stretch">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_wakingup_2.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Waking up with a big stretch</figcaption>
+               </figure>
+               <figure class="video-card ar-9x16" data-category="bath parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_afterbath.jpg" aria-label="Fresh from her bath with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_afterbath.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Fresh from her bath with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="bath parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_afterbath_2.jpg" aria-label="After-bath cuddles with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_afterbath_2.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>After-bath cuddles with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="bath">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_has_awakened.jpg" aria-label="Kaleia has awakened!">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_has_awakened.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Kaleia has awakened!</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="funny parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_has_awakened_2.jpg" aria-label="Kaleia has awakened, with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_has_awakened_2.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Kaleia has awakened, with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="bath">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_bug_eyes.jpg" aria-label="Big eyes at bottle time">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_bug_eyes.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Big eyes at bottle time</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="bath parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_new_feeding_tech.jpg" aria-label="Dad&#x27;s new feeding technique">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_new_feeding_tech.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Dad's new feeding technique</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="funny parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_popsicle.jpg" aria-label="Popsicle time">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_popsicle.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Popsicle time</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="shopping parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_going_shopping.jpg" aria-label="Going shopping with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_going_shopping.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Going shopping with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="shopping">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_shopping_2.jpg" aria-label="Shopping trip">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_shopping_2.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Shopping trip</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="shopping">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_shopping_3.jpg" aria-label="Ready to go shopping">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_shopping_3.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Ready to go shopping</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="shopping">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_harvest_foods.jpg" aria-label="Shopping at Harvest Foods">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_harvest_foods.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Shopping at Harvest Foods</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="shopping parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_shopping_home.jpg" aria-label="Home from shopping with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_shopping_home.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Home from shopping with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="shopping awake">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_shopping_4.jpg" aria-label="In her red dress">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_shopping_4.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>In her red dress</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="shopping awake">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_shopping_5.jpg" aria-label="Her first Valentine&#x27;s Day">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_shopping_5.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Her first Valentine's Day</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="funny parents">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_dj.jpg" aria-label="DJ Kaleia with Dad">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_dj.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>DJ Kaleia with Dad</figcaption>
+               </figure>
+               <figure class="video-card ar-3x4" data-category="funny">
+                  <div class="frame">
+                     <video controls preload="none" playsinline poster="../img/posters/kaleia_rents_dont.jpg" aria-label="Making faces">
+                        <source src="https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/kaleia_rents_dont.mp4" type="video/mp4" />
+                     </video>
+                  </div>
+                  <figcaption>Making faces</figcaption>
+               </figure>
+            </div>
+
+            <!-- MEDICAL VIDEOS (the old "Medical" tab) -->
+            <div class="panel note video-note">
+               <span class="tag tag-rose">Coming soon</span>
+               <h2>Medical videos</h2>
+               <p>As I continue to rebuild this site, I will upload her medical videos here. However, that is subject to change as building this site I am always changing my mind on stuff.</p>
+               <p>I will also possibly change the overall layout of the site as I upload more <a href="../html/photos.html">photos</a> and <a href="../html/videos.html">videos</a> as this is a rather large project so I have to take in a lot of factors to make this site function the way I envision.</p>
             </div>
          </div>
       </section>
@@ -189,6 +571,7 @@
       </div>
    </footer>
 
+   <script src="../js/masonry.js?v=3"></script>
    <script src="../js/videos.js?v=3"></script>
 </body>
 </html>

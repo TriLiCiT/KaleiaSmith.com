@@ -1,4 +1,4 @@
-// Photos page: category filters, the left-to-right masonry layout, and the full-size viewer (lightbox) with keyboard and swipe
+// Photos page: category filters, the masonry layout (js/masonry.js), and the full-size viewer (lightbox) with keyboard and swipe
 (function () {
     const grid = document.getElementById('photo-grid');
     const items = [...document.querySelectorAll('.photo')];
@@ -22,48 +22,9 @@
     window.filterGallery = filterGallery;
 
     // ==========================================================
-    // 2. MASONRY LAYOUT
-    //    Without JavaScript the photos flow down in CSS columns. With it, they are
-    //    placed left to right in page order, each one in the shortest column, so the
-    //    favourites at the top of the list stay at the top of the page.
+    // 2. MASONRY LAYOUT (js/masonry.js): photos read left to right in page order
     // ==========================================================
-    // Column count and width come from --photo-cols and --photo-min in photos.css
-    let queued = false;
-
-    function layout() {
-        if (queued || !grid) return;
-        queued = true;
-        requestAnimationFrame(() => {
-            queued = false;
-            const css = getComputedStyle(grid);
-            const gap = parseFloat(css.columnGap) || 16;
-            const maxCols = parseInt(css.getPropertyValue('--photo-cols'), 10) || 4;
-            const minWidth = parseFloat(css.getPropertyValue('--photo-min')) || 240;
-            const width = grid.clientWidth;
-            const cols = Math.max(1, Math.min(maxCols, Math.floor((width + gap) / (minWidth + gap))));
-            const colWidth = (width - gap * (cols - 1)) / cols;
-            const shown = items.filter(item => !item.hidden);
-            shown.forEach(item => { item.style.width = `${colWidth}px`; });
-            const heights = shown.map(item => item.offsetHeight);
-            const tops = new Array(cols).fill(0);
-            shown.forEach((item, i) => {
-                const col = tops.indexOf(Math.min(...tops));
-                item.style.left = `${col * (colWidth + gap)}px`;
-                item.style.top = `${tops[col]}px`;
-                tops[col] += heights[i] + gap;
-            });
-            grid.style.height = `${Math.max(0, Math.max(...tops) - gap)}px`;
-        });
-    }
-
-    if (grid && 'ResizeObserver' in window) {
-        grid.classList.add('is-masonry');
-        // Lay out again whenever the page width or a photo's size changes (fonts arriving, captions wrapping)
-        const watcher = new ResizeObserver(layout);
-        watcher.observe(grid);
-        items.forEach(item => watcher.observe(item));
-        layout();
-    }
+    const layout = window.siteMasonry ? window.siteMasonry(grid, items) : function () {};
 
     // Little looping clips (the GIFs) rest when the visitor prefers less motion
     function updateClips() {

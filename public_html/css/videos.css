@@ -11,10 +11,22 @@
 }
 
 .video-grid {
+    --masonry-cols: 5;      /* most columns (js/masonry.js) */
+    --masonry-min: 220px;   /* narrowest a column may get */
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(var(--masonry-min), 1fr));
     gap: var(--s-5);
     align-items: start;
+}
+
+/* With JavaScript, js/masonry.js places each card itself so they read left to right */
+.video-grid.is-masonry {
+    display: block;
+    position: relative;
+}
+
+.video-grid.is-masonry .video-card {
+    position: absolute;
 }
 
 .video-card {
@@ -43,34 +55,37 @@
     background: #000000;
 }
 
-/* Shapes: landscape videos take two columns, the birth compilation takes the whole row */
+/* Shapes: each frame keeps its video's own shape (ar-16x9 is landscape, ar-3x4 and ar-9x16 are portrait).
+   The tributes take two columns (is-wide, data-span="2"). */
 .video-card.is-wide {
     grid-column: span 2;
 }
 
-.video-card.is-wide .frame {
-    aspect-ratio: 16 / 9;
-}
+.video-card.ar-16x9 .frame { aspect-ratio: 16 / 9; }
+.video-card.ar-3x4 .frame  { aspect-ratio: 3 / 4; }
+.video-card.ar-9x16 .frame { aspect-ratio: 9 / 16; }
+.video-card.ar-39x80 .frame { aspect-ratio: 39 / 80; }
 
-.video-card.is-tall .frame {
-    aspect-ratio: 39 / 80;
-    max-height: 78vh;
-}
-
-.video-card.is-feature {
-    grid-column: 1 / -1;
-    max-width: 920px;
-}
-
-.video-card.is-feature .frame {
-    aspect-ratio: 16 / 9;
-}
+/* Phone clips saved inside a wide frame: show just the picture, without the black side bars */
+.video-card.ar-9x20 .frame { aspect-ratio: 9 / 20; }
+.video-card.ar-9x20 video { object-fit: cover; }
 
 .video-card figcaption {
     padding: var(--s-3) var(--s-1) 0;
     color: var(--text-soft);
     font-size: 0.95rem;
     line-height: 1.45;
+}
+
+/* The "Medical videos: coming soon" note under the videos */
+.video-note {
+    max-width: 920px;
+    margin-top: var(--s-8);
+}
+
+.video-note h2 {
+    margin: var(--s-3) 0 var(--s-2);
+    font-size: 1.5rem;
 }
 
 /* Full-screen playback shows the whole frame */
@@ -85,6 +100,8 @@
 
 @media (max-width: 560px) {
     .video-grid {
+        --masonry-cols: 2;
+        --masonry-min: 140px;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--s-4) var(--s-3);
     }

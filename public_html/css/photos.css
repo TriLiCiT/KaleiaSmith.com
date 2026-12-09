@@ -12,9 +12,9 @@
 
 /* Photos keep their own shape, flowing in columns like prints on a wall */
 .photo-grid {
-    --photo-cols: 4;        /* most columns */
-    --photo-min: 240px;     /* narrowest a column may get */
-    columns: var(--photo-cols) var(--photo-min);
+    --masonry-cols: 4;      /* most columns */
+    --masonry-min: 240px;   /* narrowest a column may get */
+    columns: var(--masonry-cols) var(--masonry-min);
     column-gap: var(--s-4);
 }
 
@@ -33,7 +33,7 @@
     display: none;
 }
 
-/* With JavaScript, js/gallery.js places each photo itself so they read left to right */
+/* With JavaScript, js/masonry.js places each photo itself so they read left to right */
 .photo-grid.is-masonry {
     position: relative;
     columns: auto;
@@ -160,8 +160,8 @@
 
 @media (max-width: 720px) {
     .photo-grid {
-        --photo-cols: 2;
-        --photo-min: 150px;
+        --masonry-cols: 2;
+        --masonry-min: 150px;
         column-gap: var(--s-3);
     }
 

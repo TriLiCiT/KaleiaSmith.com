@@ -1,5 +1,5 @@
-# The community's settings file holds passwords. It lives on Hostinger in
-# domains/kaleiasmith.com/kaleia-forum-config.php, never in this public repo.
+# Community settings file. It holds passwords and this repo is public, so it never goes in git.
+# The live one is on Hostinger in domains/kaleiasmith.com/kaleia-forum-config.php, above public_html.
 forum/private/config.php
 kaleia-forum-config.php
 

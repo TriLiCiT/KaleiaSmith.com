@@ -8,7 +8,3 @@ public_html/videos/*
 
 # Windows download junk
 *:Zone.Identifier
-
-# Forum settings hold the database password: never commit them
-public_html/forum/private/config.php
-kaleia-forum-config.php

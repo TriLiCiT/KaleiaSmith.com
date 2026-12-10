@@ -1,4 +1,4 @@
-// Category buttons + search box, shared by the photos and videos pages.
+// Category buttons & search box, shared by the photos and videos pages.
 //   - An item can sit in more than one category: data-category="parents sleep".
 //   - The search looks at each item's caption, its description, and the words in
 //     data-keywords on its category buttons (so "sleep" also finds Sweet Dreams).

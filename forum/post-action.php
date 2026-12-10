@@ -1,5 +1,5 @@
 <?php
-/* Buttons that change a topic or post: remove, pin, lock. Form posts only. */
+/* Buttons that change a topic or post: remove, pin, lock, follow. Form posts only. */
 require __DIR__ . '/private/bootstrap.php';
 
 $user = kf_require_login();
@@ -48,6 +48,16 @@ if ($action === 'delete_topic') {
     }
     kf_q('DELETE FROM kf_topics WHERE id = ?', [$topicId]); // its posts go with it
     kf_redirect('board.php', ['id' => $topic['board_id'], 'done' => 'topic_gone']);
+}
+
+// Anyone can follow a topic to get an email when someone replies.
+if ($action === 'follow' || $action === 'unfollow') {
+    if ($action === 'follow') {
+        kf_follow((int) $user['id'], (int) $topicId);
+    } else {
+        kf_unfollow((int) $user['id'], (int) $topicId);
+    }
+    kf_redirect('topic.php', ['id' => $topicId, 'done' => $action === 'follow' ? 'followed' : 'unfollowed']);
 }
 
 $flags = [

@@ -599,6 +599,53 @@
     flex-wrap: wrap;
 }
 
+/* Follow a topic: the button, with a short line saying what it does */
+.kf-follow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    max-width: 17rem;
+}
+
+.kf-follow .kf-btn.is-following {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 1px var(--rose) inset;
+}
+
+/* Checkbox lists, like the email alert choices */
+.kf-checks {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.kf-form .kf-check {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.kf-form .kf-check > input {
+    display: inline-block;
+    margin: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: none;
+    accent-color: var(--rose);
+    cursor: pointer;
+}
+
+.kf-test-email {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
 .kf-topic-row {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;

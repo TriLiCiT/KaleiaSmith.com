@@ -48,6 +48,15 @@ function kf_default_config(): array
         'forum_name'    => "Kaleia's Community",
         'timezone'      => 'America/Chicago', // only for the time shown before the page's script swaps in the visitor's own time
         'cookie_secure' => true,              // set false only when testing on plain http://localhost
+        // The mailbox that sends alert emails. Alerts stay off until from and smtp_pass are filled in.
+        'mail' => [
+            'from'      => '',
+            'from_name' => '',
+            'smtp_host' => 'smtp.titan.email',
+            'smtp_port' => 465,
+            'smtp_user' => '',
+            'smtp_pass' => '',
+        ],
     ];
 }
 
@@ -260,6 +269,7 @@ function kf_cleanup(): void
     try {
         kf_q('DELETE FROM kf_sessions WHERE expires_at < ?', [kf_now()]);
         kf_q('DELETE FROM kf_login_attempts WHERE created_at < ?', [kf_now(-86400)]);
+        kf_mail_cleanup();
     } catch (Throwable $e) {
         error_log('[kaleia-forum] cleanup failed: ' . $e->getMessage());
     }

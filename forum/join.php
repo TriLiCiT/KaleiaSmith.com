@@ -85,6 +85,7 @@ if (kf_is_post()) {
             $errors[] = 'That email or name was just taken. Please try a different one.';
         }
         if (!$errors) {
+            kf_notify_member($userId, $name, $relation);
             kf_start_session($userId);
             kf_redirect('account.php', ['done' => 'welcome']);
         }

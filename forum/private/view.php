@@ -4,7 +4,7 @@
  */
 declare(strict_types=1);
 
-const KF_ASSET_VERSION = '3';
+const KF_ASSET_VERSION = '4';
 
 /** The sky video behind every page lives in the Cloudflare R2 videos bucket, like the site's other videos. */
 const KF_SKY_VIDEO = 'https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/sky.mp4';
@@ -27,6 +27,10 @@ const KF_NOTICES = [
     'password'   => 'Your password was changed.',
     'others_out' => 'You were signed out on all your other devices.',
     'reset'      => 'Your new password is set and you are signed in.',
+    'followed'   => 'You are following this topic. You will get an email when someone replies.',
+    'unfollowed' => 'You stopped following this topic.',
+    'alerts'     => 'Your email choices were saved.',
+    'test_sent'  => 'A test email is on its way to you. If it isn’t there in a few minutes, check your spam folder.',
 ];
 
 /**

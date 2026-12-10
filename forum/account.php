@@ -1,12 +1,12 @@
 <?php
-/* My account: profile, email, password and signed-in devices. */
+/* My account: profile, email alerts, email, password and signed-in devices. */
 require __DIR__ . '/private/bootstrap.php';
 
 const KF_BIO_MAX = 2000;
 
 $user = kf_require_login();
 $userId = (int) $user['id'];
-$errors = ['profile' => [], 'email' => [], 'password' => []];
+$errors = ['profile' => [], 'alerts' => [], 'email' => [], 'password' => []];
 $form = (string) ($_POST['form'] ?? '');
 
 $name = $user['display_name'];
@@ -67,6 +67,32 @@ if (kf_is_post()) {
             kf_q('UPDATE kf_users SET password_hash = ? WHERE id = ?', [kf_hash_password($password), $userId]);
             kf_end_all_sessions($userId, $user['session_hash']); // other devices must sign in with the new password
             kf_redirect('account.php', ['done' => 'password']);
+        }
+    }
+
+    if ($form === 'alerts') {
+        $sets = [];
+        foreach (KF_ALERT_KINDS as $kind => [$column]) {
+            $sets[] = $column . ' = ' . (isset($_POST[$column]) ? '1' : '0');
+        }
+        kf_q('UPDATE kf_users SET ' . implode(', ', $sets) . ' WHERE id = ?', [$userId]);
+        kf_redirect('account.php', ['done' => 'alerts']);
+    }
+
+    // Admins can check that the community's mailbox works.
+    if ($form === 'test_email' && $user['role'] === 'admin') {
+        if (!kf_mail_enabled()) {
+            $errors['alerts'][] = 'The community\'s mailbox isn\'t in the settings file yet, so no email can be sent.';
+        } else {
+            $headline = 'This is a test email from ' . kf_forum_name() . '.';
+            $why = 'If you can read this, alert emails are working.';
+            try {
+                kf_mail_send_now($user['email'], 'Test email from ' . kf_forum_name(), $headline . "\n\n" . $why . "\n",
+                    kf_mail_html($headline, $why, 'Open the community', kf_abs_link(kf_url('')), 'Sent from My account.'));
+                kf_redirect('account.php', ['done' => 'test_sent']);
+            } catch (KfMailError $e) {
+                $errors['alerts'][] = 'The test email could not be sent. The mail server said: ' . $e->getMessage();
+            }
         }
     }
 
@@ -132,6 +158,35 @@ kf_header('My account', ['user' => $user, 'active' => 'account']);
          </section>
 
          <div class="kf-stack">
+            <section class="kf-panel" id="alerts">
+               <h2 class="kf-side-title">Email alerts</h2>
+<?php if (!kf_mail_enabled()): ?>
+               <p class="kf-muted kf-small">Alert emails start once the community's mailbox is set up. You can choose what you'd like now.</p>
+<?php else: ?>
+               <p class="kf-muted kf-small">Sent to <?= e($user['email']) ?>. Every email also has a link to turn that kind off.</p>
+<?php endif; ?>
+               <?= kf_errors($errors['alerts']) ?>
+               <form method="post" class="kf-form">
+                  <?= kf_csrf_field() ?>
+                  <input type="hidden" name="form" value="alerts">
+                  <fieldset class="kf-checks">
+                     <legend class="kf-sr">Email me about</legend>
+<?php foreach (KF_ALERT_KINDS as $kind => [$column, $label]): ?>
+                     <label class="kf-check"><input type="checkbox" name="<?= e($column) ?>" value="1"<?= (int) ($user[$column] ?? 1) === 1 ? ' checked' : '' ?>> <?= e($label) ?></label>
+<?php endforeach; ?>
+                  </fieldset>
+                  <p class="kf-hint">You follow topics you start or reply to. After one email about a topic, the next waits until you've opened it.</p>
+                  <button type="submit" class="kf-btn">Save email choices</button>
+               </form>
+<?php if ($user['role'] === 'admin'): ?>
+               <form method="post" class="kf-test-email">
+                  <?= kf_csrf_field() ?>
+                  <input type="hidden" name="form" value="test_email">
+                  <button type="submit" class="kf-btn kf-btn-sm">Send me a test email</button>
+               </form>
+<?php endif; ?>
+            </section>
+
             <section class="kf-panel">
                <h2 class="kf-side-title">Email</h2>
                <p class="kf-muted kf-small">You sign in with this. Only the community admin can see it.</p>

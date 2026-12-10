@@ -1,3 +1,5 @@
+# Community Forum Config Data - Will be lost if not in .gitignore 
+forum/private/config.php
 
 # Videos live on Cloudflare R2, not in git
 public_html/videos/*

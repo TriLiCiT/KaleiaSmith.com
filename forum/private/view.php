@@ -10,7 +10,7 @@ const KF_ASSET_VERSION = '3';
 const KF_SKY_VIDEO = 'https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/sky.mp4';
 
 /** The main site's stylesheet and script version (css/home.css, js/site.js). */
-const KF_SITE_ASSET_VERSION = '4';
+const KF_SITE_ASSET_VERSION = '5';
 
 /** Short messages shown after an action, picked by ?done=... in the address. */
 const KF_NOTICES = [
@@ -115,7 +115,7 @@ function kf_footer(): void
 /** A line icon from the site's icon set (img/icons.svg). */
 function kf_icon(string $name, string $class = 'icon'): string
 {
-    return '<svg class="' . e($class) . '" aria-hidden="true"><use href="' . e(kf_site_url('img/icons.svg') . '#' . $name) . '"/></svg>';
+    return '<svg class="' . e($class) . '" aria-hidden="true"><use href="' . e(kf_site_url('img/icons.svg') . '?v=' . KF_SITE_ASSET_VERSION . '#' . $name) . '"/></svg>';
 }
 
 /** The sky and the site header: the same as every page of kaleiasmith.com (see html/landing.html). */

@@ -1,10 +1,11 @@
+# The community's settings file holds passwords. It lives on Hostinger in
+# domains/kaleiasmith.com/kaleia-forum-config.php, never in this public repo.
+forum/private/config.php
+kaleia-forum-config.php
 
-# Videos live on Cloudflare R2, not in git
-public_html/videos/*
-!public_html/videos/sky.mp4
-
-# Windows download junk
-*:Zone.Identifier
+# Videos live on Cloudflare R2, not in git (only the sky background stays)
+videos/*
+!videos/sky.mp4
 
 # Windows download junk
 *:Zone.Identifier

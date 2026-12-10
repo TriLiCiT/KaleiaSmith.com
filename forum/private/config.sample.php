@@ -34,4 +34,16 @@ return [
 
     // Keep true on the live site (https). Only set false when testing on http://localhost.
     'cookie_secure' => true,
+
+    // The mailbox that sends alert emails (new replies, topics and members). Alerts stay off until
+    // from and smtp_pass are filled in. kaleiasmith.com's email runs on Titan, so the server settings
+    // below are already right: make the mailbox in hPanel > Emails, then put its address and password here.
+    'mail' => [
+        'from'      => 'community@kaleiasmith.com',
+        'from_name' => "Kaleia's Community",
+        'smtp_pass' => 'the mailbox password',
+        // 'smtp_host' => 'smtp.titan.email',   // the default
+        // 'smtp_port' => 465,                  // the default (465 = secure from the start; 587 also works)
+        // 'smtp_user' => '',                   // defaults to the from address
+    ],
 ];

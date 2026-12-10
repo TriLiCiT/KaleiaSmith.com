@@ -20,6 +20,12 @@ CREATE TABLE IF NOT EXISTS kf_users (
   is_disabled TINYINT(1) NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL,
   last_seen_at DATETIME NULL,
+  email_replies TINYINT(1) NOT NULL DEFAULT 1,
+  email_topics TINYINT(1) NOT NULL DEFAULT 1,
+  email_members TINYINT(1) NOT NULL DEFAULT 1,
+  push_replies TINYINT(1) NOT NULL DEFAULT 1,
+  push_topics TINYINT(1) NOT NULL DEFAULT 1,
+  push_members TINYINT(1) NOT NULL DEFAULT 1,
   UNIQUE KEY uq_kf_users_email (email),
   UNIQUE KEY uq_kf_users_name (display_name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -112,4 +118,56 @@ CREATE TABLE IF NOT EXISTS kf_login_attempts (
   created_at DATETIME NOT NULL,
   KEY ix_kf_attempts_ip (ip, created_at),
   KEY ix_kf_attempts_email (email, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Added in schema version 2 (alert emails). upgrade.php adds these to older databases by itself.
+
+CREATE TABLE IF NOT EXISTS kf_follows (
+  user_id INT UNSIGNED NOT NULL,
+  topic_id INT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL,
+  emailed_at DATETIME NULL,
+  PRIMARY KEY (user_id, topic_id),
+  KEY ix_kf_follows_topic (topic_id),
+  CONSTRAINT fk_kf_follows_user FOREIGN KEY (user_id) REFERENCES kf_users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_kf_follows_topic FOREIGN KEY (topic_id) REFERENCES kf_topics (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS kf_mail_queue (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NULL,
+  to_email VARCHAR(190) NOT NULL,
+  subject VARCHAR(255) NOT NULL,
+  body_text MEDIUMTEXT NOT NULL,
+  body_html MEDIUMTEXT NOT NULL,
+  unsubscribe_url VARCHAR(500) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL,
+  send_after DATETIME NOT NULL,
+  claim CHAR(16) NULL,
+  claimed_until DATETIME NULL,
+  sent_at DATETIME NULL,
+  failed_at DATETIME NULL,
+  tries TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  last_error VARCHAR(255) NOT NULL DEFAULT '',
+  KEY ix_kf_mail_waiting (sent_at, failed_at, send_after),
+  KEY ix_kf_mail_claim (claim),
+  CONSTRAINT fk_kf_mail_user FOREIGN KEY (user_id) REFERENCES kf_users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Added in schema version 3 (phone alerts): one row per phone or browser that turned alerts on.
+
+CREATE TABLE IF NOT EXISTS kf_push_subscriptions (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  endpoint_hash CHAR(64) NOT NULL,
+  endpoint VARCHAR(700) NOT NULL,
+  p256dh VARCHAR(120) NOT NULL,
+  auth VARCHAR(40) NOT NULL,
+  user_agent VARCHAR(255) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL,
+  last_used_at DATETIME NULL,
+  fail_count TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  UNIQUE KEY uq_kf_push_endpoint (endpoint_hash),
+  KEY ix_kf_push_user (user_id),
+  CONSTRAINT fk_kf_push_user FOREIGN KEY (user_id) REFERENCES kf_users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

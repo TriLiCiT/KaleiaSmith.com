@@ -599,6 +599,104 @@
     flex-wrap: wrap;
 }
 
+/* Follow a topic: the button, with a short line saying what it does */
+.kf-follow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    max-width: 17rem;
+}
+
+.kf-follow .kf-btn.is-following {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 1px var(--rose) inset;
+}
+
+/* Alert choices: one row per kind of alert, a column each for email and phone */
+.kf-alert-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+}
+
+.kf-alert-table th,
+.kf-alert-table td {
+    padding: 0.55rem 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.kf-alert-table th[scope="row"],
+.kf-alert-table thead th:first-child {
+    text-align: left;
+    font-weight: 500;
+    padding-left: 0;
+}
+
+.kf-alert-table thead th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--kf-muted);
+}
+
+.kf-alert-table input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--rose);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* Phone alerts on this device */
+.kf-push {
+    margin-top: 1.1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: rgba(127, 220, 255, 0.07);
+    border: 1px solid rgba(127, 220, 255, 0.22);
+}
+
+.kf-push h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+}
+
+.kf-push-status {
+    margin: 0 0 0.75rem;
+}
+
+.kf-push-steps {
+    margin: 0 0 0.75rem;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.3rem;
+}
+
+.kf-push-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.kf-push-buttons:not(:has(button:not([hidden]))) {
+    display: none;
+}
+
+/* The script shows only the parts that fit this device; buttons set their own display, so hidden needs help */
+.kf-push [hidden] {
+    display: none !important;
+}
+
+.kf-test-email {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
 .kf-topic-row {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;

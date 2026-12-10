@@ -44,7 +44,10 @@ if (kf_is_post()) {
             [$boardId, $user['id'], $title, $now, $now, $user['id']]);
         $topicId = (int) $db->lastInsertId();
         kf_q('INSERT INTO kf_posts (topic_id, user_id, body, created_at) VALUES (?, ?, ?, ?)', [$topicId, $user['id'], $body, $now]);
+        kf_follow((int) $user['id'], $topicId); // you hear about replies to your own topic
         $db->commit();
+        $boardName = (string) array_column($boards, 'name', 'id')[$boardId];
+        kf_notify_topic($user, $topicId, $title, $boardName, $body);
         kf_redirect('topic.php', ['id' => $topicId, 'done' => 'topic']);
     }
 }

@@ -9,7 +9,7 @@
 declare(strict_types=1);
 
 define('KF_VERSION', '1.0.0');
-define('KF_SCHEMA_VERSION', 1);
+define('KF_SCHEMA_VERSION', 3);
 define('KF_ROOT', dirname(__DIR__));   // .../public_html/forum
 define('KF_PRIVATE', __DIR__);         // .../public_html/forum/private
 
@@ -27,6 +27,10 @@ require KF_PRIVATE . '/security.php';
 require KF_PRIVATE . '/auth.php';
 require KF_PRIVATE . '/format.php';
 require KF_PRIVATE . '/view.php';
+require KF_PRIVATE . '/mailer.php';
+require KF_PRIVATE . '/notify.php';
+require KF_PRIVATE . '/webpush.php';
+require KF_PRIVATE . '/upgrade.php';
 
 // ---------- Errors: log them, show a calm page instead of PHP output ----------
 ini_set('display_errors', '0');
@@ -52,10 +56,23 @@ if ($GLOBALS['kf_config'] === null) {
     }
 } else {
     date_default_timezone_set('UTC'); // everything is stored in UTC; pages show local times
-    // Every form post must carry this browser's CSRF token.
-    kf_verify_csrf_on_post();
-    // Housekeeping now and then: expired sign-ins and old failed-attempt records.
-    if (random_int(1, 100) === 1 && basename($_SERVER['SCRIPT_NAME'] ?? '') !== 'setup.php') {
-        kf_cleanup();
+    // Every form post must carry this browser's CSRF token. The unsubscribe page checks its own signed link instead,
+    // because mail apps press "unsubscribe" for the member without a form.
+    if (!defined('KF_SIGNED_LINK_PAGE')) {
+        kf_verify_csrf_on_post();
+    }
+    if (basename($_SERVER['SCRIPT_NAME'] ?? '') !== 'setup.php') {
+        // After an update, add any new tables or columns (once).
+        kf_upgrade_schema();
+        // Emails still waiting (say the mail server was busy earlier) go out after this page.
+        try {
+            kf_mail_check_waiting();
+        } catch (PDOException $e) {
+            error_log('[kaleia-forum] mail queue check failed: ' . $e->getMessage());
+        }
+        // Housekeeping now and then: expired sign-ins, old failed-attempt records, old emails.
+        if (random_int(1, 100) === 1) {
+            kf_cleanup();
+        }
     }
 }

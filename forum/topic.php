@@ -38,11 +38,17 @@ if (kf_is_post()) {
             $postId = (int) $db->lastInsertId();
             kf_q('UPDATE kf_topics SET reply_count = reply_count + 1, last_post_at = ?, last_post_user_id = ? WHERE id = ?',
                 [$now, $user['id'], $topicId]);
+            kf_follow((int) $user['id'], $topicId); // you hear about replies after yours
             $db->commit();
+            kf_notify_reply($user, $topic, (int) $postId, $draft);
         }
         kf_redirect_to(kf_post_url($topicId, (int) $postId, ['done' => 'reply']));
     }
 }
+
+// Opening the topic catches you up, so the next reply can email you again.
+kf_topic_seen((int) $user['id'], (int) $topicId);
+$following = kf_is_following((int) $user['id'], (int) $topicId);
 
 // ---------- Which page of posts ----------
 $total = (int) kf_value('SELECT COUNT(*) FROM kf_posts WHERE topic_id = ?', [$topicId]);
@@ -74,6 +80,17 @@ kf_header($topic['title'], [
             </h1>
             <p class="kf-muted"><?= e(kf_plural((int) $topic['reply_count'], 'reply', 'replies')) ?> · in <a href="<?= e(kf_url('board.php', ['id' => $topic['board_id']])) ?>"><?= e($topic['board_name']) ?></a></p>
          </div>
+         <form method="post" action="<?= e(kf_url('post-action.php')) ?>" class="kf-inline kf-follow">
+            <?= kf_csrf_field() ?>
+            <input type="hidden" name="topic" value="<?= (int) $topicId ?>">
+<?php if ($following): ?>
+            <button class="kf-btn kf-btn-sm is-following" name="action" value="unfollow" aria-describedby="follow-hint">&#10003; Following</button>
+            <span class="kf-muted kf-small" id="follow-hint">You get an email when someone replies. Press to stop.</span>
+<?php else: ?>
+            <button class="kf-btn kf-btn-sm" name="action" value="follow" aria-describedby="follow-hint">Follow</button>
+            <span class="kf-muted kf-small" id="follow-hint">Get an email when someone replies.</span>
+<?php endif; ?>
+         </form>
 <?php if ($isMod): ?>
          <div class="kf-modtools" aria-label="Moderator tools">
             <form method="post" action="<?= e(kf_url('post-action.php')) ?>" class="kf-inline">

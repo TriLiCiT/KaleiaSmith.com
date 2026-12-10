@@ -1,12 +1,11 @@
-# Community Forum Config Data - Will be lost if not in .gitignore 
+# Community settings file. It holds passwords and this repo is public, so it never goes in git.
+# The live one is on Hostinger in domains/kaleiasmith.com/kaleia-forum-config.php, above public_html.
 forum/private/config.php
+kaleia-forum-config.php
 
-# Videos live on Cloudflare R2, not in git
-public_html/videos/*
-!public_html/videos/sky.mp4
-
-# Windows download junk
-*:Zone.Identifier
+# Videos live on Cloudflare R2, not in git (only the sky background stays)
+videos/*
+!videos/sky.mp4
 
 # Windows download junk
 *:Zone.Identifier

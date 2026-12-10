@@ -1,25 +1,27 @@
 <?php
 /*
- * Alerts: following topics, each member's email choices, and the email queue.
+ * Alerts: following topics, each member's choices, the email queue, and phone alerts (see webpush.php).
  *
  * What sends an email:
  *   - A reply in a topic you follow. You follow topics you start or reply to, or press Follow.
  *     After one email you get no more about that topic until you open it, so a busy topic can't flood your inbox.
  *   - A new topic anywhere in the community.
  *   - A new member joining.
- * Each member turns these on or off in My account, or with the link at the bottom of every email.
- * Page views never send anything.
+ * Each member turns these on or off in My account, for email and for phone alerts separately,
+ * or with the link at the bottom of every email. Page views never send anything.
+ * Phone alerts come for every reply, but each topic has one alert on the phone that updates
+ * instead of piling up.
  *
  * Emails wait in kf_mail_queue and go out right after the page that caused them has finished loading,
  * so posting never feels slow. A failed email is tried again later, up to 5 times.
  */
 declare(strict_types=1);
 
-/** The kinds of email a member can turn on or off: kind => [kf_users column, label, what "turn off" names]. */
+/** The kinds of alert a member can turn on or off: kind => [email column, label, what "turn off" names, phone column]. */
 const KF_ALERT_KINDS = [
-    'replies' => ['email_replies', 'Replies in topics I follow', 'reply emails'],
-    'topics'  => ['email_topics', 'New topics', 'new topic emails'],
-    'members' => ['email_members', 'New members joining', 'new member emails'],
+    'replies' => ['email_replies', 'Replies in topics I follow', 'reply emails', 'push_replies'],
+    'topics'  => ['email_topics', 'New topics', 'new topic emails', 'push_topics'],
+    'members' => ['email_members', 'New members joining', 'new member emails', 'push_members'],
 ];
 
 const KF_MAIL_TRIES = 5;
@@ -51,69 +53,103 @@ function kf_topic_seen(int $userId, int $topicId): void
 
 function kf_notify_reply(array $author, array $topic, int $postId, string $body): void
 {
-    if (!kf_mail_enabled()) {
-        return;
-    }
     $topicId = (int) $topic['id'];
-    $people = kf_rows(
-        'SELECT u.id, u.email FROM kf_follows f JOIN kf_users u ON u.id = f.user_id
-          WHERE f.topic_id = ? AND f.user_id <> ? AND f.emailed_at IS NULL AND u.is_disabled = 0 AND u.email_replies = 1',
-        [$topicId, $author['id']]
-    );
-    if (!$people) {
-        return;
-    }
-    $ids = array_map(static fn(array $p): int => (int) $p['id'], $people);
-    kf_q('UPDATE kf_follows SET emailed_at = ? WHERE topic_id = ? AND user_id IN (' . implode(',', $ids) . ')', [kf_now(), $topicId]);
-
     $link = kf_abs_link(kf_post_url($topicId, $postId));
-    foreach ($people as $person) {
-        kf_queue_alert($person, 'replies', [
-            'subject'  => $author['display_name'] . ' replied: ' . $topic['title'],
-            'headline' => $author['display_name'] . ' replied to “' . $topic['title'] . '”',
-            'quote'    => kf_mail_excerpt($body),
-            'button'   => 'Read and reply',
-            'link'     => $link,
-            'why'      => 'You follow this topic. You won’t get another email about it until you open it.',
-        ]);
+
+    if (kf_mail_enabled()) {
+        // One email per topic until the member opens it again.
+        $people = kf_rows(
+            'SELECT u.id, u.email FROM kf_follows f JOIN kf_users u ON u.id = f.user_id
+              WHERE f.topic_id = ? AND f.user_id <> ? AND f.emailed_at IS NULL AND u.is_disabled = 0 AND u.email_replies = 1',
+            [$topicId, $author['id']]
+        );
+        if ($people) {
+            $ids = array_map(static fn(array $p): int => (int) $p['id'], $people);
+            kf_q('UPDATE kf_follows SET emailed_at = ? WHERE topic_id = ? AND user_id IN (' . implode(',', $ids) . ')', [kf_now(), $topicId]);
+        }
+        foreach ($people as $person) {
+            kf_queue_alert($person, 'replies', [
+                'subject'  => $author['display_name'] . ' replied: ' . $topic['title'],
+                'headline' => $author['display_name'] . ' replied to “' . $topic['title'] . '”',
+                'quote'    => kf_mail_excerpt($body),
+                'button'   => 'Read and reply',
+                'link'     => $link,
+                'why'      => 'You follow this topic. You won’t get another email about it until you open it.',
+            ]);
+        }
     }
+
+    kf_push_to('SELECT s.* FROM kf_push_subscriptions s JOIN kf_users u ON u.id = s.user_id JOIN kf_follows f ON f.user_id = u.id
+                 WHERE f.topic_id = ? AND u.id <> ? AND u.is_disabled = 0 AND u.push_replies = 1', [$topicId, $author['id']], [
+        'title' => $author['display_name'] . ' replied',
+        'body'  => $topic['title'] . ': ' . kf_excerpt($body, 140),
+        'url'   => $link,
+        'tag'   => 'topic-' . $topicId,
+    ]);
 }
 
 function kf_notify_topic(array $author, int $topicId, string $title, string $boardName, string $body): void
 {
-    if (!kf_mail_enabled()) {
-        return;
-    }
-    $people = kf_rows('SELECT id, email FROM kf_users WHERE id <> ? AND is_disabled = 0 AND email_topics = 1', [$author['id']]);
     $link = kf_abs_link(kf_url('topic.php', ['id' => $topicId]));
-    foreach ($people as $person) {
-        kf_queue_alert($person, 'topics', [
-            'subject'  => 'New topic: ' . $title,
-            'headline' => $author['display_name'] . ' started “' . $title . '” in ' . $boardName,
-            'quote'    => kf_mail_excerpt($body),
-            'button'   => 'Read the topic',
-            'link'     => $link,
-            'why'      => 'You asked for an email when someone starts a new topic.',
-        ]);
+    if (kf_mail_enabled()) {
+        $people = kf_rows('SELECT id, email FROM kf_users WHERE id <> ? AND is_disabled = 0 AND email_topics = 1', [$author['id']]);
+        foreach ($people as $person) {
+            kf_queue_alert($person, 'topics', [
+                'subject'  => 'New topic: ' . $title,
+                'headline' => $author['display_name'] . ' started “' . $title . '” in ' . $boardName,
+                'quote'    => kf_mail_excerpt($body),
+                'button'   => 'Read the topic',
+                'link'     => $link,
+                'why'      => 'You asked for an email when someone starts a new topic.',
+            ]);
+        }
     }
+    kf_push_to('SELECT s.* FROM kf_push_subscriptions s JOIN kf_users u ON u.id = s.user_id
+                 WHERE u.id <> ? AND u.is_disabled = 0 AND u.push_topics = 1', [$author['id']], [
+        'title' => 'New topic from ' . $author['display_name'],
+        'body'  => $title . ': ' . kf_excerpt($body, 120),
+        'url'   => $link,
+        'tag'   => 'topic-' . $topicId,
+    ]);
 }
 
 function kf_notify_member(int $memberId, string $name, string $relation): void
 {
-    if (!kf_mail_enabled()) {
-        return;
-    }
-    $people = kf_rows('SELECT id, email FROM kf_users WHERE id <> ? AND is_disabled = 0 AND email_members = 1', [$memberId]);
     $link = kf_abs_link(kf_url('member.php', ['id' => $memberId]));
-    foreach ($people as $person) {
-        kf_queue_alert($person, 'members', [
-            'subject'  => $name . ' joined ' . kf_forum_name(),
-            'headline' => $name . ' just joined ' . kf_forum_name() . '.',
-            'quote'    => $relation,
-            'button'   => 'Say hello',
-            'link'     => $link,
-            'why'      => 'You asked for an email when someone new joins.',
-        ]);
+    if (kf_mail_enabled()) {
+        $people = kf_rows('SELECT id, email FROM kf_users WHERE id <> ? AND is_disabled = 0 AND email_members = 1', [$memberId]);
+        foreach ($people as $person) {
+            kf_queue_alert($person, 'members', [
+                'subject'  => $name . ' joined ' . kf_forum_name(),
+                'headline' => $name . ' just joined ' . kf_forum_name() . '.',
+                'quote'    => $relation,
+                'button'   => 'Say hello',
+                'link'     => $link,
+                'why'      => 'You asked for an email when someone new joins.',
+            ]);
+        }
+    }
+    kf_push_to('SELECT s.* FROM kf_push_subscriptions s JOIN kf_users u ON u.id = s.user_id
+                 WHERE u.id <> ? AND u.is_disabled = 0 AND u.push_members = 1', [$memberId], [
+        'title' => $name . ' joined the community',
+        'body'  => ($relation !== '' ? $relation . '. ' : '') . 'Tap to say hello.',
+        'url'   => $link,
+        'tag'   => 'member-' . $memberId,
+    ]);
+}
+
+/** Queues one phone alert for every device the query finds. Never stops a post from going through. */
+function kf_push_to(string $sql, array $params, array $message): void
+{
+    try {
+        if (!kf_push_available()) {
+            return;
+        }
+        foreach (kf_rows($sql, $params) as $subscription) {
+            kf_push_queue($subscription, $message);
+        }
+    } catch (Throwable $e) {
+        error_log('[kaleia-forum] phone alerts skipped: ' . $e->getMessage());
     }
 }
 
@@ -227,13 +263,20 @@ function kf_unsubscribe_url(int $userId, string $kind): string
 /** Sends queued emails once this page has finished loading for the visitor. */
 function kf_mail_soon(): void
 {
+    $GLOBALS['kf_mail_due'] = true;
+    kf_after_response();
+}
+
+/** Sends this page's phone alerts and waiting emails after the page has finished loading for the visitor. */
+function kf_after_response(): void
+{
     static $registered = false;
     if ($registered) {
         return;
     }
     $registered = true;
     register_shutdown_function(static function (): void {
-        // Hand the finished page to the visitor first, so they never wait on the mail server.
+        // Hand the finished page to the visitor first, so they never wait on the mail or push servers.
         if (function_exists('litespeed_finish_request')) {
             litespeed_finish_request();
         } elseif (function_exists('fastcgi_finish_request')) {
@@ -242,9 +285,16 @@ function kf_mail_soon(): void
         ignore_user_abort(true);
         @set_time_limit(120);
         try {
-            kf_mail_process();
+            kf_push_flush();
         } catch (Throwable $e) {
-            error_log('[kaleia-forum] sending alert emails failed: ' . $e->getMessage());
+            error_log('[kaleia-forum] sending phone alerts failed: ' . $e->getMessage());
+        }
+        if (!empty($GLOBALS['kf_mail_due'])) {
+            try {
+                kf_mail_process();
+            } catch (Throwable $e) {
+                error_log('[kaleia-forum] sending alert emails failed: ' . $e->getMessage());
+            }
         }
     });
 }

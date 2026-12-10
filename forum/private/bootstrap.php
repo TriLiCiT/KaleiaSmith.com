@@ -9,7 +9,7 @@
 declare(strict_types=1);
 
 define('KF_VERSION', '1.0.0');
-define('KF_SCHEMA_VERSION', 2);
+define('KF_SCHEMA_VERSION', 3);
 define('KF_ROOT', dirname(__DIR__));   // .../public_html/forum
 define('KF_PRIVATE', __DIR__);         // .../public_html/forum/private
 
@@ -29,6 +29,7 @@ require KF_PRIVATE . '/format.php';
 require KF_PRIVATE . '/view.php';
 require KF_PRIVATE . '/mailer.php';
 require KF_PRIVATE . '/notify.php';
+require KF_PRIVATE . '/webpush.php';
 require KF_PRIVATE . '/upgrade.php';
 
 // ---------- Errors: log them, show a calm page instead of PHP output ----------

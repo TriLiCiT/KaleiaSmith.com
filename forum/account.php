@@ -72,8 +72,9 @@ if (kf_is_post()) {
 
     if ($form === 'alerts') {
         $sets = [];
-        foreach (KF_ALERT_KINDS as $kind => [$column]) {
-            $sets[] = $column . ' = ' . (isset($_POST[$column]) ? '1' : '0');
+        foreach (KF_ALERT_KINDS as $kind => [$emailColumn, , , $pushColumn]) {
+            $sets[] = $emailColumn . ' = ' . (isset($_POST[$emailColumn]) ? '1' : '0');
+            $sets[] = $pushColumn . ' = ' . (isset($_POST[$pushColumn]) ? '1' : '0');
         }
         kf_q('UPDATE kf_users SET ' . implode(', ', $sets) . ' WHERE id = ?', [$userId]);
         kf_redirect('account.php', ['done' => 'alerts']);
@@ -159,25 +160,51 @@ kf_header('My account', ['user' => $user, 'active' => 'account']);
 
          <div class="kf-stack">
             <section class="kf-panel" id="alerts">
-               <h2 class="kf-side-title">Email alerts</h2>
+               <h2 class="kf-side-title">Alerts</h2>
 <?php if (!kf_mail_enabled()): ?>
-               <p class="kf-muted kf-small">Alert emails start once the community's mailbox is set up. You can choose what you'd like now.</p>
+               <p class="kf-muted kf-small">Emails start once the community's mailbox is set up. You can choose what you'd like now.</p>
 <?php else: ?>
-               <p class="kf-muted kf-small">Sent to <?= e($user['email']) ?>. Every email also has a link to turn that kind off.</p>
+               <p class="kf-muted kf-small">Emails go to <?= e($user['email']) ?>, and each one has a link to turn that kind off.</p>
 <?php endif; ?>
                <?= kf_errors($errors['alerts']) ?>
                <form method="post" class="kf-form">
                   <?= kf_csrf_field() ?>
                   <input type="hidden" name="form" value="alerts">
-                  <fieldset class="kf-checks">
-                     <legend class="kf-sr">Email me about</legend>
-<?php foreach (KF_ALERT_KINDS as $kind => [$column, $label]): ?>
-                     <label class="kf-check"><input type="checkbox" name="<?= e($column) ?>" value="1"<?= (int) ($user[$column] ?? 1) === 1 ? ' checked' : '' ?>> <?= e($label) ?></label>
+                  <table class="kf-alert-table">
+                     <thead>
+                        <tr><th scope="col">Tell me about</th><th scope="col">Email</th><th scope="col">Phone</th></tr>
+                     </thead>
+                     <tbody>
+<?php foreach (KF_ALERT_KINDS as $kind => [$emailColumn, $label, , $pushColumn]): ?>
+                        <tr>
+                           <th scope="row"><?= e($label) ?></th>
+                           <td><input type="checkbox" name="<?= e($emailColumn) ?>" value="1" aria-label="<?= e($label) ?> by email"<?= (int) ($user[$emailColumn] ?? 1) === 1 ? ' checked' : '' ?>></td>
+                           <td><input type="checkbox" name="<?= e($pushColumn) ?>" value="1" aria-label="<?= e($label) ?> on my phone"<?= (int) ($user[$pushColumn] ?? 1) === 1 ? ' checked' : '' ?>></td>
+                        </tr>
 <?php endforeach; ?>
-                  </fieldset>
-                  <p class="kf-hint">You follow topics you start or reply to. After one email about a topic, the next waits until you've opened it.</p>
-                  <button type="submit" class="kf-btn">Save email choices</button>
+                     </tbody>
+                  </table>
+                  <p class="kf-hint">You follow topics you start or reply to. After one email about a topic, the next waits until you've opened it. On a phone, each topic keeps one alert that updates.</p>
+                  <button type="submit" class="kf-btn">Save choices</button>
                </form>
+<?php if (kf_push_available()): ?>
+               <div class="kf-push" data-push data-key="<?= e(kf_push_public_key()) ?>" data-csrf="<?= e(kf_csrf_token()) ?>"
+                    data-url="<?= e(kf_url('push-subscribe.php')) ?>" data-sw="<?= e(kf_url('sw.js')) ?>" data-scope="<?= e(kf_url('')) ?>"
+                    data-devices="<?= (int) kf_value('SELECT COUNT(*) FROM kf_push_subscriptions WHERE user_id = ?', [$userId]) ?>" hidden>
+                  <h3>Phone alerts on this device</h3>
+                  <p class="kf-small kf-push-status" role="status">Checking this device…</p>
+                  <ol class="kf-small kf-push-steps" hidden>
+                     <li>Tap the Share button <span aria-hidden="true">(the square with an arrow)</span> at the bottom of Safari.</li>
+                     <li>Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+                     <li>Open <strong>Kaleia</strong> from your Home Screen, sign in, and come back to My account.</li>
+                  </ol>
+                  <div class="kf-push-buttons">
+                     <button type="button" class="kf-btn kf-btn-primary kf-btn-sm" data-push-on hidden>Turn on phone alerts</button>
+                     <button type="button" class="kf-btn kf-btn-sm" data-push-test hidden>Send a test alert</button>
+                     <button type="button" class="kf-btn kf-btn-sm" data-push-off hidden>Turn off on this device</button>
+                  </div>
+               </div>
+<?php endif; ?>
 <?php if ($user['role'] === 'admin'): ?>
                <form method="post" class="kf-test-email">
                   <?= kf_csrf_field() ?>

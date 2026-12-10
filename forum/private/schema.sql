@@ -23,6 +23,9 @@ CREATE TABLE IF NOT EXISTS kf_users (
   email_replies TINYINT(1) NOT NULL DEFAULT 1,
   email_topics TINYINT(1) NOT NULL DEFAULT 1,
   email_members TINYINT(1) NOT NULL DEFAULT 1,
+  push_replies TINYINT(1) NOT NULL DEFAULT 1,
+  push_topics TINYINT(1) NOT NULL DEFAULT 1,
+  push_members TINYINT(1) NOT NULL DEFAULT 1,
   UNIQUE KEY uq_kf_users_email (email),
   UNIQUE KEY uq_kf_users_name (display_name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -149,4 +152,22 @@ CREATE TABLE IF NOT EXISTS kf_mail_queue (
   KEY ix_kf_mail_waiting (sent_at, failed_at, send_after),
   KEY ix_kf_mail_claim (claim),
   CONSTRAINT fk_kf_mail_user FOREIGN KEY (user_id) REFERENCES kf_users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Added in schema version 3 (phone alerts): one row per phone or browser that turned alerts on.
+
+CREATE TABLE IF NOT EXISTS kf_push_subscriptions (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  endpoint_hash CHAR(64) NOT NULL,
+  endpoint VARCHAR(700) NOT NULL,
+  p256dh VARCHAR(120) NOT NULL,
+  auth VARCHAR(40) NOT NULL,
+  user_agent VARCHAR(255) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL,
+  last_used_at DATETIME NULL,
+  fail_count TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  UNIQUE KEY uq_kf_push_endpoint (endpoint_hash),
+  KEY ix_kf_push_user (user_id),
+  CONSTRAINT fk_kf_push_user FOREIGN KEY (user_id) REFERENCES kf_users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

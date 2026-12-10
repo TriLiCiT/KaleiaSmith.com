@@ -4,7 +4,7 @@
  */
 declare(strict_types=1);
 
-const KF_ASSET_VERSION = '4';
+const KF_ASSET_VERSION = '5';
 
 /** The sky video behind every page lives in the Cloudflare R2 videos bucket, like the site's other videos. */
 const KF_SKY_VIDEO = 'https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/sky.mp4';
@@ -29,7 +29,7 @@ const KF_NOTICES = [
     'reset'      => 'Your new password is set and you are signed in.',
     'followed'   => 'You are following this topic. You will get an email when someone replies.',
     'unfollowed' => 'You stopped following this topic.',
-    'alerts'     => 'Your email choices were saved.',
+    'alerts'     => 'Your alert choices were saved.',
     'test_sent'  => 'A test email is on its way to you. If it isn’t there in a few minutes, check your spam folder.',
 ];
 
@@ -57,6 +57,11 @@ function kf_header(string $title, array $opts = []): void
    <meta name="robots" content="noindex, nofollow" />
    <meta name="theme-color" content="#070b1d" />
    <title><?= e($title) ?> | <?= e($forumName) ?></title>
+   <link rel="manifest" href="<?= e(kf_url('manifest.json')) ?>" />
+   <link rel="icon" type="image/png" sizes="192x192" href="<?= e(kf_url('assets/app-icon-192.png')) ?>" />
+   <link rel="apple-touch-icon" href="<?= e(kf_url('assets/apple-touch-icon.png')) ?>" />
+   <meta name="apple-mobile-web-app-title" content="Kaleia" />
+   <meta name="mobile-web-app-capable" content="yes" />
    <link rel="preload" href="<?= e(kf_site_url('fonts/fraunces.woff2')) ?>" as="font" type="font/woff2" crossorigin />
    <link rel="preload" href="<?= e(kf_site_url('fonts/nunito-sans.woff2')) ?>" as="font" type="font/woff2" crossorigin />
    <link rel="stylesheet" href="<?= e(kf_site_url('css/home.css?v=' . KF_SITE_ASSET_VERSION)) ?>" />

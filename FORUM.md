@@ -10,15 +10,23 @@ A private, invite-only forum at **kaleiasmith.com/forum/**. Only people with an 
 - Manage their own account: profile, email alerts, email, password, and "sign out everywhere else".
 - **Follow** a topic to get an email when someone replies. Members follow the topics they start or reply to on their own.
 
-## Email alerts
+## Alerts by email and on phones
 
-Once the community's mailbox is in the settings file (see below), members get emails for:
+Members can get alerts by email, on their phone, or both. Once the community's mailbox is in the settings file (see below), members get emails for:
 
 - **Replies in topics they follow.** After one email about a topic, the next one waits until they've opened that topic, so a busy topic can't flood anyone's inbox.
 - **New topics** anywhere in the community.
 - **New members** joining.
 
-Each member turns these on or off under **My account → Email alerts**, and every email ends with a one-click link that turns that kind off. Viewing a page never sends anything. Admins also get a **Send me a test email** button there.
+Each member turns these on or off under **My account → Alerts**, with separate Email and Phone columns, and every email ends with a one-click link that turns that kind off. Viewing a page never sends anything. Admins also get a **Send me a test email** button there.
+
+**Phone alerts** use Web Push, so there's no app to install and nothing to pay for. On **My account**, a member presses **Turn on phone alerts** on each phone or computer they want them on, and can send themselves a test alert.
+
+- Android: works in Chrome, Firefox, Edge and Samsung Internet straight away.
+- iPhone and iPad (iOS 16.4 or newer): Safari only allows alerts for sites on the Home Screen. The page shows the steps: Share → Add to Home Screen, then open **Kaleia** from the Home Screen and turn alerts on there.
+- Computers: works in Chrome, Edge, Firefox and Safari.
+
+Phone alerts come for every reply in a followed topic, but each topic keeps a single alert on the phone that updates instead of piling up. The community makes its own signing keys the first time someone opens My account (kept in `kf_meta`), and alerts are encrypted so only the member's device can read them. A device whose alerts were turned off or reset is forgotten automatically.
 
 Emails wait in the `kf_mail_queue` table and go out right after the page that caused them has loaded, so posting never feels slow. If the mail server is busy, they're tried again later, up to 5 times. An optional backup, for quiet times when nobody visits, is a Hostinger cron job (hPanel → Advanced → Cron Jobs, every 10 minutes):
 
@@ -44,12 +52,16 @@ Moderators can pin, lock, edit and remove any post.
     index.php ...          one file per page
     assets/                forum.css, forum.js
     unsubscribe.php        the "turn off these emails" link at the bottom of each email
+    push-subscribe.php     turns phone alerts on and off for a device (used by My account)
+    sw.js                  shows phone alerts and opens the right page when one is tapped
+    manifest.json          lets phones add the community to the Home Screen as "Kaleia"
     private/               code libraries, database schema (blocked from the web)
       config.sample.php    copy this to make the settings file
       schema.sql           the database tables (setup.php creates them for you)
       upgrade.php          adds new tables and columns to an older database by itself after an update
       mailer.php           sends email through the community's mailbox (SMTP)
       notify.php           who gets which alert, and the email queue
+      webpush.php          phone alerts: keys, encryption and sending (no extra libraries)
       send-mail.php        optional cron job that sends waiting emails
 ```
 
@@ -100,7 +112,7 @@ Open http://localhost:8080/forum/setup.php.
 
 ## Ideas for later
 
-- Phone (push) alerts.
+- Text messages (needs a paid service such as Twilio and US carrier registration).
 - Private messages between members.
 - Photo uploads in posts (to the photos R2 bucket).
 - "New since your last visit" markers.

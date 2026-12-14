@@ -177,3 +177,22 @@
         refresh().catch(e => show('Phone alerts aren’t available here: ' + e.message, []));
     }
 })();
+
+// ---------- Show / Hide the password on the sign-in page ----------
+(function () {
+    document.querySelectorAll('[data-reveal]').forEach(button => {
+        const field = document.querySelector(button.dataset.reveal);
+        if (!field) return;
+        button.hidden = false;
+        button.addEventListener('click', () => {
+            const show = field.type === 'password';
+            field.type = show ? 'text' : 'password';
+            button.textContent = show ? 'Hide' : 'Show';
+            button.setAttribute('aria-pressed', String(show));
+            button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            field.focus();
+        });
+        // Never submit the password as visible text left on screen
+        field.form && field.form.addEventListener('submit', () => { field.type = 'password'; });
+    });
+})();

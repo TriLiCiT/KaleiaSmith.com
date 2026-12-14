@@ -1380,3 +1380,315 @@
     border-color: var(--sky);
     box-shadow: 0 0 0 3px rgba(127, 220, 255, 0.2);
 }
+
+/* ==========================================================================
+   10. SIGN-IN LANDING PAGE (login.php, also kaleiasmith.com/login)
+   Left: a welcome, three photos of Kaleia and what's inside. Right: the sign-in card.
+   On phones the card comes right after the welcome, so the form is near the top.
+   ========================================================================== */
+.kf-login {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    grid-template-areas:
+        "intro card"
+        "more  card";
+    column-gap: var(--s-8);
+    row-gap: var(--s-6);
+    align-items: start;
+    padding-block: var(--s-7) var(--s-8);
+}
+
+.kf-login-intro { grid-area: intro; }
+.kf-login-card  { grid-area: card; }
+.kf-login-more  { grid-area: more; }
+
+.kf .kf-login-title {
+    font-size: var(--step-4);
+    font-weight: 340;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--s-4);
+    color: var(--text);
+    text-shadow: 0 4px 24px rgba(7, 11, 29, 0.5);
+}
+
+.kf-login-title span {
+    display: block;
+    font-size: 0.5em;
+    font-style: italic;
+    color: var(--rose);
+    margin-bottom: var(--s-1);
+}
+
+.kf-login-intro .lead {
+    max-width: 34rem;
+}
+
+/* The sign-in card, with a slowly turning rose-to-sky edge */
+@property --kf-turn {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.kf-login-card {
+    position: relative;
+    isolation: isolate;
+    background: var(--panel);
+    border-radius: calc(var(--r) + 4px);
+    padding: var(--s-6);
+    box-shadow: var(--shadow), 0 0 80px rgba(255, 143, 232, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.kf-login-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--kf-turn), var(--rose), var(--sky), rgba(255, 255, 255, 0.15), var(--rose));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: kf-turn 9s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes kf-turn {
+    to { --kf-turn: 360deg; }
+}
+
+.kf .kf-login-card h2 {
+    font-size: var(--step-3);
+    margin-bottom: var(--s-1);
+}
+
+.kf-login-card > .kf-muted {
+    margin-bottom: var(--s-5);
+}
+
+.kf-login-form {
+    margin-bottom: var(--s-5);
+}
+
+.kf-password {
+    position: relative;
+    margin-top: 0.35rem;
+}
+
+.kf .kf-password input {
+    padding-right: 4.75rem;
+}
+
+.kf-reveal {
+    position: absolute;
+    top: 50%;
+    right: 0.4rem;
+    transform: translateY(-50%);
+    min-height: 34px;
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-soft);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.kf-reveal:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--sky);
+    color: var(--text);
+}
+
+.kf-reveal:focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 2px;
+}
+
+.kf-form .kf-btn-block {
+    justify-self: stretch;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 48px;
+    font-size: 1.05rem;
+}
+
+/* Forgot password / Have an invite: small fold-outs */
+.kf-login-help {
+    display: grid;
+    gap: var(--s-2);
+}
+
+.kf-login-help details {
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.kf-login-help summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.kf-login-help summary::-webkit-details-marker {
+    display: none;
+}
+
+.kf-login-help summary::after {
+    content: "+";
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--rose);
+    transition: transform 0.2s ease;
+}
+
+.kf-login-help details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.kf-login-help details p {
+    padding: 0 var(--s-4) var(--s-3);
+    font-size: 0.92rem;
+    color: var(--text-soft);
+}
+
+.kf-login-new {
+    margin-top: var(--s-4);
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+/* Three photos of Kaleia, like prints on a table, that drift gently */
+.kf-login-prints {
+    position: relative;
+    height: 230px;
+    max-width: 420px;
+    margin-bottom: var(--s-6);
+}
+
+.kf-login-prints img {
+    position: absolute;
+    width: 150px;
+    height: 190px;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.92);
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow);
+    animation: kf-drift 7s ease-in-out infinite;
+}
+
+.kf-login-prints img:nth-child(1) { left: 0;     top: 18px; --tilt: -6deg; z-index: 1; }
+.kf-login-prints img:nth-child(2) { left: 120px; top: 0;    --tilt: 3deg;  z-index: 2; animation-delay: -2.3s; }
+.kf-login-prints img:nth-child(3) { left: 230px; top: 34px; --tilt: -2deg; z-index: 1; width: 190px; height: 150px; animation-delay: -4.6s; }
+
+.kf-login-prints img {
+    transform: rotate(var(--tilt));
+}
+
+@keyframes kf-drift {
+    0%, 100% { transform: rotate(var(--tilt)) translateY(0); }
+    50%      { transform: rotate(var(--tilt)) translateY(-8px); }
+}
+
+.kf-login-points {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+    max-width: 34rem;
+}
+
+.kf-login-points li {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--s-4);
+    align-items: center;
+}
+
+.kf-login-points .icon-badge {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 143, 232, 0.14);
+    color: var(--rose);
+}
+
+.kf-login-points strong {
+    display: block;
+    color: var(--text);
+}
+
+.kf-login-points span {
+    display: block;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+}
+
+.kf-login-back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    margin-top: var(--s-6);
+    color: var(--sky);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.kf-login-back .icon {
+    transition: transform 0.2s var(--ease);
+}
+
+.kf-login-back:hover .icon {
+    transform: translateX(-3px);
+}
+
+@media (max-width: 900px) {
+    .kf-login {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "intro"
+            "card"
+            "more";
+        padding-block: var(--s-6) var(--s-7);
+    }
+
+    .kf-login-card {
+        max-width: 32rem;
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .kf-login-card {
+        padding: var(--s-5);
+    }
+
+    .kf-login-prints {
+        height: 200px;
+        margin-inline: auto;
+        max-width: 340px;
+    }
+
+    .kf-login-prints img { width: 124px; height: 158px; }
+    .kf-login-prints img:nth-child(2) { left: 100px; }
+    .kf-login-prints img:nth-child(3) { left: 186px; width: 150px; height: 120px; }
+}

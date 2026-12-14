@@ -4,7 +4,7 @@
  */
 declare(strict_types=1);
 
-const KF_ASSET_VERSION = '5';
+const KF_ASSET_VERSION = '6';
 
 /** The sky video behind every page lives in the Cloudflare R2 videos bucket, like the site's other videos. */
 const KF_SKY_VIDEO = 'https://pub-65ac96ef926b4c809280bb5995bf0456.r2.dev/sky.mp4';
@@ -39,6 +39,9 @@ const KF_NOTICES = [
  *        'crumbs' => [['Label', '/forum/link'], ['Current page', null]]
  *        'bare'   => true for sign-in pages (no forum menu)
  *        'user'   => the signed-in member, when the page already has it
+ *        'brand'  => false to leave out the community name bar (the sign-in page has its own big title)
+ *        'notice' => false when the page shows kf_notice() itself, in its own spot
+ *        'body'   => an extra class for <body>, for pages with their own layout
  */
 function kf_header(string $title, array $opts = []): void
 {
@@ -46,6 +49,8 @@ function kf_header(string $title, array $opts = []): void
     $bare = !empty($opts['bare']);
     $user = $opts['user'] ?? ($bare ? null : kf_current_user_safe());
     $active = $opts['active'] ?? '';
+    $showBrand = ($opts['brand'] ?? true) !== false;
+    $bodyClass = trim('kf-body ' . (string) ($opts['body'] ?? ''));
     $forumName = kf_forum_name();
     $v = KF_ASSET_VERSION;
     ?>
@@ -68,10 +73,11 @@ function kf_header(string $title, array $opts = []): void
    <link rel="stylesheet" href="<?= e(kf_url('assets/forum.css', ['v' => $v])) ?>" />
    <script src="<?= e(kf_site_url('js/site.js?v=' . KF_SITE_ASSET_VERSION)) ?>"></script>
 </head>
-<body class="kf-body">
+<body class="<?= e($bodyClass) ?>">
 <?php kf_site_header(); ?>
 
    <div class="kf">
+<?php if ($showBrand || $user !== null): ?>
       <header class="kf-top">
          <a class="kf-brand" href="<?= e(kf_url('')) ?>">
             <span class="kf-brand-kicker">Private &amp; invite only</span>
@@ -94,16 +100,26 @@ function kf_header(string $title, array $opts = []): void
          </nav>
 <?php endif; ?>
       </header>
+<?php endif; ?>
 
       <main id="main" class="kf-main">
 <?php
     if (!empty($opts['crumbs'])) {
         echo kf_breadcrumbs($opts['crumbs']);
     }
+    if (($opts['notice'] ?? true) !== false) {
+        echo kf_notice();
+    }
+}
+
+/** The short message picked by ?done=... in the address (see KF_NOTICES), or nothing. */
+function kf_notice(): string
+{
     $done = $_GET['done'] ?? '';
     if (is_string($done) && isset(KF_NOTICES[$done])) {
-        echo '<p class="kf-notice" role="status">' . e(KF_NOTICES[$done]) . "</p>\n";
+        return '<p class="kf-notice" role="status">' . e(KF_NOTICES[$done]) . "</p>\n";
     }
+    return '';
 }
 
 function kf_footer(): void
@@ -133,7 +149,7 @@ function kf_site_header(): void
     $links = [
         'html/about.html'      => "Kaleia's Story",
         'html/photos.html'     => 'Photos',
-        'html/videos.html'     => 'Videos',
+        'forum/videos.php'     => 'Videos',
         'html/seizures.html'   => 'Seizure Knowledge',
         'html/community.html'  => 'Community',
         'html/kaleia-bot.html' => 'Kaleia Bot',
@@ -185,7 +201,7 @@ function kf_site_footer(): void
                <ul>
                   <li><a href="<?= $u('html/about.html') ?>">Kaleia's Story</a></li>
                   <li><a href="<?= $u('html/photos.html') ?>">Photos</a></li>
-                  <li><a href="<?= $u('html/videos.html') ?>">Videos</a></li>
+                  <li><a href="<?= e(kf_url('videos.php')) ?>">Videos</a></li>
                </ul>
             </nav>
             <nav class="footer-col" aria-label="Learn and connect">

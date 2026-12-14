@@ -42,6 +42,12 @@ Admins also get an **Admin** menu:
 
 Moderators can pin, lock, edit and remove any post.
 
+## Sign-in page and members-only videos
+
+- **kaleiasmith.com/login** opens the sign-in page (`forum/login.php`), through a redirect in the site's top `.htaccess`. It's a full welcome page: photos of Kaleia, what's inside, and the sign-in card.
+- **Videos are for members.** The videos page is `forum/private/videos.html` (blocked from the web) and `forum/videos.php` shows it only after a sign-in. Visitors who aren't signed in go to the sign-in page and come straight back to the videos afterwards. The old address `html/videos.html` forwards there. Edit the videos page in `forum/private/videos.html`; its links work like the pages in `html/`.
+- The video files themselves are still public on R2 and their addresses are in this public repo, so the sign-in keeps the page private from visitors, not the files from someone who already has a link.
+
 ## Files
 
 ```

@@ -37,29 +37,67 @@ if (kf_is_post()) {
     }
 }
 
-kf_header('Sign in', ['bare' => true]);
+// The sign-in landing page: kaleiasmith.com/login comes here (see the .htaccess at the top of the site).
+kf_header('Sign in', ['bare' => true, 'brand' => false, 'notice' => false, 'body' => 'kf-login-page']);
+$photo = fn(string $name): string => e(kf_site_url('photos/thumbs/' . $name));
 ?>
-      <section class="kf-panel kf-narrow">
-         <h1>Sign in</h1>
-         <p class="kf-muted">This community is private. Members join with a personal invite link.</p>
-<?php if ($error !== ''): ?>
-         <div class="kf-error" role="alert"><p><?= e($error) ?></p></div>
+      <section class="kf-login" aria-labelledby="login-title">
+         <div class="kf-login-intro">
+            <p class="kicker"><?= kf_icon('lock') ?>Private &amp; invite only</p>
+            <h1 id="login-title" class="kf-login-title"><span>Welcome to</span> <?= e(kf_forum_name()) ?></h1>
+            <p class="lead">A small, safe place for family, friends and families like ours to remember Kaleia, share our stories and lift each other up.</p>
+         </div>
+
+         <div class="kf-login-card">
+            <h2>Sign in</h2>
+            <p class="kf-muted">Welcome back. Use the email and password you chose when you joined.</p>
+<?= kf_notice() ?>
+<?php if (str_starts_with($next, kf_url('videos.php'))): ?>
+            <p class="kf-notice" role="status">Kaleia's videos are for community members. Sign in to watch them.</p>
 <?php endif; ?>
-         <form method="post" class="kf-form">
-            <?= kf_csrf_field() ?>
-            <input type="hidden" name="next" value="<?= e($next) ?>">
-            <label>Email
-               <input type="email" name="email" value="<?= e($email) ?>" required maxlength="190" autocomplete="email" autofocus>
-            </label>
-            <label>Password
-               <input type="password" name="password" required autocomplete="current-password">
-            </label>
-            <button type="submit" class="kf-btn kf-btn-primary">Sign in</button>
-         </form>
-         <div class="kf-help">
-            <p><strong>Forgot your password?</strong> Ask the community admin for a reset link.</p>
-            <p><strong>Have an invite?</strong> Open the link from your invite to create your account.</p>
-            <p><strong>New here?</strong> <a href="<?= e(kf_site_url('html/community.html#join')) ?>">Learn how joining works</a>.</p>
+<?php if ($error !== ''): ?>
+            <div class="kf-error" role="alert"><p><?= e($error) ?></p></div>
+<?php endif; ?>
+            <form method="post" class="kf-form kf-login-form">
+               <?= kf_csrf_field() ?>
+               <input type="hidden" name="next" value="<?= e($next) ?>">
+               <label>Email
+                  <input type="email" name="email" value="<?= e($email) ?>" required maxlength="190" autocomplete="email" autofocus>
+               </label>
+               <div class="kf-field">
+                  <label for="kf-password">Password</label>
+                  <div class="kf-password">
+                     <input type="password" id="kf-password" name="password" required autocomplete="current-password">
+                     <button type="button" class="kf-reveal" data-reveal="#kf-password" aria-controls="kf-password" aria-pressed="false" hidden>Show</button>
+                  </div>
+               </div>
+               <button type="submit" class="kf-btn kf-btn-primary kf-btn-block"><?= kf_icon('log-in') ?>Sign in</button>
+            </form>
+            <div class="kf-login-help">
+               <details>
+                  <summary>Forgot your password?</summary>
+                  <p>Ask the community admin for a reset link. It works once and lasts two days.</p>
+               </details>
+               <details>
+                  <summary>Have an invite?</summary>
+                  <p>Open the link from your invite to create your account. There's no public sign-up: every member joins with a personal invite.</p>
+               </details>
+            </div>
+            <p class="kf-login-new">New here? <a href="<?= e(kf_site_url('html/community.html#join')) ?>">Learn how joining works</a></p>
+         </div>
+
+         <div class="kf-login-more">
+            <div class="kf-login-prints" aria-hidden="true">
+               <img src="<?= $photo('kaleia_sleeping_2.jpg') ?>" alt="" width="720" height="960" decoding="async">
+               <img src="<?= $photo('kaleia_has_awakened_4.jpg') ?>" alt="" width="720" height="960" decoding="async">
+               <img src="<?= $photo('kaleia_stretch_2.jpg') ?>" alt="" width="960" height="720" decoding="async">
+            </div>
+            <ul class="kf-login-points">
+               <li><span class="icon-badge"><?= kf_icon('heart') ?></span><div><strong>Remember Kaleia</strong><span>Share memories, stories and messages for her.</span></div></li>
+               <li><span class="icon-badge"><?= kf_icon('users') ?></span><div><strong>Lift each other up</strong><span>Support from family, friends and families who understand.</span></div></li>
+               <li><span class="icon-badge"><?= kf_icon('chat') ?></span><div><strong>Stay close</strong><span>Get an email or a phone alert when someone replies.</span></div></li>
+            </ul>
+            <a class="kf-login-back" href="<?= e(kf_site_url('html/landing.html')) ?>"><?= kf_icon('arrow-left') ?>Back to Kaleia's memorial</a>
          </div>
       </section>
 <?php

@@ -1,1 +1,4 @@
 DirectoryIndex html/landing.html
+
+# kaleiasmith.com/login opens the community sign-in page
+RedirectMatch 302 ^/login/?$ /forum/login.php
